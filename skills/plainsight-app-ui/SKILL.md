@@ -50,7 +50,7 @@ Write down, in 3 to 6 lines, before coding:
 - `frontend-design` and similar taste skills: use them only for questions this skill and DESIGN.md leave open. Never for colours, type, radius, shadows or layout grid.
 - `plainsight-branding`: the brand kit (github.com/PlainsightPro/brand-kit) is the source of truth for colours, type, logo and voice. If the brand kit changes, the brand kit wins and `assets/plainsight-theme.css` must be regenerated from it.
 - shadcn defaults (rounded-xl cards, shadows, lucide icons, 14 px base, 36 px controls) are overridden by this skill.
-- `plainsight-branding` cream backgrounds, orange accents and triangles are for decks, documents and marketing pages, not for apps.
+- `plainsight-branding` cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps. Apps do use the brand kit logo, chart palette, triangle graphics on welcome screens, and tool logos (DESIGN.md sections 6 and 13).
 
 ## Files
 

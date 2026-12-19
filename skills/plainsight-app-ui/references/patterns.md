@@ -102,7 +102,7 @@ Billability dropped 4 points to 78%, mostly the data engineering team.   ← one
 │ • Behind        · On track      · On track     · On track │  blue figure + dot = attention
 └──────────────────────────────────────────────────────────┘
 Billability per team dropped most in data engineering        ← chart title = finding
-[bar chart, gray bars, the team in question in blue]
+[bar chart, blue bars, the team in question in orange (brand chart highlight)]
 Source: Power BI Billability model, refreshed 19 Dec 14:00 CET
 ```
 
@@ -134,5 +134,6 @@ Import candidates                                   Step 2 of 4
 
 ## Sign-in and error pages
 
-- Sign-in: white canvas, blue logo, a 360 px bordered panel, Microsoft Entra button as primary. No triangles, cream or orange anywhere in an app.
+- Sign-in: white canvas, a 340 px bordered panel with the blue logo, title, one line and the Microsoft Entra button as primary. A triangle pair from the brand kit top-right at 12% opacity (DESIGN.md section 13).
+- First-use empty state: the same triangle pair inside the empty-state frame, top-right, cropped by the frame.
 - 404 / 500: one sentence what happened, one link back. No illustrations.

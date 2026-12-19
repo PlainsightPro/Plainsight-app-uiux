@@ -1,6 +1,6 @@
 /*
- * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.0.
- * Minimal: white and near-black, Plainsight blue #000075 as the only colour.
+ * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.1.
+ * Minimal: white and near-black, Plainsight blue #000075 as the only UI colour; brand kit chart palette for charts.
  * Do not edit values per app. Client-branded apps copy this file and change --primary only.
  * Light theme only. Every text pairing meets WCAG AA (checked 2026-12-19).
  */
@@ -33,9 +33,14 @@
   --input: #8f8f8f;                   /* 3.2:1 control boundary */
   --ring: #000075;
 
-  --chart-1: #d4d4d4;
-  --chart-2: #a3a3a3;
-  --chart-highlight: #000075;
+  /* Brand kit chart palette: series in order, orange only for the one highlighted point */
+  --chart-1: #000075;
+  --chart-2: #3939a0;
+  --chart-3: #7373aa;
+  --chart-4: #adadd4;
+  --chart-highlight: #d5693a;
+  --chart-axis: rgba(0, 0, 117, 0.55);
+  --chart-grid: rgba(0, 0, 117, 0.18);
 
   --sidebar: #fafafa;
   --sidebar-foreground: #525252;
@@ -75,7 +80,11 @@
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
   --color-chart-highlight: var(--chart-highlight);
+  --color-chart-axis: var(--chart-axis);
+  --color-chart-grid: var(--chart-grid);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

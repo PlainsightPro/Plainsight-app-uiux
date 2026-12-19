@@ -17,7 +17,9 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 - [ ] Compact sizes: 13 px body, 30 px controls, 32 px table rows, 48 px top bar.
 
 ## Colour
-- [ ] Blue is the only colour. No orange, cream, red, green or yellow. At most three blue things per view.
+- [ ] Blue is the only UI colour; orange only as the one chart highlight. No cream, red, green or yellow. At most three blue things per view.
+- [ ] Charts use the brand palette in order, axes blue 55%, gridlines blue 18%, source line bottom-left.
+- [ ] Logo and triangles loaded from the brand kit URLs; triangles only on welcome screens (sign-in, first-use empty, onboarding, 404), never on data screens.
 - [ ] Inputs use `border-input` (3.2:1); hairlines use `border-border`.
 - [ ] Status is written as a word; colour only backs it up. Attention = blue dot and blue text.
 
