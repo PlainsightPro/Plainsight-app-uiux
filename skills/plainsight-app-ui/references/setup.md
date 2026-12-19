@@ -11,7 +11,7 @@ npm i @tabler/icons-react @fontsource/inter
 ```
 
 1. Replace the `:root` / `@theme inline` block that shadcn generated in `src/app/globals.css` with `assets/plainsight-theme.css` from this skill. Remove the `.dark` block.
-2. Import the font once in the root layout: `import "@fontsource/inter/400.css"; import "@fontsource/inter/700.css";`
+2. Import the font once in the root layout: `import "@fontsource/inter/400.css"; import "@fontsource/inter/500.css"; import "@fontsource/inter/600.css";`
 3. Add the base components every app uses:
    ```bash
    npx shadcn@latest add button input label textarea select checkbox radio-group switch \
@@ -33,15 +33,16 @@ shadcn's defaults need these changes once per repo (or once in the Plainsight re
 
 | Component | Change |
 |---|---|
-| all | Remove every `shadow-*` class. |
-| `button` | Add `uppercase tracking-[0.04em] font-bold text-[13px]` to the base (the only allowed arbitrary values, they live in the component). Sizes: default `h-9`, sm `h-8`. Remove the `destructive` variant from the Plainsight theme. |
-| `card`, `dialog`, `popover`, `dropdown-menu`, `sheet` | Radius `rounded-lg` (8 px via `--radius-lg`), no shadow, `border`. |
-| `dialog`, `sheet` overlay | `bg-primary/40` instead of black. |
-| `table` | `TableHeader`: `bg-muted border-b-2 border-primary`; `TableHead`: `text-xs font-bold uppercase tracking-[0.06em]`; `TableRow`: `hover:bg-muted`. |
-| `badge` | `rounded-sm`, default variant `bg-muted text-foreground`. |
-| `input`, `select`, `textarea` | Border `border-input`, `aria-invalid:border-attention`. |
-| `sidebar` | Uses the `--sidebar-*` tokens; active item `border-l-2 border-attention`. |
-| icons | Replace `lucide-react` imports with `@tabler/icons-react` equivalents, stroke 1.5. |
+| all | Remove every `shadow-*` class. Replace `font-semibold` on buttons with `font-medium`. |
+| `button` | Sizes: default `h-[30px] px-3 text-[13px]`, sm `h-[26px] px-2.5 text-xs`, icon `size-[26px]` (sizes live in the component only). Sentence case, no uppercase. Variants: `default` blue, `outline` with `border-border-strong`, `ghost` with `text-foreground-2`. Remove `destructive`. |
+| `input`, `select`, `textarea` | `h-[30px] px-2 text-[13px] border-input`; `aria-invalid:border-foreground aria-invalid:ring-1 aria-invalid:ring-foreground`. |
+| `card`, `dialog`, `popover`, `dropdown-menu`, `sheet` | `rounded-md` (6 px), no shadow, `border`. Dialog `max-w-[420px] p-5`. |
+| `dialog`, `sheet` overlay | `bg-foreground/30`. |
+| `table` | `TableHeader`: `bg-muted`; `TableHead`: `h-8 text-2xs font-medium text-muted-foreground`; `TableRow`: `h-8 hover:bg-accent data-[state=selected]:bg-primary-soft`; `TableCell`: `px-2.5 py-0`. |
+| `badge` | `rounded-sm border border-border-strong bg-transparent text-2xs font-medium`. |
+| `sidebar` | `--sidebar-*` tokens; width 208 px; menu button `h-[30px] font-medium`; active item `bg-sidebar-accent ring-1 ring-border` with the icon in `text-primary`. |
+| `tabs` | Underline style: active trigger `border-b-2 border-primary text-foreground`, inactive `text-muted-foreground`. |
+| icons | Replace `lucide-react` imports with `@tabler/icons-react`, size 16, stroke 1.5. |
 
 ## The Plainsight registry (recommended, one-time)
 

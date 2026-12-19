@@ -48,7 +48,7 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 2. Every screen is a pattern: list, detail, form, dashboard, settings, wizard.
 3. Every data view has loading, empty, error and partial states.
 4. Tokens only: no hex values or arbitrary Tailwind values in feature code.
-5. Blue for primary actions, orange once per view for what needs attention.
+5. Minimal and compact: white and near-black, Plainsight blue as the only colour, 13 px base, 32 px rows.
 6. No gradients, shadows, emoji, pills, icon circles or card grids.
 7. Run the review checklist and look at the screen at 1440 and 390 px.
 

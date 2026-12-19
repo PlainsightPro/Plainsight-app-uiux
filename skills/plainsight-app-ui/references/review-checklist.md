@@ -13,12 +13,13 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 - [ ] No hex values, arbitrary Tailwind values or inline colour/spacing styles in the diff. Search the diff for `#`, `[`, `style=`.
 - [ ] No `shadow-*`, `rounded-full` (except avatars), `rounded-xl`/`2xl`, `bg-gradient-*`, `blur`, `backdrop-blur`.
 - [ ] Icons are Tabler outline, one size per context, none decorative.
-- [ ] Inter, weights 400 and 700 only, no italics. Numbers use `tabular-nums`.
+- [ ] Inter, weights 400, 500 and 600 only, no italics, no uppercase buttons. Numbers use `tabular-nums`, names do not.
+- [ ] Compact sizes: 13 px body, 30 px controls, 32 px table rows, 48 px top bar.
 
 ## Colour
-- [ ] Orange appears at most once per view and never as small text on cream or white.
-- [ ] Meaningful borders (inputs, table header rule) are blue, not light gray.
-- [ ] Status is written as a word; colour only backs it up. No red/green/yellow in the Plainsight theme.
+- [ ] Blue is the only colour. No orange, cream, red, green or yellow. At most three blue things per view.
+- [ ] Inputs use `border-input` (3.2:1); hairlines use `border-border`.
+- [ ] Status is written as a word; colour only backs it up. Attention = blue dot and blue text.
 
 ## States
 - [ ] Loading: skeleton after 300 ms, refresh keeps old data.

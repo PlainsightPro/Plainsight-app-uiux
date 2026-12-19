@@ -6,19 +6,17 @@ All patterns sit inside the same app shell:
 
 ```
 ┌──────────┬──────────────────────────────────────────────┐
-│ LOGO     │ Breadcrumb                     Search  User  │  top bar 56 px, white, 1 px border bottom
+│ LOGO|App │ Runs › Sales-daily              [Search /] AP│  top bar 48 px, white, hairline
 │          ├──────────────────────────────────────────────┤
-│ SECTION  │ Page title                     [Primary]     │  page header
-│ Nav item │ One line: what this page shows               │
-│ Nav item │                                              │
-│ ▌Active  │ Content (pattern below)                      │  cream canvas, 24 px padding
-│          │                                              │
-│ SECTION  │                                              │
-│ Nav item │                                              │
+│ Monitor  │ Page title (18 px)        [Export] [Primary] │  page header
+│ Overview │ One line: what this page shows (muted)       │
+│ ▢Runs    │                                              │
+│ Build    │ Content (pattern below)                      │  white canvas, 20/24 px padding
+│ New      │                                              │
 │          │                                              │
 │ Settings │                                              │
 └──────────┴──────────────────────────────────────────────┘
-  240 px blue
+  208 px, #fafafa, hairline right; active item white with blue icon
 ```
 
 ## 1. List (the default)
@@ -26,14 +24,14 @@ All patterns sit inside the same app shell:
 For: candidates, pipelines, invoices, runs, clients. Most screens.
 
 ```
-Page title                                      [NEW ITEM]
+Page title                            [Export] [New item]
 1.284 runs, 12 need review
 
-[Search……………]  [Status ▾] [Owner ▾] [Date ▾]   Clear filters
+[Search……………]  [⊕ Status] [⊕ Owner] [Period: Last 7 days ×]   [View]
 ┌──────────────────────────────────────────────────────────┐
-│ □ NAME            STATUS        OWNER    UPDATED   COST (€) │  muted cream, blue rule
-│ □ Sales-daily     ■ Failed      Sander   14:05     12,40  … │
-│ □ Finance-month   On track      Bo       Yesterday  3,10  … │
+│ □ Pipeline        Status        Owner    Updated   Cost (€) │  #fafafa, 11 px muted
+│ □ Sales-daily     • Failed      Sander   14:05     12,40  … │  32 px rows, blue = attention
+│ □ Finance-month   · Succeeded   Bo       Yesterday  3,10  … │
 └──────────────────────────────────────────────────────────┘
 Showing 1 to 50 of 1.284                     ‹ 1 2 3 … 26 ›
 ```
@@ -49,10 +47,10 @@ For: one object with its properties and related items.
 
 ```
 Runs / Sales-daily
-Sales-daily                          [Edit] [RERUN]
+Sales-daily                          [Edit] [Rerun]
 Failed at 14:05 CEST, step 3 of 5: source table missing.
 
-[Overview] [Runs] [Lineage] [Settings]          tabs, 2 px blue underline
+[Overview] [Runs] [Lineage] [Settings]          tabs: muted, active near-black with 2 px blue underline
 ┌───────────────────────────────┐ ┌───────────────────┐
 │ main content (8 cols)         │ │ PROPERTIES (4)    │
 │ timeline, logs, related table │ │ Owner   Sander    │
@@ -83,10 +81,10 @@ Day rate (€)
 Start date (optional)
 [……………]
 
-[CREATE CONSULTANT]  Cancel
+[Create consultant]  Cancel
 ```
 
-- Max 720 px wide, one column, grouped by uppercase section headings.
+- Max 560 px wide, one column, sections divided by a hairline and an 11 px uppercase muted label.
 - Long forms: sticky footer with the actions and a section index on the right above 1280 px.
 - Edit uses the same layout with "Save changes". Warn on leave with unsaved changes.
 - Short create flows (3 fields or fewer) open in a dialog from the list instead.
@@ -97,18 +95,18 @@ Start date (optional)
 Billability, week 50
 Billability dropped 4 points to 78%, mostly the data engineering team.   ← one line: what changed
 
-┌──────────────────────────────────────────────────────────┐  blue rule on top
-│ BILLABILITY     REVENUE         OPEN JOBS      MARGIN     │
+┌──────────────────────────────────────────────────────────┐
+│ BILLABILITY     REVENUE         OPEN JOBS      MARGIN     │  one bordered strip
 │ 78%             € 142.300       14             17,2%      │
 │ -4 pt vs wk 49  +6% vs wk 49    +3 vs wk 49    On target  │
-│ Behind ■        On track        On track       On track   │
+│ • Behind        · On track      · On track     · On track │  blue figure + dot = attention
 └──────────────────────────────────────────────────────────┘
 Billability per team dropped most in data engineering        ← chart title = finding
-[bar chart, blue, the team in question in orange]
+[bar chart, gray bars, the team in question in blue]
 Source: Power BI Billability model, refreshed 19 Dec 14:00 CET
 ```
 
-- At most four figures, each with comparison, period and status word. The one that needs attention gets orange.
+- At most four figures, each with comparison, period and status word. The one that needs attention is blue.
 - Below: detail charts, each with a finding as title and a source line.
 - Filters (period, team) in the page header, applied to everything on the page.
 - No card grids, no gauges, no donuts.
@@ -116,7 +114,7 @@ Source: Power BI Billability model, refreshed 19 Dec 14:00 CET
 ## 5. Settings
 
 - Left: vertical list of setting groups. Right: one form per group, max 720 px, saved per group.
-- Dangerous settings in a final "Danger zone" group: white panel, 2 px orange top rule, each action with its consequence written out.
+- Dangerous settings in a final "Danger zone" group: a bordered panel, each action as a secondary button with its consequence written out, always confirmed.
 
 ## 6. Wizard (multi-step)
 
@@ -124,11 +122,11 @@ Only when steps depend on each other (onboarding, import, connection setup). Oth
 
 ```
 Import candidates                                   Step 2 of 4
-1 Upload   ●2 Map columns   3 Review   4 Import      ← step list, current in blue bold
+1 Upload   ●2 Map columns   3 Review   4 Import      ← step list, current near-black 500 with blue dot
 
 [content of step]
 
-[NEXT: REVIEW]  Back                                 Save and exit
+[Next: review]  Back                                 Save and exit
 ```
 
 - Steps named after what happens, not "Step 2". Never lose input when going back.
@@ -136,5 +134,5 @@ Import candidates                                   Step 2 of 4
 
 ## Sign-in and error pages
 
-- Sign-in: cream canvas, blue logo, a white panel of 400 px left of centre, Microsoft Entra button as primary. One triangle pair top-right at 10% opacity is allowed here and on the 404 page only (place the asset from the brand kit, never redraw it). No triangles inside the app.
+- Sign-in: white canvas, blue logo, a 360 px bordered panel, Microsoft Entra button as primary. No triangles, cream or orange anywhere in an app.
 - 404 / 500: one sentence what happened, one link back. No illustrations.
