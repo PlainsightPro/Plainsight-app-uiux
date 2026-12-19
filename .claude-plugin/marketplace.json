@@ -1,0 +1,21 @@
+{
+  "name": "plainsight-app-uiux",
+  "owner": {
+    "name": "Plainsight",
+    "url": "https://plainsight.pro"
+  },
+  "metadata": {
+    "description": "Plainsight front-end guidelines for AI coding agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "plainsight-app-ui",
+      "source": "./",
+      "description": "Build Plainsight web apps with one look and one way of working: shadcn/ui + Tailwind theme, page patterns, states and a review checklist.",
+      "version": "1.0.0",
+      "category": "frontend",
+      "keywords": ["design-system", "shadcn", "tailwind", "ui", "ux", "plainsight"]
+    }
+  ]
+}

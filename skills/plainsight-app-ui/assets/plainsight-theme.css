@@ -1,0 +1,161 @@
+/*
+ * Plainsight app theme for shadcn/ui + Tailwind CSS v4
+ * Generated from Plainsight brand manifest v1.5.0 (PlainsightPro/brand-kit).
+ * Do not edit values per app. Client-branded apps copy this file and change values only.
+ * Light theme only. Every text pairing meets WCAG AA (checked 2026-12-19).
+ */
+
+@import "tailwindcss";
+
+:root {
+  /* Brand */
+  --ps-blue: #000075;
+  --ps-orange: #d5693a;
+  --ps-cream: #fcf8f3;
+  --ps-white: #ffffff;
+  --ps-muted-cream: #f3ece4;
+  --ps-mist: #f6f6fa;
+  --ps-dark-text: #1a1a3e;
+  --ps-blue-2: #3939a0;
+  --ps-blue-3: #7373aa;
+  --ps-blue-4: #adadd4;
+  --ps-light-navy: #b0b0d0;
+  --ps-light-gray: #e8e8e8;
+
+  /* shadcn semantic tokens */
+  --background: var(--ps-cream);
+  --foreground: var(--ps-dark-text);
+  --card: var(--ps-white);
+  --card-foreground: var(--ps-dark-text);
+  --popover: var(--ps-white);
+  --popover-foreground: var(--ps-dark-text);
+  --primary: var(--ps-blue);
+  --primary-foreground: var(--ps-white);
+  --secondary: var(--ps-white);
+  --secondary-foreground: var(--ps-blue);
+  --muted: var(--ps-muted-cream);
+  --muted-foreground: var(--ps-blue-2);          /* 8.8:1 on cream */
+  --accent: var(--ps-muted-cream);               /* shadcn hover/selected background */
+  --accent-foreground: var(--ps-blue);
+  --attention: var(--ps-orange);                 /* the one accent: borders, markers, icons, never small text on light */
+  --attention-foreground: var(--ps-blue);        /* text on an orange fill */
+  --destructive: var(--ps-orange);               /* Plainsight has no red; client themes may override */
+  --border: var(--ps-light-gray);                /* decorative only */
+  --input: color-mix(in srgb, var(--ps-blue) 40%, transparent);
+  --ring: var(--ps-blue);
+
+  --chart-1: var(--ps-blue);
+  --chart-2: var(--ps-blue-2);
+  --chart-3: var(--ps-blue-3);
+  --chart-4: var(--ps-blue-4);
+  --chart-highlight: var(--ps-orange);
+
+  --sidebar: var(--ps-blue);
+  --sidebar-foreground: var(--ps-light-navy);
+  --sidebar-primary: var(--ps-white);
+  --sidebar-primary-foreground: var(--ps-blue);
+  --sidebar-accent: color-mix(in srgb, var(--ps-white) 8%, var(--ps-blue));
+  --sidebar-accent-foreground: var(--ps-white);
+  --sidebar-border: color-mix(in srgb, var(--ps-white) 12%, var(--ps-blue));
+  --sidebar-ring: var(--ps-white);
+
+  /* Shape: 2 px controls, 8 px surfaces */
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Segoe UI", Calibri, Arial, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-attention: var(--attention);
+  --color-attention-foreground: var(--attention-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-highlight: var(--chart-highlight);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* rounded-sm = 2 px (controls), rounded-md = 4 px (rare), rounded-lg = 8 px (surfaces) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);   /* neutralise shadcn's xl so cards never exceed 8 px */
+
+  /* No shadows anywhere */
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-family: var(--font-sans);
+    font-size: 14px;                 /* apps are dense; body = 14 px */
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: 1.43;
+  }
+  h1, h2, h3, h4 {
+    @apply text-primary font-bold;
+  }
+  em, i {
+    font-style: normal;              /* no italics anywhere */
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  table, .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Uppercase label used for section headings, table headers, KPI labels */
+  .ps-label {
+    @apply text-xs font-bold uppercase text-primary;
+    letter-spacing: 0.06em;
+  }
+}

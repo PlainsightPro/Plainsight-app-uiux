@@ -1,0 +1,17 @@
+# Plainsight-app-uiux
+
+> UI/UX guidelines for Plainsight web apps, packaged as an AI agent skill (plainsight-app-ui). Install instructions for agents are in AGENTS.md.
+
+## Install
+- [AGENTS.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/AGENTS.md): how to install the skill in Claude Code, via shell, skills CLI or plain web fetch
+
+## Skill
+- [SKILL.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/SKILL.md): entry point and workflow
+- [DESIGN.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/DESIGN.md): tokens, type, layout, components, states, copy, accessibility
+- [patterns.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/patterns.md): list, detail, form, dashboard, settings, wizard
+- [review-checklist.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/review-checklist.md): check before handing over
+- [setup.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/setup.md): repo setup and component overrides
+- [plainsight-theme.css](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/assets/plainsight-theme.css): Tailwind v4 / shadcn theme
+
+## Demo
+- [Live demo app](https://plainsightpro.github.io/Plainsight-app-uiux/)

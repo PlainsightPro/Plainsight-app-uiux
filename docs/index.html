@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plainsight app UI/UX demo</title>
+<meta name="description" content="Demo app built with the Plainsight app UI/UX guidelines">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+/* Tokens: same values as skills/plainsight-app-ui/assets/plainsight-theme.css */
+:root{
+  --blue:#000075;--orange:#d5693a;--cream:#fcf8f3;--white:#fff;--muted-cream:#f3ece4;
+  --dark:#1a1a3e;--blue2:#3939a0;--blue3:#7373aa;--blue4:#adadd4;--light-navy:#b0b0d0;--light-gray:#e8e8e8;
+  --background:var(--cream);--card:var(--white);--foreground:var(--dark);--primary:var(--blue);
+  --muted:var(--muted-cream);--muted-fg:var(--blue2);--attention:var(--orange);--border:var(--light-gray);
+  --input:rgba(0,0,117,.4);--ring:var(--blue);
+  --r-sm:2px;--r-lg:8px;
+  --sidebar-w:240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:Inter,"Segoe UI",Calibri,Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+body{background:var(--background);color:var(--foreground);line-height:1.43}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.sidebar :focus-visible{outline-color:#fff}
+.tabular,table{font-variant-numeric:tabular-nums}
+.ti{font-size:18px;line-height:1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.nowrap{white-space:nowrap}
+
+/* Demo strip (not part of the app) */
+.demo{background:var(--muted);border-bottom:1px solid var(--border);padding:8px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px}
+.demo strong{font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary)}
+.demo a{color:var(--primary)}
+.demo label{display:flex;gap:6px;align-items:center}
+.demo select{border:1px solid var(--input);border-radius:var(--r-sm);background:#fff;padding:2px 6px;font-size:12px}
+.demo .spacer{flex:1}
+
+/* App shell */
+.shell{display:flex;min-height:calc(100vh - 37px)}
+.sidebar{width:var(--sidebar-w);background:var(--blue);color:var(--light-navy);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 37px)}
+.sidebar .logo{padding:20px 20px 24px}
+.sidebar .logo img{width:132px;display:block}
+.sidebar .app-name{font-size:12px;color:var(--light-navy);margin-top:8px}
+.nav-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:16px 20px 6px;color:var(--light-navy)}
+.nav a{display:flex;align-items:center;gap:12px;padding:8px 20px 8px 18px;color:var(--light-navy);text-decoration:none;border-left:2px solid transparent;cursor:pointer}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav a[aria-current=page]{color:#fff;border-left-color:var(--attention);background:rgba(255,255,255,.08)}
+.nav .count{margin-left:auto;font-size:12px}
+.sidebar .bottom{margin-top:auto;padding-bottom:16px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{height:56px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 24px}
+.crumbs{font-size:13px;color:var(--muted-fg);display:flex;gap:8px;align-items:center}
+.crumbs a{color:var(--muted-fg);text-decoration:none;cursor:pointer}
+.crumbs a:hover{text-decoration:underline}
+.crumbs .cur{color:var(--foreground)}
+.topbar .grow{flex:1}
+.topsearch{display:flex;align-items:center;gap:8px;border:1px solid var(--input);border-radius:var(--r-sm);padding:0 10px;height:32px;width:260px;color:var(--muted-fg)}
+.topsearch input{border:0;outline:0;background:transparent;width:100%;color:var(--foreground)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--muted);color:var(--primary);display:grid;place-items:center;font-weight:700;font-size:12px}
+.btn.menu-btn{display:none}
+#content:focus{outline:none}
+.content{padding:24px;max-width:1440px;width:100%}
+
+/* Typography */
+h1{font-size:24px;line-height:32px;font-weight:700;color:var(--primary)}
+.sub{color:var(--muted-fg);margin-top:4px}
+.label{font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary)}
+.help{font-size:12px;color:var(--muted-fg)}
+.pagehead{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.pagehead .grow{flex:1}
+.pagehead .actions{display:flex;gap:8px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:var(--r-sm);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:1px solid var(--primary);background:var(--primary);color:#fff;white-space:nowrap}
+.btn:hover{background:#00005a}
+.btn.secondary{background:#fff;color:var(--primary)}
+.btn.secondary:hover{background:var(--muted)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--primary)}
+.btn.ghost:hover{background:var(--muted)}
+.btn.sm{height:32px;padding:0 12px}
+.btn.icon{width:32px;height:32px;padding:0;justify-content:center}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.spinner{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Inputs */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.field label{font-weight:700}
+.field .opt{font-weight:400;color:var(--muted-fg)}
+.input,select.input,textarea.input{height:36px;border:1px solid var(--input);border-radius:var(--r-sm);background:#fff;padding:0 10px;width:100%}
+textarea.input{height:auto;padding:8px 10px;min-height:80px;resize:vertical}
+.input[aria-invalid=true]{border-color:var(--attention);border-width:2px}
+.err{display:none;align-items:center;gap:6px;font-size:12px;color:var(--foreground)}
+.err .ti{color:var(--attention);font-size:16px}
+.field.invalid .err{display:flex}
+
+/* Toolbar + chips */
+.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--input);border-radius:var(--r-sm);background:#fff;padding:0 10px;height:32px;width:240px;color:var(--muted-fg)}
+.search input{border:0;outline:0;width:100%;background:transparent;color:var(--foreground)}
+.filter{height:32px;border:1px solid var(--input);border-radius:var(--r-sm);background:#fff;padding:0 10px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--foreground)}
+.chip{height:24px;border-radius:var(--r-sm);background:var(--muted);padding:0 4px 0 8px;display:inline-flex;align-items:center;gap:4px;font-size:12px}
+.chip button{border:0;background:transparent;cursor:pointer;display:grid;place-items:center;width:18px;height:18px;color:var(--primary)}
+.toolbar .grow{flex:1}
+.bulkbar{display:none;gap:8px;align-items:center;margin-bottom:12px;height:32px}
+.bulkbar.show{display:flex}
+.bulkbar .n{font-weight:700;color:var(--primary);margin-right:8px}
+
+/* Table */
+.tablewrap{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--muted);border-bottom:2px solid var(--primary);text-align:left;font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);padding:10px 12px;white-space:nowrap;position:sticky;top:0}
+tbody td{height:40px;padding:0 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--muted)}
+tbody tr.sel{background:var(--muted)}
+tbody tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--primary)}
+.num{text-align:right}
+th.num{text-align:right}
+td.chk,th.chk{width:40px;padding-right:0}
+input[type=checkbox]{width:16px;height:16px;accent-color:var(--blue);cursor:pointer}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status .mark{width:6px;height:6px;background:var(--attention)}
+.name{font-weight:700;color:var(--primary)}
+.meta{color:var(--muted-fg)}
+.tablefoot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;color:var(--muted-fg);font-size:13px}
+.pager{display:flex;gap:4px}
+.pager button{min-width:32px;height:32px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;cursor:pointer;color:var(--primary)}
+.pager button[aria-current=true]{border-color:var(--primary);font-weight:700}
+.rowmenu{opacity:.7}
+
+/* States */
+.skel{height:12px;background:var(--muted);border-radius:var(--r-sm);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+.state{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:48px 32px}
+.state h2{font-size:16px;line-height:24px;color:var(--primary);margin-bottom:4px}
+.state p{margin-bottom:16px;max-width:520px}
+.state.error{border-top:2px solid var(--attention)}
+details{margin-top:16px;color:var(--muted-fg);font-size:12px}
+details summary{cursor:pointer;color:var(--primary)}
+details pre{margin-top:8px;background:var(--muted);padding:8px;border-radius:var(--r-sm);white-space:pre-wrap}
+
+/* Detail */
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.tabs button{border:0;background:transparent;padding:10px 0;cursor:pointer;color:var(--muted-fg);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tabs button[aria-selected=true]{color:var(--primary);border-bottom-color:var(--primary)}
+.split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:24px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:20px}
+.panel .label{margin-bottom:12px}
+dl.props{display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
+dl.props dt{color:var(--muted-fg)}
+.steps{list-style:none}
+.steps li{display:grid;grid-template-columns:72px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps .t{color:var(--muted-fg)}
+.steps .what{font-weight:700}
+.alert{background:#fff;border:1px solid var(--border);border-top:2px solid var(--attention);border-radius:var(--r-lg);padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:24px}
+.alert .ti{color:var(--attention);margin-top:1px}
+.alert p{flex:1}
+
+/* Dashboard */
+.kpis{background:#fff;border:1px solid var(--border);border-top:2px solid var(--primary);border-radius:0 0 var(--r-lg) var(--r-lg);display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:24px}
+.kpi{padding:16px 20px;border-right:1px solid var(--border)}
+.kpi:last-child{border-right:0}
+.kpi .fig{font-size:32px;line-height:40px;font-weight:700;color:var(--primary);margin:8px 0 2px}
+.kpi.att .fig{color:var(--attention)}
+.kpi .cmp{color:var(--muted-fg);font-size:12px}
+.kpi .st{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:13px}
+.kpi.att .st .mark{width:6px;height:6px;background:var(--attention)}
+.chartcard{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;margin-bottom:24px}
+.chartcard h2{font-size:16px;line-height:24px;color:var(--primary);margin-bottom:16px}
+.source{font-size:12px;color:var(--muted-fg);margin-top:12px;text-transform:uppercase;letter-spacing:.06em}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:170px 1fr 70px;gap:12px;align-items:center}
+.bar .track{height:20px}
+.bar .fill{height:100%;background:var(--blue)}
+.bar.hi .fill{background:var(--attention)}
+.bar.hi .lbl{font-weight:700}
+.bar .v{text-align:right}
+
+/* Form */
+.formwrap{max-width:720px}
+.formsec{margin-bottom:8px}
+.formsec .label{margin:8px 0 16px}
+.formactions{display:flex;gap:8px;padding-top:8px}
+.formsummary{display:none}
+.formsummary.show{display:flex}
+
+/* Settings */
+.settings{display:grid;grid-template-columns:200px minmax(0,720px);gap:32px}
+.setnav{list-style:none}
+.setnav a{display:block;padding:8px 12px;color:var(--foreground);text-decoration:none;border-left:2px solid transparent;cursor:pointer}
+.setnav a[aria-current=true]{border-left-color:var(--primary);color:var(--primary);font-weight:700}
+.danger{border-top:2px solid var(--attention)}
+.danger .row{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.danger .row:last-child{border-bottom:0}
+.danger .row div{flex:1}
+
+/* Dialog + toast */
+.overlay{position:fixed;inset:0;background:rgba(0,0,117,.4);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.overlay.show{display:flex}
+.dialog{background:#fff;border-radius:var(--r-lg);width:100%;max-width:480px;padding:24px;border:1px solid var(--border)}
+.dialog h2{font-size:16px;line-height:24px;color:var(--primary);margin-bottom:8px}
+.dialog p{margin-bottom:16px}
+.dialog .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.toasts{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:8px;z-index:60}
+.toast{background:var(--blue);color:#fff;border-radius:var(--r-lg);padding:12px 16px;display:flex;gap:16px;align-items:center;min-width:300px;animation:in .2s ease-out}
+.toast button{background:transparent;border:0;color:#fff;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:12px;cursor:pointer;text-decoration:underline}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Responsive */
+@media (max-width:1023px){
+  :root{--sidebar-w:64px}
+  .sidebar .logo img,.sidebar .app-name,.nav-label,.nav a span,.nav .count{display:none}
+  .sidebar .logo{padding:20px 12px}
+  .sidebar .logo::after{content:"";display:block;width:40px;height:2px;background:var(--attention)}
+  .nav a{justify-content:center;padding:10px 0}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(-n+2){border-bottom:1px solid var(--border)}
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:767px){
+  .sidebar{position:fixed;left:-260px;width:240px;z-index:40;transition:left .2s ease-out}
+  .sidebar.open{left:0}
+  .sidebar .logo img,.sidebar .app-name,.nav-label,.nav a span,.nav .count{display:block}
+  .nav a span{display:inline}
+  .nav a{justify-content:flex-start;padding:8px 20px 8px 18px}
+  .sidebar .logo::after{display:none}
+  .btn.menu-btn{display:inline-flex}
+  .demo>span:not(.spacer){display:none}
+  .topsearch{display:none}
+  .content{padding:16px}
+  .pagehead{flex-direction:column}
+  .hide-sm{display:none}
+  .kpis{grid-template-columns:1fr}
+  .kpi{border-right:0;border-bottom:1px solid var(--border)}
+  .bar{grid-template-columns:110px 1fr 56px}
+  .settings{grid-template-columns:1fr}
+  .dialog{max-width:none;height:100%;border-radius:0}
+  .overlay{padding:0}
+  .search{width:100%}
+  .toasts{left:16px;right:16px}
+  .toast{min-width:0}
+}
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">
+  <strong>Demo</strong>
+  <span>A fictional app built with the Plainsight app UI/UX guidelines. Data is made up.</span>
+  <label>Show list state
+    <select id="demoState" aria-label="Demo state for the runs list">
+      <option value="data">With data</option>
+      <option value="loading">Loading</option>
+      <option value="empty">Empty</option>
+      <option value="filtered">Filtered, no results</option>
+      <option value="error">Error</option>
+    </select>
+  </label>
+  <span class="spacer"></span>
+  <a href="https://github.com/PlainsightPro/Plainsight-app-uiux">Guidelines on GitHub</a>
+</div>
+
+<div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Main">
+    <div class="logo">
+      <img src="assets/plainsight-logo-white.svg" alt="Plainsight">
+      <div class="app-name">Data Operations</div>
+    </div>
+    <div class="nav">
+      <div class="nav-label">Monitor</div>
+      <a data-view="dashboard" title="Overview"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Overview</span></a>
+      <a data-view="runs" aria-current="page" title="Runs"><i class="ti ti-list-details" aria-hidden="true"></i><span>Runs</span><span class="count tabular">1,284</span></a>
+      <div class="nav-label">Build</div>
+      <a data-view="form" title="New pipeline"><i class="ti ti-plus" aria-hidden="true"></i><span>New pipeline</span></a>
+    </div>
+    <div class="nav bottom">
+      <a data-view="settings" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i><span>Settings</span></a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="btn ghost icon menu-btn" id="menuBtn" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="grow"></div>
+      <label class="topsearch"><i class="ti ti-search" aria-hidden="true"></i><span class="sr-only">Search</span><input placeholder="Search runs, pipelines"></label>
+      <div class="avatar" title="An Peeters" aria-label="An Peeters">AP</div>
+    </header>
+
+    <main class="content" id="content" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+  <div class="dialog">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgBody"></p>
+    <div id="dlgExtra"></div>
+    <div class="acts">
+      <button class="btn ghost" id="dlgCancel">Cancel</button>
+      <button class="btn" id="dlgOk"></button>
+    </div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const fmt = new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const runs = [
+  {id:'r1',name:'Sales-daily',client:'Retail client',status:'Failed',att:true,owner:'An Peeters',updated:'14:05',dur:'4 min',cost:12.40},
+  {id:'r2',name:'Finance-month-close',client:'Finance',status:'Needs review',att:true,owner:'Wout Claes',updated:'13:52',dur:'18 min',cost:31.75},
+  {id:'r3',name:'HR-headcount-sync',client:'HR',status:'Succeeded',owner:'Sofie Maes',updated:'13:30',dur:'2 min',cost:0.85},
+  {id:'r4',name:'Billing-export',client:'Finance',status:'Running',owner:'Pieter Wouters',updated:'13:28',dur:'6 min so far',cost:3.10},
+  {id:'r5',name:'Marketing-leads',client:'Marketing',status:'Succeeded',owner:'Sofie Maes',updated:'12:00',dur:'3 min',cost:1.20},
+  {id:'r6',name:'Supply-forecast',client:'Logistics',status:'Succeeded',owner:'An Peeters',updated:'11:45',dur:'22 min',cost:44.90},
+  {id:'r7',name:'Customer-360-refresh',client:'Retail client',status:'Succeeded',owner:'Wout Claes',updated:'10:15',dur:'11 min',cost:18.30},
+  {id:'r8',name:'Inventory-snapshot',client:'Logistics',status:'Queued',owner:'Pieter Wouters',updated:'10:02',dur:'Not started',cost:0},
+  {id:'r9',name:'Timesheet-validation',client:'HR',status:'Succeeded',owner:'Sofie Maes',updated:'09:30',dur:'1 min',cost:0.40},
+  {id:'r10',name:'Sales-weekly',client:'Retail client',status:'Succeeded',owner:'An Peeters',updated:'Yesterday',dur:'9 min',cost:7.65}
+];
+let view='runs', selected=new Set(), demoState='data', current=null;
+const $=s=>document.querySelector(s), content=$('#content');
+
+function crumbs(items){
+  $('#crumbs').innerHTML = items.map((c,i)=> i<items.length-1
+    ? `<a data-go="${c[1]}">${c[0]}</a><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:14px"></i>`
+    : `<span class="cur">${c[0]}</span>`).join('');
+  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));
+}
+function go(v,arg){
+  view=v; current=arg||null;
+  document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.view===(v==='detail'?'runs':v)));
+  document.querySelectorAll('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
+  ({runs:renderRuns,detail:renderDetail,dashboard:renderDash,form:renderForm,settings:renderSettings})[v]();
+  $('#sidebar').classList.remove('open');
+  content.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+
+/* LIST */
+function renderRuns(){
+  crumbs([['Runs']]);
+  const needs = runs.filter(r=>r.att).length;
+  content.innerHTML = `
+  <div class="pagehead">
+    <div class="grow"><h1>Runs</h1><p class="sub">1,284 runs in the last 7 days. ${needs} need your attention.</p></div>
+    <div class="actions"><button class="btn" data-go="form"><i class="ti ti-plus" aria-hidden="true"></i>New pipeline</button></div>
+  </div>
+  <div class="bulkbar" id="bulk" role="region" aria-label="Bulk actions">
+    <span class="n" id="bulkN"></span>
+    <button class="btn secondary sm" id="rerun"><i class="ti ti-refresh" aria-hidden="true"></i>Rerun</button>
+    <button class="btn secondary sm" id="del"><i class="ti ti-trash" aria-hidden="true"></i>Delete</button>
+    <button class="btn ghost sm" id="clearSel">Cancel</button>
+  </div>
+  <div class="toolbar" id="tools">
+    <label class="search"><i class="ti ti-search" aria-hidden="true"></i><span class="sr-only">Search runs</span><input placeholder="Search runs"></label>
+    <button class="filter">Status <i class="ti ti-chevron-down" aria-hidden="true" style="font-size:14px"></i></button>
+    <button class="filter hide-sm">Owner <i class="ti ti-chevron-down" aria-hidden="true" style="font-size:14px"></i></button>
+    <span class="chip">Last 7 days <button aria-label="Remove filter Last 7 days"><i class="ti ti-x" aria-hidden="true" style="font-size:14px"></i></button></span>
+    <span class="grow"></span>
+    <button class="btn ghost sm hide-sm"><i class="ti ti-download" aria-hidden="true"></i>Export</button>
+  </div>
+  <div id="listBody"></div>`;
+  bindGo();
+  renderListBody();
+  $('#clearSel').onclick=()=>{selected.clear();renderListBody();};
+  $('#rerun').onclick=()=>{toast(`${selected.size} runs queued again.`,true);selected.clear();renderListBody();};
+  $('#del').onclick=()=>confirmDlg({
+    title:`Delete ${selected.size} run${selected.size>1?'s':''}?`,
+    body:`The run history and logs of ${[...selected].map(id=>runs.find(r=>r.id===id).name).join(', ')} are deleted. The pipelines stay. This cannot be undone.`,
+    ok:`Delete ${selected.size} run${selected.size>1?'s':''}`,
+    onOk:()=>{toast(`${selected.size} runs deleted.`,true);selected.clear();renderListBody();}
+  });
+}
+function renderListBody(){
+  const b=$('#listBody'); if(!b) return;
+  $('#bulk').classList.toggle('show',selected.size>0);
+  $('#tools').style.display = selected.size>0?'none':'flex';
+  if(selected.size) $('#bulkN').textContent=`${selected.size} selected`;
+  if(demoState==='loading'){
+    b.innerHTML=`<div class="tablewrap" aria-busy="true"><table><thead><tr><th class="chk"></th><th>Pipeline</th><th>Status</th><th class="hide-sm">Owner</th><th class="hide-sm">Updated</th><th class="num hide-sm">Cost (€)</th></tr></thead><tbody>
+    ${Array.from({length:8}).map((_,i)=>`<tr style="cursor:default"><td class="chk"></td><td><div class="skel" style="width:${140+i%3*30}px"></div></td><td><div class="skel" style="width:70px"></div></td><td class="hide-sm"><div class="skel" style="width:90px"></div></td><td class="hide-sm"><div class="skel" style="width:40px"></div></td><td class="hide-sm"><div class="skel" style="width:50px;margin-left:auto"></div></td></tr>`).join('')}
+    </tbody></table></div><span class="sr-only">Loading runs</span>`;return;
+  }
+  if(demoState==='empty'){
+    b.innerHTML=`<div class="state"><h2>No runs yet</h2><p>Runs appear here as soon as a pipeline starts. Create a pipeline and schedule it, or start it by hand.</p><button class="btn" data-go="form"><i class="ti ti-plus" aria-hidden="true"></i>New pipeline</button></div>`;bindGo();return;
+  }
+  if(demoState==='filtered'){
+    b.innerHTML=`<div class="state"><h2>No runs match these filters</h2><p>Status "Failed" and owner "Sofie Maes" in the last 7 days gave no results.</p><button class="btn secondary" id="clr">Clear filters</button></div>`;
+    $('#clr').onclick=()=>{$('#demoState').value='data';demoState='data';renderListBody();};return;
+  }
+  if(demoState==='error'){
+    b.innerHTML=`<div class="state error" role="alert"><h2>Could not load runs</h2><p>The orchestration service did not respond within 30 seconds. Your pipelines keep running. Try again in a minute.</p><button class="btn" id="retry"><i class="ti ti-refresh" aria-hidden="true"></i>Retry</button>
+    <details><summary>Details</summary><pre>GET /api/runs?since=7d  504 Gateway Timeout
+Request id 7f3c-91aa  19 Dec 2026 20:41 CET</pre></details></div>`;
+    $('#retry').onclick=()=>{$('#demoState').value='loading';demoState='loading';renderListBody();setTimeout(()=>{$('#demoState').value='data';demoState='data';renderListBody();},1200);};return;
+  }
+  b.innerHTML=`<div class="tablewrap"><table>
+  <thead><tr><th class="chk"><input type="checkbox" id="all" aria-label="Select all runs"></th><th>Pipeline</th><th>Status</th><th class="hide-sm">Owner</th><th class="hide-sm">Updated (CET)</th><th class="hide-sm">Duration</th><th class="num hide-sm">Cost (€)</th><th class="hide-sm"><span class="sr-only">Actions</span></th></tr></thead>
+  <tbody>${runs.map(r=>`<tr data-id="${r.id}" class="${selected.has(r.id)?'sel':''}">
+    <td class="chk"><input type="checkbox" aria-label="Select ${r.name}" ${selected.has(r.id)?'checked':''}></td>
+    <td><span class="name">${r.name}</span> <span class="meta hide-sm">${r.client}</span></td>
+    <td><span class="status">${r.att?'<span class="mark" aria-hidden="true"></span>':''}${r.status}</span></td>
+    <td class="hide-sm">${r.owner}</td><td class="hide-sm">${r.updated}</td><td class="hide-sm meta">${r.dur}</td>
+    <td class="num hide-sm">${r.cost?fmt.format(r.cost):'<span class="meta">0.00</span>'}</td>
+    <td class="hide-sm"><button class="btn ghost icon rowmenu" aria-label="More actions for ${r.name}"><i class="ti ti-dots" aria-hidden="true"></i></button></td></tr>`).join('')}</tbody></table></div>
+  <div class="tablefoot"><span>Showing 1 to 10 of 1,284</span><div class="pager"><button aria-label="Previous page"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><button aria-current="true">1</button><button>2</button><button>3</button><button aria-label="Next page"><i class="ti ti-chevron-right" aria-hidden="true"></i></button></div></div>`;
+  b.querySelectorAll('tbody tr').forEach(tr=>{
+    const cb=tr.querySelector('input');
+    cb.onclick=e=>{e.stopPropagation();cb.checked?selected.add(tr.dataset.id):selected.delete(tr.dataset.id);renderListBody();};
+    tr.querySelector('.rowmenu').onclick=e=>{e.stopPropagation();toast('Row menu: open, rerun, copy id, delete.');};
+    tr.onclick=()=>go('detail',tr.dataset.id);
+  });
+  $('#all').checked = selected.size===runs.length;
+  $('#all').onclick=e=>{e.target.checked?runs.forEach(r=>selected.add(r.id)):selected.clear();renderListBody();};
+}
+
+/* DETAIL */
+function renderDetail(){
+  const r=runs.find(x=>x.id===current)||runs[0];
+  crumbs([['Runs','runs'],[r.name]]);
+  const failed=r.status==='Failed';
+  content.innerHTML=`
+  <div class="pagehead">
+    <div class="grow"><h1>${r.name}</h1><p class="sub">${failed?'Failed at 14:05 CET, step 3 of 5: source table <span class="nowrap">sales.orders_v2</span> is missing.':r.status+', last update '+r.updated+(r.updated.includes(':')?' CET':'')+'.'}</p></div>
+    <div class="actions"><button class="btn secondary">Edit pipeline</button><button class="btn" id="rerunOne"><i class="ti ti-refresh" aria-hidden="true"></i>Rerun</button></div>
+  </div>
+  ${failed?`<div class="alert" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><p><strong>The source changed.</strong> The table was renamed in the source system on 18 Dec. Update the mapping in step 3, then rerun.</p><button class="btn secondary sm">Open step 3</button></div>`:''}
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Logs</button><button role="tab" aria-selected="false">Lineage</button><button role="tab" aria-selected="false">Settings</button></div>
+  <div class="split">
+    <section class="panel"><div class="label">Steps</div>
+      <ol class="steps">
+        <li><span class="t">14:01</span><div><div class="what">Extract</div><div class="meta">3 sources, 412,880 rows</div></div><span>Done</span></li>
+        <li><span class="t">14:03</span><div><div class="what">Validate</div><div class="meta">0 rows rejected</div></div><span>Done</span></li>
+        <li><span class="t">14:05</span><div><div class="what">Map to model</div><div class="meta">${failed?'Table sales.orders_v2 not found':'Mapped 14 tables'}</div></div><span class="status">${failed?'<span class="mark" aria-hidden="true"></span>Failed':'Done'}</span></li>
+        <li><span class="t">-</span><div><div class="what">Load</div><div class="meta">${failed?'Skipped':'Loaded to lakehouse'}</div></div><span class="${failed?'meta':''}">${failed?'Skipped':'Done'}</span></li>
+        <li><span class="t">-</span><div><div class="what">Refresh semantic model</div><div class="meta">Power BI, Sales model</div></div><span class="${failed?'meta':''}">${failed?'Skipped':'Done'}</span></li>
+      </ol>
+    </section>
+    <aside class="panel"><div class="label">Properties</div>
+      <dl class="props">
+        <dt>Owner</dt><dd>${r.owner}</dd>
+        <dt>Client</dt><dd>${r.client}</dd>
+        <dt>Schedule</dt><dd>Daily, 14:00 CET</dd>
+        <dt>Duration</dt><dd>${r.dur}</dd>
+        <dt>Cost</dt><dd class="tabular">€&nbsp;${fmt.format(r.cost)}</dd>
+        <dt>Platform</dt><dd>Microsoft Fabric</dd>
+        <dt>Run id</dt><dd class="tabular">7f3c-91aa</dd>
+      </dl>
+    </aside>
+  </div>`;
+  $('#rerunOne').onclick=e=>busy(e.currentTarget,()=>toast(`${r.name} queued. It starts within a minute.`,true));
+}
+
+/* DASHBOARD */
+function renderDash(){
+  crumbs([['Overview']]);
+  const teams=[['Retail client',38.6,true],['Logistics',21.2],['Finance',14.9],['Marketing',9.4],['HR',4.1]];
+  const max=Math.max(...teams.map(t=>t[1]));
+  content.innerHTML=`
+  <div class="pagehead"><div class="grow"><h1>Overview, week 51</h1><p class="sub">Failed runs doubled to 14, mostly Retail client after a source change on 18 Dec.</p></div>
+  <div class="actions"><button class="filter">Week 51 <i class="ti ti-chevron-down" aria-hidden="true" style="font-size:14px"></i></button></div></div>
+  <section class="kpis" aria-label="Key figures">
+    <div class="kpi att"><div class="label">Failed runs</div><div class="fig tabular">14</div><div class="cmp">+7 vs week 50</div><div class="st"><span class="mark" aria-hidden="true"></span>Behind</div></div>
+    <div class="kpi"><div class="label">Success rate</div><div class="fig tabular">98.9%</div><div class="cmp">-0.6 pt vs week 50</div><div class="st">On target</div></div>
+    <div class="kpi"><div class="label">Platform cost</div><div class="fig tabular nowrap">€&nbsp;1,842</div><div class="cmp">+4% vs week 50</div><div class="st">Within budget</div></div>
+    <div class="kpi"><div class="label">Data freshness</div><div class="fig tabular nowrap">2&nbsp;h</div><div class="cmp">Median age at 09:00 CET</div><div class="st">On target</div></div>
+  </section>
+  <section class="chartcard"><h2>Retail client accounts for 9 of the 14 failed runs</h2>
+    <div class="bars" role="img" aria-label="Share of failed runs by client: Retail client 38.6%, Logistics 21.2%, Finance 14.9%, Marketing 9.4%, HR 4.1%">
+      ${teams.map(t=>`<div class="bar ${t[2]?'hi':''}"><span class="lbl">${t[0]}</span><div class="track"><div class="fill" style="width:${t[1]/max*100}%"></div></div><span class="v tabular">${t[1].toFixed(1)}%</span></div>`).join('')}
+    </div>
+    <p class="source">Source: orchestration log, refreshed 19 Dec 2026 20:00 CET</p>
+  </section>
+  <section class="chartcard"><h2>Cost per day stays flat, except the month-end close on 10 Dec</h2>
+    ${costChart()}
+    <p class="source">Source: Azure cost management, refreshed 19 Dec 2026 06:00 CET</p>
+  </section>`;
+  bindGo();
+}
+function costChart(){
+  const d=[212,238,226,231,604,248,219,240,236,229,233,251,244,238];
+  const W=880,H=200,p=32,bw=(W-p)/d.length-8,mx=650;
+  return `<svg viewBox="0 0 ${W} ${H+28}" width="100%" role="img" aria-label="Daily platform cost over 14 days, between 212 and 251 euro, with a peak of 604 euro on 10 December">
+    <line x1="${p}" x2="${W}" y1="${H}" y2="${H}" stroke="#000075" stroke-width="1"/>
+    ${d.map((v,i)=>{const x=p+i*(bw+8)+4,h=v/mx*(H-20),hi=v>500;
+      return `<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="${hi?'#d5693a':'#000075'}"/>
+      ${hi?`<text x="${x+bw/2}" y="${H-h-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#000075">€ 604</text>`:''}
+      <text x="${x+bw/2}" y="${H+18}" text-anchor="middle" font-size="11" fill="#3939a0">${i+6}</text>`}).join('')}
+  </svg>`;
+}
+
+/* FORM */
+function renderForm(){
+  crumbs([['Runs','runs'],['New pipeline']]);
+  content.innerHTML=`
+  <div class="formwrap">
+  <div class="pagehead"><div class="grow"><h1>New pipeline</h1><p class="sub">The pipeline is created paused. You start it from its page.</p></div></div>
+  <div class="alert formsummary" id="sum" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><p>Fix 2 fields before you create the pipeline.</p></div>
+  <form id="f" novalidate>
+    <div class="formsec"><div class="label">General</div>
+      <div class="field" id="fName"><label for="name">Name</label><input class="input" id="name" aria-describedby="nameHelp nameErr"><span class="help" id="nameHelp">Letters, numbers and dashes. Shown in alerts and the run list.</span><span class="err" id="nameErr"><i class="ti ti-alert-circle" aria-hidden="true"></i>Enter a name, for example Sales-daily.</span></div>
+      <div class="field"><label for="client">Client</label><select class="input" id="client"><option>Retail client</option><option>Finance</option><option>Logistics</option><option>HR</option></select></div>
+      <div class="field"><label for="desc">Description <span class="opt">(optional)</span></label><textarea class="input" id="desc"></textarea></div>
+    </div>
+    <div class="formsec"><div class="label">Schedule</div>
+      <div class="field" id="fTime"><label for="time">Daily start time (CET)</label><input class="input" id="time" style="max-width:160px" placeholder="HH:MM" aria-describedby="timeErr"><span class="err" id="timeErr"><i class="ti ti-alert-circle" aria-hidden="true"></i>Use the format HH:MM, for example 06:30.</span></div>
+      <div class="field"><label for="alert">Send failures to</label><input class="input" id="alert" value="data-team@example.com"><span class="help">One address. Use a team mailbox, not a person.</span></div>
+    </div>
+    <div class="formactions"><button class="btn" type="submit" id="create">Create pipeline</button><button class="btn ghost" type="button" data-go="runs">Cancel</button></div>
+  </form></div>`;
+  bindGo();
+  const check=(id,wrap,ok)=>{const el=$('#'+id);const good=ok(el.value.trim());$('#'+wrap).classList.toggle('invalid',!good);el.setAttribute('aria-invalid',!good);return good;};
+  const vName=()=>check('name','fName',v=>/^[A-Za-z0-9-]{3,}$/.test(v));
+  const vTime=()=>check('time','fTime',v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v));
+  $('#name').onblur=vName; $('#time').onblur=vTime;
+  $('#f').onsubmit=e=>{e.preventDefault();
+    const a=vName(),b=vTime();
+    if(!a||!b){const n=[a,b].filter(x=>!x).length;$('#sum').classList.add('show');$('#sum p').textContent=`Fix ${n} field${n>1?'s':''} before you create the pipeline.`;$(!a?'#name':'#time').focus();return;}
+    $('#sum').classList.remove('show');
+    busy($('#create'),()=>{toast(`Pipeline ${$('#name').value} created. It is paused.`);go('runs');});
+  };
+}
+
+/* SETTINGS */
+function renderSettings(){
+  crumbs([['Settings']]);
+  content.innerHTML=`
+  <div class="pagehead"><div class="grow"><h1>Settings</h1><p class="sub">Settings apply to every pipeline in this workspace.</p></div></div>
+  <div class="settings">
+    <ul class="setnav"><li><a aria-current="true">Notifications</a></li><li><a>Access</a></li><li><a>Connections</a></li><li><a>Danger zone</a></li></ul>
+    <div>
+      <section class="panel" style="margin-bottom:24px"><div class="label">Notifications</div>
+        <div class="field"><label for="dig">Daily summary at</label><select class="input" id="dig" style="max-width:200px"><option>08:00 CET</option><option>09:00 CET</option><option>Off</option></select></div>
+        <div class="field"><label for="thr">Alert after</label><select class="input" id="thr" style="max-width:200px"><option>1 failed run</option><option>2 failed runs in a row</option></select><span class="help">Alerts go to the address set on each pipeline.</span></div>
+        <button class="btn" id="saveN">Save notifications</button>
+      </section>
+      <section class="panel danger"><div class="label">Danger zone</div>
+        <div class="row"><div><strong>Pause all pipelines</strong><div class="help">Scheduled runs stop until you resume them. Running jobs finish.</div></div><button class="btn secondary sm" id="pause">Pause all</button></div>
+        <div class="row"><div><strong>Delete workspace</strong><div class="help">Deletes 42 pipelines and their run history. Data in the lakehouse stays.</div></div><button class="btn secondary sm" id="delWs">Delete workspace</button></div>
+      </section>
+    </div>
+  </div>`;
+  $('#saveN').onclick=e=>busy(e.currentTarget,()=>toast('Notifications saved.'));
+  $('#pause').onclick=()=>confirmDlg({title:'Pause all 42 pipelines?',body:'Scheduled runs stop until you resume them. Runs in progress finish.',ok:'Pause all',onOk:()=>toast('All pipelines paused.',true)});
+  $('#delWs').onclick=()=>confirmDlg({title:'Delete workspace Data Operations?',body:'All 42 pipelines and their run history are deleted. Data in the lakehouse stays. This cannot be undone.',ok:'Delete workspace',typeName:'Data Operations',onOk:()=>toast('Demo only: nothing was deleted.')});
+}
+
+/* Shared */
+function bindGo(){document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));}
+function busy(btn,done){const html=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${btn.textContent}`;setTimeout(()=>{btn.disabled=false;btn.innerHTML=html;done();},900);}
+function toast(msg,undo){
+  const t=document.createElement('div');t.className='toast';t.innerHTML=`<span style="flex:1">${msg}</span>${undo?'<button>Undo</button>':''}`;
+  if(undo)t.querySelector('button').onclick=()=>{t.remove();toast('Undone.');};
+  $('#toasts').appendChild(t);setTimeout(()=>t.remove(),5000);
+}
+let lastFocus=null;
+function confirmDlg({title,body,ok,onOk,typeName}){
+  lastFocus=document.activeElement;
+  $('#dlgTitle').textContent=title;$('#dlgBody').textContent=body;$('#dlgOk').textContent=ok;
+  $('#dlgExtra').innerHTML=typeName?`<div class="field"><label for="typeIt">Type <strong>${typeName}</strong> to confirm</label><input class="input" id="typeIt"></div>`:'';
+  const okB=$('#dlgOk');okB.disabled=!!typeName;
+  if(typeName)$('#typeIt').oninput=e=>okB.disabled=e.target.value!==typeName;
+  $('#overlay').classList.add('show');(typeName?$('#typeIt'):$('#dlgCancel')).focus();
+  okB.onclick=()=>{close();onOk();};
+}
+function close(){$('#overlay').classList.remove('show');lastFocus&&lastFocus.focus();}
+$('#dlgCancel').onclick=close;
+$('#overlay').onclick=e=>{if(e.target.id==='overlay')close();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else $('#sidebar').classList.remove('open');}});
+document.querySelectorAll('.nav a').forEach(a=>{a.tabIndex=0;a.onclick=()=>go(a.dataset.view);a.onkeydown=e=>{if(e.key==='Enter')go(a.dataset.view);};});
+$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#demoState').onchange=e=>{demoState=e.target.value;selected.clear();if(view!=='runs')go('runs');else renderListBody();};
+go('runs');
+</script>
+</body>
+</html>
