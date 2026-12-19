@@ -16,6 +16,9 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 - [ ] Inter, weights 400, 500 and 600 only, no italics, no uppercase buttons. Numbers use `tabular-nums`, names do not.
 - [ ] Compact sizes: 13 px body, 30 px controls, 32 px table rows, 48 px top bar.
 
+- [ ] Tables: sortable columns sort from the header label with `aria-sort`; categorical columns filter from the header funnel; active filters appear as chips; a no-match row offers Clear filters.
+- [ ] Sort and filter state is in the URL query.
+
 ## Colour
 - [ ] Blue is the only UI colour; orange only as the one chart highlight. No cream, red, green or yellow. At most three blue things per view.
 - [ ] Charts use the brand palette in order, axes blue 55%, gridlines blue 18%, source line bottom-left.

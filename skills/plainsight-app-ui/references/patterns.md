@@ -27,9 +27,9 @@ For: candidates, pipelines, invoices, runs, clients. Most screens.
 Page title                            [Export] [New item]
 1.284 runs, 12 need review
 
-[Search……………]  [⊕ Status] [⊕ Owner] [Period: Last 7 days ×]   [View]
+[Search……………]  [Period Last 7 days ×] [Status Failed ×]  Clear all   [View]
 ┌──────────────────────────────────────────────────────────┐
-│ □ Pipeline        Status        Owner    Updated   Cost (€) │  #fafafa, 11 px muted
+│ □ Pipeline ⏷      Status ⏷1     Owner ⏷  Updated   Cost (€)↓│  #fafafa, 11 px muted; click label = sort, ⏷ = filter
 │ □ Sales-daily     • Failed      Sander   14:05     12,40  … │  32 px rows, blue = attention
 │ □ Finance-month   · Succeeded   Bo       Yesterday  3,10  … │
 └──────────────────────────────────────────────────────────┘
@@ -37,6 +37,7 @@ Showing 1 to 50 of 1.284                     ‹ 1 2 3 … 26 ›
 ```
 
 - The line under the title states the count and what needs attention.
+- Sort by clicking a column label; filter with the funnel icon in the header (DESIGN.md, Tables). Active filters also show as chips in the toolbar.
 - Selecting rows shows a bulk action bar replacing the filter row: "3 selected  [Rerun] [Delete] Cancel".
 - Row click opens the detail page (or a side sheet for quick edits).
 - States: skeleton rows, empty with create action, filtered-empty with clear filters, error with retry.

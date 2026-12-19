@@ -1,6 +1,6 @@
 # Plainsight App Design System
 
-Version 2.1, December 2026. Apps use a deliberately minimal look: white and near-black, with Plainsight blue `#000075` as the only UI colour. From the brand kit (https://plainsightpro.github.io/brand-kit/) apps take the logo, Inter, the voice, the chart palette (section 6) and the triangle graphics on a few welcome screens (section 13). Cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps.
+Version 2.2, December 2026. Apps use a deliberately minimal look: white and near-black, with Plainsight blue `#000075` as the only UI colour. From the brand kit (https://plainsightpro.github.io/brand-kit/) apps take the logo, Inter, the voice, the chart palette (section 6) and the triangle graphics on a few welcome screens (section 13). Cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps.
 
 ## 1. Principles
 
@@ -108,7 +108,16 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 - Rows: 32 px, hairline separators, no zebra. Hover `#f5f5f5`. Selected `--primary-soft` with a blue checkbox.
 - Name column at weight 500 near-black, with its context (client, type) after it in muted text.
 - Numbers right-aligned, tabular, unit in the header ("Cost (€)").
-- Toolbar: search (220 px), then filters as dashed-outline buttons with a `circle-plus` icon ("+ Status"), active filters as outlined chips ("Period: Last 7 days ×"), a ghost "View" button at the far right. Page-level actions (Export, New) sit in the page header, not the toolbar.
+- **Sort and filter live in the column headers.** Every column that holds comparable values is sortable; every column with a limited set of values (status, owner, client, type) is filterable.
+  - Click the header label to sort: ascending, descending, then back to the default order. The active column shows a blue `arrow-up` or `arrow-down` and near-black label, and sets `aria-sort` on the `<th>`. Inactive columns show a faint `arrows-sort` icon on hover only. One sort column at a time.
+  - Filterable columns have a small `filter` icon button after the label, visible on header hover, on keyboard focus and whenever a filter is active. Active: `filter-filled` icon in blue with the number of selected values ("▼ 1").
+  - The filter icon opens a 228 px popover: "Sort A to Z" and "Sort Z to A" (or "Newest first", "Highest first" for dates and numbers), a hairline, then the values as checkboxes with their counts, a search box when there are more than 6 values, and "Clear" and "Done" at the bottom. Checking a value filters the table at once; there is no Apply button. Esc or a click outside closes it.
+  - Numeric and date columns get sort only, unless the user needs a range; then the popover shows "from" and "to" inputs.
+  - Build it with TanStack Table (`getSortedRowModel`, `getFilteredRowModel`, `getFacetedUniqueValues` for counts) and one shared `DataTableColumnHeader` component, so every table in every app behaves the same.
+  - With server-side data, sort and filter on the server and keep the same header UI; put sort and filters in the URL query so a filtered view can be shared and survives a refresh.
+- Toolbar above the table: search (220 px) on the left, then every active filter as an outlined chip ("Status Succeeded ×", "Owner Sofie Maes ×"), plus fixed scope chips such as "Period Last 7 days", then a ghost "Clear all" when any filter is on, and a ghost "View" button (columns, density) at the far right. Header filters and chips are the same state: removing a chip clears that header filter.
+- When filters leave no rows: keep the header and chips, show one row "No runs match these filters." with a "Clear filters" button. The footer says "5 of 20 runs match".
+- Page-level actions (Export, New) sit in the page header, not the toolbar.
 - Selecting rows swaps the toolbar for a bulk bar: "2 selected", small secondary buttons, ghost Cancel.
 - Row actions in a `dots` menu at the end, faded until the row is hovered.
 - Pagination below, 12 px muted: "Showing 1 to 20 of 1,284", default 20 rows per page.

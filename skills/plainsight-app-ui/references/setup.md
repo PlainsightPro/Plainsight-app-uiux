@@ -41,6 +41,7 @@ shadcn's defaults need these changes once per repo (or once in the Plainsight re
 | `table` | `TableHeader`: `bg-muted`; `TableHead`: `h-8 text-2xs font-medium text-muted-foreground`; `TableRow`: `h-8 hover:bg-accent data-[state=selected]:bg-primary-soft`; `TableCell`: `px-2.5 py-0`. |
 | `badge` | `rounded-sm border border-border-strong bg-transparent text-2xs font-medium`. |
 | `sidebar` | `--sidebar-*` tokens; width 208 px; menu button `h-[30px] font-medium`; active item `bg-sidebar-accent ring-1 ring-border` with the icon in `text-primary`. |
+| `data-table` | Add one shared `DataTableColumnHeader` (label as sort button with `arrow-up`/`arrow-down`/`arrows-sort`, funnel button opening a `Popover` with sort items and faceted checkbox values) and `DataTableToolbar` (search, filter chips, Clear all, View). Every table uses these two; no table builds its own header. |
 | `tabs` | Underline style: active trigger `border-b-2 border-primary text-foreground`, inactive `text-muted-foreground`. |
 | icons | Replace `lucide-react` imports with `@tabler/icons-react`, size 16, stroke 1.5. |
 
