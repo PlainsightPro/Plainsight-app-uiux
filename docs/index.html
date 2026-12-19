@@ -18,6 +18,8 @@
   --fg:#0a0a0a;--fg2:#525252;--muted:#6b6b6b;
   --border:#ebebeb;--border-strong:#d4d4d4;--input:#8f8f8f;
   --r-sm:4px;--r-md:6px;
+  --chart-hi:#d5693a;          /* brand chart highlight: only inside charts */
+  --chart-axis:rgba(0,0,117,.55);--chart-grid:rgba(0,0,117,.18);
   --sidebar-w:208px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -150,7 +152,9 @@ tbody tr:not(:hover) .rowmenu{opacity:.5}
 /* States */
 .skel{height:10px;background:var(--hover);border-radius:3px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
-.state{border:1px solid var(--border);border-radius:var(--r-md);padding:40px 28px}
+.state{border:1px solid var(--border);border-radius:var(--r-md);padding:40px 28px;position:relative;overflow:hidden}
+.tri{position:absolute;pointer-events:none;opacity:.12;width:150px}
+.tri.a{right:-34px;top:-62px}.tri.b{right:56px;top:-26px}
 .state h2{font-size:14px;line-height:20px;font-weight:600;margin-bottom:2px}
 .state p{margin-bottom:14px;max-width:480px;color:var(--fg2)}
 .state .ti-big{font-size:20px;color:var(--muted);margin-bottom:10px;display:block}
@@ -169,6 +173,7 @@ details pre{margin-top:6px;background:var(--subtle);border:1px solid var(--borde
 .panel .label{margin-bottom:10px}
 dl.props{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
 dl.props dt{color:var(--muted)}
+.tool{display:inline-flex;align-items:center;gap:6px}
 .steps{list-style:none}
 .steps li{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);align-items:start}
 .steps li:last-child{border-bottom:0}
@@ -189,12 +194,12 @@ dl.props dt{color:var(--muted)}
 .kpi .st{margin-top:6px}
 .chartcard{border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:16px}
 .chartcard h2{font-size:13px;line-height:20px;font-weight:600;margin-bottom:12px}
-.source{font-size:11px;color:var(--muted);margin-top:10px}
+.source{font-size:10px;color:var(--muted);margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
 .bars{display:flex;flex-direction:column;gap:6px}
 .bar{display:grid;grid-template-columns:140px 1fr 56px;gap:10px;align-items:center}
 .bar .track{height:14px}
-.bar .fill{height:100%;background:var(--border-strong);border-radius:2px}
-.bar.hi .fill{background:var(--blue)}
+.bar .fill{height:100%;background:var(--blue)}
+.bar.hi .fill{background:var(--chart-hi)}
 .bar.hi .lbl{font-weight:500}
 .bar .v{text-align:right;color:var(--fg2)}
 .bar.hi .v{color:var(--fg);font-weight:500}
@@ -217,6 +222,17 @@ dl.props dt{color:var(--muted)}
 .danger .row:last-child{border-bottom:0}
 .danger .row div{flex:1}
 .danger .row strong{font-weight:500}
+
+/* Sign-in */
+.signin{position:fixed;inset:29px 0 0 0;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:30}
+.signin[hidden]{display:none}
+.signin .tri{opacity:.12;width:260px}
+.signin .s1{right:-60px;top:-110px}.signin .s2{right:110px;top:-50px}
+.signbox{width:340px;border:1px solid var(--border);border-radius:var(--r-md);padding:28px;background:#fff;position:relative}
+.signbox img{display:block;margin-bottom:24px}
+.signbox h1{margin-bottom:2px}
+.signbox .sub{margin-bottom:20px}
+.signbox .help{margin-top:14px}
 
 /* Dialog + toast */
 .overlay{position:fixed;inset:0;background:rgba(10,10,10,.32);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -284,6 +300,7 @@ dl.props dt{color:var(--muted)}
       <option value="error">Error</option>
     </select>
   </label>
+  <a href="#" id="toSignin">Sign-in page</a>
   <span class="spacer"></span>
   <a href="https://github.com/PlainsightPro/Plainsight-app-uiux">Guidelines on GitHub</a>
 </div>
@@ -291,7 +308,7 @@ dl.props dt{color:var(--muted)}
 <div class="shell">
   <nav class="sidebar" id="sidebar" aria-label="Main">
     <div class="logo">
-      <img src="assets/plainsight-logo-blue.svg" alt="Plainsight">
+      <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight">
       <div class="app-name">DataOps</div>
     </div>
     <div class="nav">
@@ -316,6 +333,18 @@ dl.props dt{color:var(--muted)}
     </header>
 
     <main class="content" id="content" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="signin" id="signin" hidden>
+  <img class="tri s1" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
+  <img class="tri s2" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
+  <div class="signbox">
+    <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight" width="120">
+    <h1>Sign in to DataOps</h1>
+    <p class="sub">Use your Plainsight or client Microsoft account.</p>
+    <button class="btn" id="signBtn" style="width:100%;justify-content:center"><i class="ti ti-brand-windows" aria-hidden="true"></i>Sign in with Microsoft</button>
+    <p class="help">Access is managed in Microsoft Entra. Ask your workspace owner if you cannot sign in.</p>
   </div>
 </div>
 
@@ -420,7 +449,7 @@ function renderListBody(){
     </tbody></table></div><span class="sr-only">Loading runs</span>`;return;
   }
   if(demoState==='empty'){
-    b.innerHTML=`<div class="state"><i class="ti ti-list-details ti-big" aria-hidden="true"></i><h2>No runs yet</h2><p>Runs appear here as soon as a pipeline starts. Create a pipeline and schedule it, or start it by hand.</p><button class="btn" data-go="form"><i class="ti ti-plus" aria-hidden="true"></i>New pipeline</button></div>`;bindGo();return;
+    b.innerHTML=`<div class="state"><img class="tri a" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true"><img class="tri b" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true"><i class="ti ti-list-details ti-big" aria-hidden="true"></i><h2>No runs yet</h2><p>Runs appear here as soon as a pipeline starts. Create a pipeline and schedule it, or start it by hand.</p><button class="btn" data-go="form"><i class="ti ti-plus" aria-hidden="true"></i>New pipeline</button></div>`;bindGo();return;
   }
   if(demoState==='filtered'){
     b.innerHTML=`<div class="state"><i class="ti ti-filter-off ti-big" aria-hidden="true"></i><h2>No runs match these filters</h2><p>Status "Failed" and owner "Sofie Maes" in the last 7 days gave no results.</p><button class="btn secondary" id="clr">Clear filters</button></div>`;
@@ -481,7 +510,7 @@ function renderDetail(){
         <dt>Schedule</dt><dd>Daily, 14:00 CET</dd>
         <dt>Duration</dt><dd>${r.dur}</dd>
         <dt>Cost</dt><dd class="tabular">€&nbsp;${fmt.format(r.cost)}</dd>
-        <dt>Platform</dt><dd>Microsoft Fabric</dd>
+        <dt>Platform</dt><dd class="tool"><img src="https://plainsightpro.github.io/brand-kit/assets/logos/tools/microsoft-fabric.svg" alt="" width="14" height="14">Microsoft Fabric</dd>
         <dt>Run id</dt><dd class="tabular">7f3c-91aa</dd>
       </dl>
     </aside>
@@ -519,11 +548,13 @@ function costChart(){
   const d=[212,238,226,231,604,248,219,240,236,229,233,251,244,238];
   const W=880,H=150,p=32,bw=(W-p)/d.length-8,mx=650;
   return `<svg viewBox="0 0 ${W} ${H+28}" width="100%" role="img" aria-label="Daily platform cost over 14 days, between 212 and 251 euro, with a peak of 604 euro on 10 December">
-    <line x1="${p}" x2="${W}" y1="${H}" y2="${H}" stroke="#d4d4d4" stroke-width="1"/>
+    <line x1="${p}" x2="${W}" y1="${H}" y2="${H}" stroke="rgba(0,0,117,.55)" stroke-width="1"/>
+    <line x1="${p}" x2="${W}" y1="${H-250/mx*(H-20)}" y2="${H-250/mx*(H-20)}" stroke="rgba(0,0,117,.18)" stroke-width="1"/>
+    <text x="0" y="${H-250/mx*(H-20)+3}" font-size="10" fill="rgba(0,0,117,.55)">€250</text>
     ${d.map((v,i)=>{const x=p+i*(bw+8)+4,h=v/mx*(H-20),hi=v>500;
-      return `<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="${hi?'#000075':'#d4d4d4'}" rx="2"/>
+      return `<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="${hi?'#d5693a':'#000075'}"/>
       ${hi?`<text x="${x+bw/2}" y="${H-h-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#0a0a0a">€ 604</text>`:''}
-      <text x="${x+bw/2}" y="${H+18}" text-anchor="middle" font-size="10" fill="#6b6b6b">${i+6}</text>`}).join('')}
+      <text x="${x+bw/2}" y="${H+18}" text-anchor="middle" font-size="10" fill="rgba(0,0,117,.55)">${i+6}</text>`}).join('')}
   </svg>`;
 }
 
@@ -606,6 +637,8 @@ $('#dlgCancel').onclick=close;
 $('#overlay').onclick=e=>{if(e.target.id==='overlay')close();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else $('#sidebar').classList.remove('open');}});
 document.querySelectorAll('.nav a').forEach(a=>{a.tabIndex=0;a.onclick=()=>go(a.dataset.view);a.onkeydown=e=>{if(e.key==='Enter')go(a.dataset.view);};});
+$('#toSignin').onclick=e=>{e.preventDefault();$('#signin').hidden=false;$('#signBtn').focus();};
+$('#signBtn').onclick=()=>{$('#signin').hidden=true;go('runs');};
 $('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
 $('#demoState').onchange=e=>{demoState=e.target.value;selected.clear();if(view!=='runs')go('runs');else renderListBody();};
 go('runs');

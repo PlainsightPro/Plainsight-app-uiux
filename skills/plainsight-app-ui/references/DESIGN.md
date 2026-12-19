@@ -1,6 +1,6 @@
 # Plainsight App Design System
 
-Version 2.0, December 2026. Apps use a deliberately minimal look: white and near-black, with Plainsight blue `#000075` as the only colour. Decks, documents and marketing pages keep the full brand kit (cream, orange, triangles) from PlainsightPro/brand-kit; apps do not. Logo, typeface (Inter) and voice still come from the brand kit.
+Version 2.1, December 2026. Apps use a deliberately minimal look: white and near-black, with Plainsight blue `#000075` as the only UI colour. From the brand kit (https://plainsightpro.github.io/brand-kit/) apps take the logo, Inter, the voice, the chart palette (section 6) and the triangle graphics on a few welcome screens (section 13). Cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps.
 
 ## 1. Principles
 
@@ -20,7 +20,7 @@ Version 2.0, December 2026. Apps use a deliberately minimal look: white and near
 | Components | shadcn/ui (Radix primitives), themed with `plainsight-theme.css` |
 | Tables | shadcn `data-table` on TanStack Table |
 | Forms | react-hook-form + zod, shadcn `form` |
-| Charts | shadcn `chart` (Recharts), grays plus blue for the point that matters |
+| Charts | shadcn `chart` (Recharts) with the brand kit chart palette (section 6) |
 | Icons | Tabler Icons outline (`@tabler/icons-react`), 16 px, stroke 1.5 |
 | Toasts | shadcn `sonner` |
 | Dates | date-fns, locale nl-BE or en-GB, timezone Europe/Brussels |
@@ -46,7 +46,7 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 | `--primary-soft` | `#f0f0f8` | Selected table rows |
 
 ### Rules
-- **Blue is the only colour.** Everything else is white, gray or near-black. No orange, no cream, no red, green or yellow.
+- **Blue is the only UI colour.** Everything else is white, gray or near-black. No cream, red, green or yellow in the UI. Orange `#d5693a` exists only inside charts, as the brand kit's highlight for the one data point the title is about.
 - Blue is used sparingly: one primary button per view, the focus ring, selection, and the item that needs attention. If more than three things on a screen are blue, remove some.
 - **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. The state that needs attention (Failed, Behind, Needs review) gets a blue dot and blue text at weight 500. Running gets a dark gray dot.
 - Form errors: input border turns near-black and 2 px, message below in near-black with a blue `alert-circle` icon. Never colour alone.
@@ -127,8 +127,14 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 
 **Dashboards and charts**
 - KPI row: one bordered strip with at most four cells divided by hairlines. Each cell: 11 px uppercase label, 24 px figure, comparison in 12 px muted, status word with dot. The figure that needs attention is blue.
-- Charts: all series `#d4d4d4` (second series `#a3a3a3` if needed), the bar or line the title is about in blue. 2 px rounded bar tops. Axis line `#d4d4d4`, labels 10-11 px muted. No gridlines unless values must be read off.
-- Every chart has a title that states the finding and a source line (11 px muted) below.
+- Charts follow the brand kit chart page (https://plainsightpro.github.io/brand-kit/charts.html):
+  - Default: every bar or line in blue `#000075`. Most charts use one colour.
+  - 2 to 4 series with no semantic difference: `#000075`, `#3939A0`, `#7373AA`, `#ADADD4` in that order. Never a new hue.
+  - Actual vs target: actual `#000075`, target `#ADADD4` or a thin blue line.
+  - Highlight: the one bar or point the title is about in orange `#d5693a`. Orange is never a series colour and never appears outside a chart.
+  - Axes and axis labels in blue at 55% (`rgba(0,0,117,.55)`), gridlines in blue at 18%, only where values must be read off. No other colour in the plot area.
+  - Sort bars by value unless the axis is time. Round axis numbers (€42K, not €42,137.50). Label data directly and drop the legend when labels fit.
+- Every chart has a title that states the finding and a source line below, bottom-left, 10 px uppercase muted.
 - No pies over three slices, no donuts, no gauges, no 3D.
 
 ## 7. States
@@ -158,7 +164,7 @@ Every data view implements all of these:
 
 ## 9. Never
 
-Colour other than blue (no orange, cream, red, green, yellow, purple). Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line. Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls as the default. Lorem ipsum.
+UI colour other than blue (no cream, red, green, yellow; orange only inside charts). Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line. Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls as the default. Lorem ipsum.
 
 ## 10. Motion
 
@@ -182,3 +188,21 @@ Colour other than blue (no orange, cream, red, green, yellow, purple). Gradients
 - Under 1024 px the sidebar collapses to 52 px icons; under 768 px it becomes a sheet behind a menu button.
 - Tables under 768 px keep the name and status columns; the rest moves into the detail page.
 - Dialogs become full-screen under 640 px.
+
+## 13. Brand assets in apps
+
+Load assets from the brand kit URL, never from a copy in the app repo, so apps follow brand kit updates. Never redraw, recolour or fill them.
+
+**Logo** (https://plainsightpro.github.io/brand-kit/logos.html)
+- `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg` on white and `#fafafa` (sidebar, sign-in). The white version only on a blue ground, which apps do not use.
+- Minimum 80 px wide on screen (sidebar: 96 px). Clear space at least the height of the "P" on every side. No shadow, outline, stretch or tagline.
+- The app name sits after the logo behind a 1 px hairline divider, 11 px muted, never as part of the wordmark.
+
+**Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
+- `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg`, outline only, as an asymmetric pair bleeding off the top-right corner, 10 to 15% opacity, `pointer-events: none`, `aria-hidden="true"`, `alt=""`.
+- Only on welcome moments: the sign-in page, the first-use empty state ("No items yet"), onboarding steps, 404 and 500 pages, and an About or release-notes screen.
+- Never on screens with data: lists, tables, dashboards, charts, forms, detail pages, dialogs. Never as an icon, bullet or status mark. Never larger than a third of the area it sits in.
+- Rockets are not used in apps.
+
+**Tool logos** (https://plainsightpro.github.io/brand-kit/assets/logos/tools/tools.json)
+- To name a platform or tool (Microsoft Fabric, Databricks, Azure, Power BI), place its logo from `tools.json` at 14 to 16 px, unaltered, with the product name beside it. Only next to the name, never as decoration or as a navigation icon.
