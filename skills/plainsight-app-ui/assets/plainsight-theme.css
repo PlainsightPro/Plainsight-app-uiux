@@ -1,6 +1,7 @@
 /*
- * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.1.
- * Minimal: white and near-black, Plainsight blue #000075 as the only UI colour; brand kit chart palette for charts.
+ * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.3, 2026-12-19.
+ * Plainsight blue #000075 is the primary UI colour. At most three blue things per view.
+ * Use at most one orange touch per view for an attention dot or a chart highlight.
  * Do not edit values per app. Client-branded apps copy this file and change --primary only.
  * Light theme only. Every text pairing meets WCAG AA (checked 2026-12-19).
  */
@@ -16,9 +17,10 @@
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
 
-  --primary: #000075;                 /* the only colour */
+  --primary: #000075;
   --primary-foreground: #ffffff;
   --primary-soft: #f0f0f8;            /* selected rows */
+  --attention: #d5693a;              /* status dot, 3.55:1 on white */
 
   --secondary: #ffffff;
   --secondary-foreground: #0a0a0a;
@@ -33,7 +35,7 @@
   --input: #8f8f8f;                   /* 3.2:1 control boundary */
   --ring: #000075;
 
-  /* Brand kit chart palette: series in order, orange only for the one highlighted point */
+  /* Brand kit chart palette. An orange point uses the view's one orange touch. */
   --chart-1: #000075;
   --chart-2: #3939a0;
   --chart-3: #7373aa;
@@ -67,6 +69,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-attention: var(--attention);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -169,6 +172,10 @@
     @apply font-medium text-primary;
   }
   .ps-status[data-attention]::before {
+    @apply bg-attention;
+  }
+  /* Use data-attention="blue" when the view already has its orange touch. */
+  .ps-status[data-attention="blue"]::before {
     @apply bg-primary;
   }
 }

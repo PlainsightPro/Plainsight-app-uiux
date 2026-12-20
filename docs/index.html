@@ -12,13 +12,14 @@
 <style>
 /* Tokens: same values as skills/plainsight-app-ui/assets/plainsight-theme.css */
 :root{
-  --blue:#000075;              /* the only colour */
+  --blue:#000075;              /* primary UI colour */
   --blue-soft:#f0f0f8;         /* blue at ~6% for selected states */
   --bg:#ffffff;--subtle:#fafafa;--hover:#f5f5f5;
   --fg:#0a0a0a;--fg2:#525252;--muted:#6b6b6b;
   --border:#ebebeb;--border-strong:#d4d4d4;--input:#8f8f8f;
   --r-sm:4px;--r-md:6px;
-  --chart-hi:#d5693a;          /* brand chart highlight: only inside charts */
+  --attention:#d5693a;         /* one orange attention dot or chart highlight per view */
+  --chart-hi:var(--attention);
   --chart-axis:rgba(0,0,117,.55);--chart-grid:rgba(0,0,117,.18);
   --sidebar-w:208px;
 }
@@ -137,6 +138,7 @@ input[type=checkbox]{width:14px;height:14px;accent-color:var(--blue);cursor:poin
 .status .dot{width:6px;height:6px;border-radius:50%;background:var(--border-strong)}
 .status.att{color:var(--blue);font-weight:500}
 .status.att .dot{background:var(--blue)}
+.status.att.touch .dot{background:var(--attention)}
 .status.run .dot{background:var(--fg2)}
 .name{font-weight:500;color:var(--fg);font-variant-numeric:normal}
 td .meta,.crumbs,h1{font-variant-numeric:normal}
@@ -492,12 +494,13 @@ Request id 7f3c-91aa  19 Dec 2026 20:41 CET</pre></details></div>`;
     $('#retry').onclick=()=>{$('#demoState').value='loading';demoState='loading';renderListBody();setTimeout(()=>{$('#demoState').value='data';demoState='data';renderListBody();},1200);};return;
   }
   const rows=visibleRuns(), nFilt=activeFilterCount();
+  const attentionRow=rows.find(r=>r.att);
   b.innerHTML=`<div class="tablewrap"><table>
   <thead><tr><th class="chk"><input type="checkbox" id="all" aria-label="Select all visible runs"></th>${cols.map(thHtml).join('')}<th class="hide-sm"><span class="sr-only">Actions</span></th></tr></thead>
   <tbody>${rows.length?rows.map(r=>`<tr data-id="${r.id}" class="${selected.has(r.id)?'sel':''}">
     <td class="chk"><input type="checkbox" aria-label="Select ${r.name}" ${selected.has(r.id)?'checked':''}></td>
     <td><span class="name">${r.name}</span> <span class="meta hide-sm">${r.client}</span></td>
-    <td><span class="status ${r.att?'att':r.status==='Running'?'run':''}"><span class="dot" aria-hidden="true"></span>${r.status}</span></td>
+    <td><span class="status ${r.att?'att':r.status==='Running'?'run':''}${r===attentionRow?' touch':''}"><span class="dot" aria-hidden="true"></span>${r.status}</span></td>
     <td class="hide-sm">${r.owner}</td><td class="hide-sm">${r.updated}</td><td class="hide-sm meta">${r.dur}</td>
     <td class="num hide-sm">${r.cost?fmt.format(r.cost):'<span class="meta">0.00</span>'}</td>
     <td class="hide-sm"><button class="btn ghost icon rowmenu" aria-label="More actions for ${r.name}"><i class="ti ti-dots" aria-hidden="true"></i></button></td></tr>`).join('')
@@ -609,7 +612,7 @@ function renderDetail(){
       <ol class="steps">
         <li><span class="t">14:01</span><div><div class="what">Extract</div><div class="meta">3 sources, 412,880 rows</div></div><span>Done</span></li>
         <li><span class="t">14:03</span><div><div class="what">Validate</div><div class="meta">0 rows rejected</div></div><span>Done</span></li>
-        <li><span class="t">14:05</span><div><div class="what">Map to model</div><div class="meta">${failed?'Table sales.orders_v2 not found':'Mapped 14 tables'}</div></div>${failed?'<span class="status att"><span class="dot" aria-hidden="true"></span>Failed</span>':'<span>Done</span>'}</li>
+        <li><span class="t">14:05</span><div><div class="what">Map to model</div><div class="meta">${failed?'Table sales.orders_v2 not found':'Mapped 14 tables'}</div></div>${failed?'<span class="status att touch"><span class="dot" aria-hidden="true"></span>Failed</span>':'<span>Done</span>'}</li>
         <li><span class="t">-</span><div><div class="what">Load</div><div class="meta">${failed?'Skipped':'Loaded to lakehouse'}</div></div><span class="${failed?'meta':''}">${failed?'Skipped':'Done'}</span></li>
         <li><span class="t">-</span><div><div class="what">Refresh semantic model</div><div class="meta">Power BI, Sales model</div></div><span class="${failed?'meta':''}">${failed?'Skipped':'Done'}</span></li>
       </ol>
@@ -663,7 +666,7 @@ function costChart(){
     <line x1="${p}" x2="${W}" y1="${H-250/mx*(H-20)}" y2="${H-250/mx*(H-20)}" stroke="rgba(0,0,117,.18)" stroke-width="1"/>
     <text x="0" y="${H-250/mx*(H-20)+3}" font-size="10" fill="rgba(0,0,117,.55)">€250</text>
     ${d.map((v,i)=>{const x=p+i*(bw+8)+4,h=v/mx*(H-20),hi=v>500;
-      return `<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="${hi?'#d5693a':'#000075'}"/>
+      return `<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" fill="var(--blue)"/>
       ${hi?`<text x="${x+bw/2}" y="${H-h-6}" text-anchor="middle" font-size="11" font-weight="600" fill="#0a0a0a">€ 604</text>`:''}
       <text x="${x+bw/2}" y="${H+18}" text-anchor="middle" font-size="10" fill="rgba(0,0,117,.55)">${i+6}</text>`}).join('')}
   </svg>`;

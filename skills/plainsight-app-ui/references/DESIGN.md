@@ -1,6 +1,8 @@
 # Plainsight App Design System
 
-Version 2.2, December 2026. Apps use a deliberately minimal look: white and near-black, with Plainsight blue `#000075` as the only UI colour. From the brand kit (https://plainsightpro.github.io/brand-kit/) apps take the logo, Inter, the voice, the chart palette (section 6) and the triangle graphics on a few welcome screens (section 13). Cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps.
+Version 2.3, 2026-12-19. Apps use a white canvas, neutral grays and near-black text. Plainsight blue `#000075` is the primary UI colour. One orange touch per view is allowed for an attention status dot or a chart highlight.
+
+The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io/brand-kit/) manifest (`assets/templates/brand.json`, version 1.6.0) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Apps use the brand kit logo, Inter, the voice, the chart palette (section 6) and triangle graphics on welcome screens (section 13).
 
 ## 1. Principles
 
@@ -42,13 +44,14 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 | `--border` | `#ebebeb` | Hairlines: card edge, row separator, section divider |
 | `--border-strong` | `#d4d4d4` | Secondary button, chip, filter outline |
 | `--input` | `#8f8f8f` | Input borders (3.2:1, the WCAG minimum for a control boundary) |
-| `--primary` | Plainsight blue `#000075` | Primary button, focus ring, selected tab underline, active nav icon, the one status or data point that needs attention, checkbox fill |
+| `--primary` | Plainsight blue `#000075` | Primary button, focus ring, selected tab underline, active nav icon, attention text and blue attention marks, checkbox fill |
 | `--primary-soft` | `#f0f0f8` | Selected table rows |
+| `--attention` | Plainsight orange `#d5693a` | The one attention status dot when the view has no other orange touch |
 
 ### Rules
-- **Blue is the only UI colour.** Everything else is white, gray or near-black. No cream, red, green or yellow in the UI. Orange `#d5693a` exists only inside charts, as the brand kit's highlight for the one data point the title is about.
-- Blue is used sparingly: one primary button per view, the focus ring, selection, and the item that needs attention. If more than three things on a screen are blue, remove some.
-- **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. The state that needs attention (Failed, Behind, Needs review) gets a blue dot and blue text at weight 500. Running gets a dark gray dot.
+- **Blue is the primary UI colour.** Use at most one orange touch per view for an attention status dot or the one highlighted chart point. Use white, gray and near-black as neutrals. No cream, red, green or yellow in the UI.
+- At most three blue things per view. Use blue sparingly for the primary button, focus, selection and further attention marks.
+- **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. Running gets a dark gray dot. An attention status (Failed, Behind, Needs review) keeps its written word in blue or near-black at weight 500. Its dot may be orange. Orange has 3.55:1 contrast on white. It meets the 3:1 non-text minimum and fails WCAG AA for body-size text. Use `data-attention="blue"` for blue dots when the view already uses its orange touch, including in a chart.
 - Form errors: input border turns near-black and 2 px, message below in near-black with a blue `alert-circle` icon. Never colour alone.
 - Destructive actions are secondary buttons with a confirmation dialog, never a red button. A client theme may add a semantic red only in that client's theme file.
 - No dark mode unless the brief asks for one.
@@ -140,7 +143,7 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
   - Default: every bar or line in blue `#000075`. Most charts use one colour.
   - 2 to 4 series with no semantic difference: `#000075`, `#3939A0`, `#7373AA`, `#ADADD4` in that order. Never a new hue.
   - Actual vs target: actual `#000075`, target `#ADADD4` or a thin blue line.
-  - Highlight: the one bar or point the title is about in orange `#d5693a`. Orange is never a series colour and never appears outside a chart.
+  - The one bar or point the title is about may use orange `#d5693a` as the view's orange touch. Use blue if the view already uses its orange touch. Orange is reserved for a single point in the chart palette.
   - Axes and axis labels in blue at 55% (`rgba(0,0,117,.55)`), gridlines in blue at 18%, only where values must be read off. No other colour in the plot area.
   - Sort bars by value unless the axis is time. Round axis numbers (€42K, not €42,137.50). Label data directly and drop the legend when labels fit.
 - Every chart has a title that states the finding and a source line below, bottom-left, 10 px uppercase muted.
@@ -173,7 +176,7 @@ Every data view implements all of these:
 
 ## 9. Never
 
-UI colour other than blue (no cream, red, green, yellow; orange only inside charts). Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line. Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls as the default. Lorem ipsum.
+Cream, red, green or yellow in the UI. More than one orange touch per view. Orange for button bars, headers, section fills, body-size text on white or decoration. Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line. Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls as the default. Lorem ipsum.
 
 ## 10. Motion
 
@@ -208,7 +211,7 @@ Load assets from the brand kit URL, never from a copy in the app repo, so apps f
 - The app name sits after the logo behind a 1 px hairline divider, 11 px muted, never as part of the wordmark.
 
 **Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
-- `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg`, outline only, as an asymmetric pair bleeding off the top-right corner, 10 to 15% opacity, `pointer-events: none`, `aria-hidden="true"`, `alt=""`.
+- `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg`, outline only, as an asymmetric pair bleeding off the top-right corner, 10 to 15% opacity, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. Keep 60% of each triangle visible.
 - Only on welcome moments: the sign-in page, the first-use empty state ("No items yet"), onboarding steps, 404 and 500 pages, and an About or release-notes screen.
 - Never on screens with data: lists, tables, dashboards, charts, forms, detail pages, dialogs. Never as an icon, bullet or status mark. Never larger than a third of the area it sits in.
 - Rockets are not used in apps.

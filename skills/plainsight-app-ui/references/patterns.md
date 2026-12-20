@@ -30,7 +30,7 @@ Page title                            [Export] [New item]
 [Search……………]  [Period Last 7 days ×] [Status Failed ×]  Clear all   [View]
 ┌──────────────────────────────────────────────────────────┐
 │ □ Pipeline ⏷      Status ⏷1     Owner ⏷  Updated   Cost (€)↓│  #fafafa, 11 px muted; click label = sort, ⏷ = filter
-│ □ Sales-daily     • Failed      Sander   14:05     12,40  … │  32 px rows, blue = attention
+│ □ Sales-daily     • Failed      Sander   14:05     12,40  … │  32 px rows, one orange attention dot, blue status text
 │ □ Finance-month   · Succeeded   Bo       Yesterday  3,10  … │
 └──────────────────────────────────────────────────────────┘
 Showing 1 to 50 of 1.284                     ‹ 1 2 3 … 26 ›
@@ -100,10 +100,10 @@ Billability dropped 4 points to 78%, mostly the data engineering team.   ← one
 │ BILLABILITY     REVENUE         OPEN JOBS      MARGIN     │  one bordered strip
 │ 78%             € 142.300       14             17,2%      │
 │ -4 pt vs wk 49  +6% vs wk 49    +3 vs wk 49    On target  │
-│ • Behind        · On track      · On track     · On track │  blue figure + dot = attention
+│ • Behind        · On track      · On track     · On track │  blue figure, dot and status word
 └──────────────────────────────────────────────────────────┘
 Billability per team dropped most in data engineering        ← chart title = finding
-[bar chart, blue bars, the team in question in orange (brand chart highlight)]
+[bar chart, blue bars, the team in question in orange (the view's one orange touch)]
 Source: Power BI Billability model, refreshed 19 Dec 14:00 CET
 ```
 
