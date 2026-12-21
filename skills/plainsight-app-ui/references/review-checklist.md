@@ -20,11 +20,11 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 - [ ] Sort and filter state is in the URL query.
 
 ## Colour
-- [ ] Blue is the only UI colour; orange only as the one chart highlight. No cream, red, green or yellow. At most three blue things per view.
+- [ ] Blue is the primary UI colour. At most three blue things per view. At most one orange touch per view for an attention dot or a chart highlight. No orange button bars, headers, section fills, body-size text on white or decoration. No cream, red, green or yellow.
 - [ ] Charts use the brand palette in order, axes blue 55%, gridlines blue 18%, source line bottom-left.
-- [ ] Logo and triangles loaded from the brand kit URLs; triangles only on welcome screens (sign-in, first-use empty, onboarding, 404), never on data screens.
+- [ ] Logo and triangles loaded from the brand kit URLs. Triangles only on welcome screens (sign-in, first-use empty, onboarding, 404), never on data screens. Keep 60% of each triangle visible.
 - [ ] Inputs use `border-input` (3.2:1); hairlines use `border-border`.
-- [ ] Status is written as a word; colour only backs it up. Attention = blue dot and blue text.
+- [ ] Status is written as a word. Attention text is blue or near-black. The 6 px dot may be orange if the view has no other orange touch. Use blue for further attention dots.
 
 ## States
 - [ ] Loading: skeleton after 300 ms, refresh keeps old data.

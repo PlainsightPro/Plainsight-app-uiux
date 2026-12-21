@@ -5,6 +5,8 @@ description: Build or change the front-end of any Plainsight web app (internal t
 
 # Plainsight App UI
 
+Version 2.3, 2026-12-19.
+
 Plainsight apps share one look and one way of working. The brand kit says what Plainsight looks like. This skill says how a Plainsight **app** is built: stack, layout, components, states and checks. Follow it for every screen, also for small changes.
 
 ## The rules in one screen
@@ -13,7 +15,7 @@ Plainsight apps share one look and one way of working. The brand kit says what P
 2. **Start from a page pattern.** Every screen is one of the patterns in `references/patterns.md`: list, detail, form, dashboard, settings, wizard. Pick it before writing code.
 3. **Build every state.** Loading, empty, error, partial and success. A screen with only the happy path is not done.
 4. **Tokens only.** No hex values, no arbitrary Tailwind values (`p-[13px]`, `text-[#123]`), no inline styles for colour or spacing. If a token is missing, add it to the theme, not to the component.
-5. **Minimal and compact.** White and near-black, Plainsight blue as the only colour: primary button, focus, selection and the one thing that needs attention. 13 px base, 32 px rows, 30 px controls.
+5. **Minimal and compact.** White and near-black. Plainsight blue is the primary UI colour. Use at most three blue things per view. At most one orange touch per view is allowed for a 6 px attention status dot or a chart point. Keep the written status in blue or near-black. Use blue for further attention marks. 13 px base, 32 px rows, 30 px controls.
 6. **No AI look.** No gradients, shadows, glow, emoji, icon-in-a-circle, rows of identical cards, pills, coloured left borders, traffic-light dots. See `references/DESIGN.md` section 9.
 7. **Check before you hand over.** Run `references/review-checklist.md` and look at the screen in a browser at 1440 px and 390 px wide.
 
@@ -48,9 +50,9 @@ Write down, in 3 to 6 lines, before coding:
 ## When other skills disagree
 
 - `frontend-design` and similar taste skills: use them only for questions this skill and DESIGN.md leave open. Never for colours, type, radius, shadows or layout grid.
-- `plainsight-branding`: the brand kit (github.com/PlainsightPro/brand-kit) is the source of truth for colours, type, logo and voice. If the brand kit changes, the brand kit wins and `assets/plainsight-theme.css` must be regenerated from it.
+- `plainsight-branding`: the `apps` section of the Plainsight brand kit manifest (`assets/templates/brand.json`, version 1.6.0) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Regenerate `assets/plainsight-theme.css` when the brand kit changes.
 - shadcn defaults (rounded-xl cards, shadows, lucide icons, 14 px base, 36 px controls) are overridden by this skill.
-- `plainsight-branding` cream backgrounds and orange UI accents are for decks, documents and marketing pages, not for apps. Apps do use the brand kit logo, chart palette, triangle graphics on welcome screens, and tool logos (DESIGN.md sections 6 and 13).
+- Apps use the brand kit logo, chart palette, triangle graphics on welcome screens, and tool logos (DESIGN.md sections 6 and 13).
 
 ## Files
 
