@@ -60,7 +60,7 @@ Download `dist/plainsight-app-ui.skill` and upload it under Settings, Capabiliti
 
 ## Using it
 
-For any UI task in a Plainsight app: read `SKILL.md`, then `references/DESIGN.md`, pick a pattern from `references/patterns.md`, build, and run `references/review-checklist.md` before handing over.
+For any UI task in a Plainsight app: read `SKILL.md`, then `references/DESIGN.md`, pick a pattern and its density from `references/patterns.md`, build, and run `references/review-checklist.md` before handing over.
 
 ## Updating
 

@@ -1,15 +1,21 @@
 /*
- * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.3, 2026-12-19.
- * Plainsight blue #000075 is the primary UI colour. At most three blue things per view.
- * Use at most one orange touch per view for an attention dot or a chart highlight.
- * Do not edit values per app. Client-branded apps copy this file and change --primary only.
- * Light theme only. Every text pairing meets WCAG AA (checked 2026-12-19).
+ * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.4, 2026-12-22.
+ * Cream canvas, white surfaces, blue headings, near-black text. Blue is the primary UI colour.
+ * Use at most one orange touch per view: an attention dot, a chart highlight or the greeting on the band.
+ * Do not edit values per app. Client-branded apps copy this file and set --primary plus the four band tokens:
+ * --band, --band-foreground, --band-lead, --band-greeting. Every text pairing on the band must reach 4.5:1.
+ * Safe default for a client: white title, white greeting, and white lead text; a softer lead only if it still passes.
+ * Delete the @layer base block that `shadcn init` leaves later in globals.css: its body rule
+ * paints the page with --background, which is white here, over the cream canvas. Check: getComputedStyle(document.body).backgroundColor is rgb(252, 248, 243).
+ * Light theme only. Every text pairing meets WCAG AA on white and on cream (checked 2026-12-22).
  */
 
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --canvas: #fcf8f3;                  /* brand cream: the page */
+  --canvas-muted: #f3ece4;            /* hover for controls on the canvas */
+  --background: #ffffff;              /* surfaces: sidebar, cards, tables, dialogs, inputs */
   --foreground: #0a0a0a;
   --foreground-2: #525252;
   --card: #ffffff;
@@ -17,23 +23,29 @@
   --popover: #ffffff;
   --popover-foreground: #0a0a0a;
 
-  --primary: #000075;
+  --primary: #000075;                 /* also headings and tile names */
   --primary-foreground: #ffffff;
   --primary-soft: #f0f0f8;            /* selected rows */
-  --attention: #d5693a;              /* status dot, 3.55:1 on white */
+  --attention: #d5693a;              /* mark, never text: 3.55:1 on white, 3.36:1 on cream */
+
+  /* Welcome band: start page and sign-in only. Own values, so a client --primary never breaks the contrast here. */
+  --band: #000075;
+  --band-foreground: #ffffff;         /* title and focus ring, 16.7:1 */
+  --band-lead: #b0b0d0;               /* lead text and labels, 7.9:1 */
+  --band-greeting: #d5693a;           /* greeting, 4.70:1, from 16 px at weight 600 */
 
   --secondary: #ffffff;
   --secondary-foreground: #0a0a0a;
-  --muted: #fafafa;                   /* sidebar, table header, quiet panels */
-  --muted-foreground: #6b6b6b;        /* 5.3:1 on white */
-  --accent: #f5f5f5;                  /* hover, active nav */
+  --muted: #fafafa;                   /* table header, quiet areas inside a white surface */
+  --muted-foreground: #6b6b6b;        /* 5.3:1 on white, 5.0:1 on cream */
+  --accent: #f5f5f5;                  /* hover inside a white surface */
   --accent-foreground: #0a0a0a;
   --destructive: #0a0a0a;             /* no red in the Plainsight theme */
 
   --border: #ebebeb;                  /* hairlines */
   --border-strong: #d4d4d4;           /* secondary buttons, chips */
-  --input: #8f8f8f;                   /* 3.2:1 control boundary */
-  --ring: #000075;
+  --input: #8f8f8f;                   /* control boundary: 3.2:1 on white, 3.1:1 on cream */
+  --ring: var(--primary);
 
   /* Brand kit chart palette. An orange point uses the view's one orange touch. */
   --chart-1: #000075;
@@ -44,14 +56,14 @@
   --chart-axis: rgba(0, 0, 117, 0.55);
   --chart-grid: rgba(0, 0, 117, 0.18);
 
-  --sidebar: #fafafa;
+  --sidebar: #ffffff;
   --sidebar-foreground: #525252;
-  --sidebar-primary: #000075;
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #ffffff;
-  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-accent: #fcf8f3;          /* active item, with a hairline outline */
+  --sidebar-accent-foreground: var(--primary);
   --sidebar-border: #ebebeb;
-  --sidebar-ring: #000075;
+  --sidebar-ring: var(--primary);
 
   --radius: 0.375rem;                 /* 6 px surfaces */
 }
@@ -59,6 +71,8 @@
 @theme inline {
   --font-sans: "Inter", "Segoe UI", Calibri, Arial, sans-serif;
 
+  --color-canvas: var(--canvas);
+  --color-canvas-muted: var(--canvas-muted);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-foreground-2: var(--foreground-2);
@@ -70,6 +84,10 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
   --color-attention: var(--attention);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-lead: var(--band-lead);
+  --color-band-greeting: var(--band-greeting);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -103,13 +121,29 @@
   --radius-lg: var(--radius);
   --radius-xl: var(--radius);
 
-  /* Compact type scale: base 13 px */
+  /* Work scale: base 13 px */
   --text-2xs: 0.6875rem;              /* 11 px labels, table headers */
   --text-xs: 0.75rem;                 /* 12 px help, metadata */
   --text-sm: 0.8125rem;               /* 13 px body */
   --text-base: 0.8125rem;
   --text-lg: 1.125rem;                /* 18 px page title */
   --text-xl: 1.5rem;                  /* 24 px KPI figure */
+
+  /* Reading scale: start page, tile, content and profile pages only */
+  --text-meta: 0.8125rem;             /* 13 px destination lines, metadata */
+  --text-meta--line-height: 1.25rem;
+  --text-control: 0.875rem;           /* 14 px buttons, short descriptions, sidebar items */
+  --text-control--line-height: 1.375rem;
+  --text-body: 0.9375rem;             /* 15 px running text */
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.0625rem;             /* 17 px line under a page title */
+  --text-lead--line-height: 1.625rem;
+  --text-heading: 1.25rem;            /* 20 px section and card titles */
+  --text-heading--line-height: 1.75rem;
+  --text-title: 2rem;                 /* 32 px page title */
+  --text-title--line-height: 2.5rem;
+  --text-display: 2.5rem;             /* 40 px title on the band */
+  --text-display--line-height: 3rem;
 
   /* No shadows anywhere */
   --shadow-2xs: none;
@@ -133,12 +167,13 @@
     -webkit-font-smoothing: antialiased;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-canvas text-foreground;
     font-size: 13px;
     line-height: 1.45;
   }
   h1 { font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
   h2, h3 { font-weight: 600; }
+  h1, h2, h3 { color: var(--primary); }
   b, strong { font-weight: 600; }
   em, i { font-style: normal; }
   :focus-visible {
@@ -177,5 +212,97 @@
   /* Use data-attention="blue" when the view already has its orange touch. */
   .ps-status[data-attention="blue"]::before {
     @apply bg-primary;
+  }
+
+  /* ── Sidebar brand block: logo, app name under it ── */
+  .ps-brand {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+    margin: 30px 24px 0; text-decoration: none;
+  }
+  .ps-brand img { width: 128px; height: auto; }
+  .ps-app-name {
+    font-size: 0.75rem; line-height: 1.25rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--primary);
+  }
+
+  /* ── Triangle pairs: brand kit files only, decorative, cropped by the edges ──
+     Never wider than a third of the page. The offsets are a share of the triangle itself (translate), so the crop
+     stays the same at every size. */
+  .ps-tri-back, .ps-tri-front {
+    position: absolute; max-width: none; height: auto; pointer-events: none; user-select: none;
+  }
+  .ps-tri-sidebar {
+    container-type: size; position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; pointer-events: none;
+  }
+  .ps-tri-sidebar img { left: 0; bottom: 0; width: min(190px, 33vw); opacity: 0.12; }
+  .ps-tri-sidebar .ps-tri-back { transform: translate(-33.7%, 32.2%); }    /* 64 px left, 70 px down at full size */
+  .ps-tri-sidebar .ps-tri-front { transform: translate(14.7%, 54.3%); }    /* 28 px right, 118 px down */
+  /* Under 131 px the back triangle would show less than 60% of its 217 px */
+  @container (height < 131px) { .ps-tri-sidebar img { display: none; } }
+  .ps-tri-corner { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .ps-tri-corner img { top: 0; right: 0; width: min(150px, 33%); opacity: 0.12; }
+  .ps-tri-corner .ps-tri-back { transform: translate(22.7%, -36.1%); }
+  .ps-tri-corner .ps-tri-front { transform: translate(-37.3%, -15.2%); }
+
+  /* ── Welcome band: start page and sign-in only ── */
+  .ps-band {
+    position: relative; overflow: hidden; padding: 40px 24px 36px;
+    background: var(--band); color: var(--band-foreground);
+  }
+  .ps-band > img { top: 0; right: 0; width: min(300px, 33%); opacity: 0.08; }
+  .ps-band > .ps-tri-back { transform: translate(26%, -37.3%); }           /* 78 px right, 128 px up at full size */
+  .ps-band > .ps-tri-front { transform: translate(-18.7%, -14.6%); }       /* 56 px left, 50 px up */
+  .ps-band-body { position: relative; display: flex; flex-direction: column; gap: 16px; max-width: 768px; }
+  .ps-band h1 { font-size: 2rem; line-height: 2.5rem; color: var(--band-foreground); text-wrap: balance; }
+  .ps-band label { font-size: 0.875rem; line-height: 1.375rem; font-weight: 600; color: var(--band-lead); }
+  .ps-band-lead { max-width: 672px; font-size: 1.0625rem; line-height: 1.625rem; color: var(--band-lead); }
+  .ps-greeting { font-size: 1.0625rem; line-height: 1.625rem; font-weight: 600; color: var(--band-greeting); }
+  .ps-band :focus-visible { outline: 2px solid var(--band-foreground); outline-offset: 2px; }
+  @media (min-width: 768px) {
+    .ps-band { min-height: 208px; padding: 64px 40px 56px; }
+    .ps-band h1 { font-size: 2.5rem; line-height: 3rem; }
+  }
+
+  /* ── Reading density: put on the content wrapper ── */
+  .ps-reading { padding: 32px 24px 64px; font-size: 0.9375rem; line-height: 1.5rem; }
+  .ps-reading h1 { font-size: 2rem; line-height: 2.5rem; }
+  .ps-reading h2 { font-size: 1.25rem; line-height: 1.75rem; letter-spacing: -0.01em; }
+  @media (min-width: 768px) { .ps-reading { padding: 40px 40px 72px; } }
+
+  /* ── Tiles: a strip of the daily tools, and rows inside a card ── */
+  .ps-tile { display: flex; gap: 14px; padding: 16px 20px; color: var(--foreground); text-decoration: none; }
+  .ps-tile:focus-visible { outline-offset: -2px; }
+  .ps-tile-glyph { display: flex; flex: none; align-items: center; width: 24px; height: 24px; color: var(--primary); }
+  .ps-tile-glyph img, .ps-tile-glyph svg { width: 22px; height: 22px; object-fit: contain; }
+  .ps-tile-name { font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: var(--primary); }
+  .ps-tile-line { font-size: 0.875rem; line-height: 1.375rem; }
+  .ps-tile-dest {
+    display: flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-size: 0.8125rem; line-height: 1.25rem; color: var(--muted-foreground);
+  }
+  a.ps-tile:hover { background: var(--muted); }
+  a.ps-tile:hover .ps-tile-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a.ps-tile:hover .ps-tile-dest { color: var(--primary); }
+  /* No destination yet: gray, with the outlined badge "No link yet" */
+  .ps-tile[data-unlinked] :is(.ps-tile-glyph, .ps-tile-name, .ps-tile-line) { color: var(--foreground-2); }
+
+  .ps-tile-list { list-style: none; margin: 0; padding: 0; }
+  .ps-tile-list > li + li { border-top: 1px solid var(--border); }
+
+  .ps-tile-strip {
+    display: flex; flex-wrap: wrap; overflow: hidden; list-style: none; margin: 0; padding: 0;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .ps-tile-strip > li {
+    display: flex; flex: 1 1 220px; margin: -1px 0 0 -1px;
+    border-top: 1px solid var(--border); border-left: 1px solid var(--border);
+  }
+  .ps-tile-strip .ps-tile { width: 100%; }
+  .ps-tile-strip .ps-tile-name { font-size: 1.125rem; line-height: 1.625rem; }
+  .ps-tile-strip .ps-tile-glyph, .ps-tile-strip :is(.ps-tile-glyph img, .ps-tile-glyph svg) { width: 26px; height: 26px; }
+  @media (min-width: 640px) {
+    .ps-tile-strip .ps-tile { flex-direction: column; gap: 12px; padding: 22px 24px; }
+    .ps-tile-strip .ps-tile-glyph { width: 32px; height: 32px; }
+    .ps-tile-strip :is(.ps-tile-glyph img, .ps-tile-glyph svg) { width: 30px; height: 30px; }
   }
 }

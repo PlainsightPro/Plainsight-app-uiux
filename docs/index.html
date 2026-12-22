@@ -12,23 +12,27 @@
 <style>
 /* Tokens: same values as skills/plainsight-app-ui/assets/plainsight-theme.css */
 :root{
-  --blue:#000075;              /* primary UI colour */
+  --blue:#000075;              /* primary UI colour, headings, welcome band */
   --blue-soft:#f0f0f8;         /* blue at ~6% for selected states */
-  --bg:#ffffff;--subtle:#fafafa;--hover:#f5f5f5;
+  --canvas:#fcf8f3;            /* brand cream: the page */
+  --canvas-muted:#f3ece4;      /* hover for controls that sit on the canvas */
+  --bg:#ffffff;--subtle:#fafafa;--hover:#f5f5f5;   /* white surfaces, quiet areas and hover inside them */
+  --band:#000075;--band-foreground:#ffffff;--band-lead:#b0b0d0;--band-greeting:#d5693a;
   --fg:#0a0a0a;--fg2:#525252;--muted:#6b6b6b;
   --border:#ebebeb;--border-strong:#d4d4d4;--input:#8f8f8f;
   --r-sm:4px;--r-md:6px;
   --attention:#d5693a;         /* one orange attention dot or chart highlight per view */
   --chart-hi:var(--attention);
   --chart-axis:rgba(0,0,117,.55);--chart-grid:rgba(0,0,117,.18);
-  --sidebar-w:208px;
+  --sidebar-w:248px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-family:Inter,"Segoe UI",Calibri,Arial,sans-serif;font-size:13px;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
-body{background:var(--bg);color:var(--fg);line-height:1.45}
+body{background:var(--canvas);color:var(--fg);line-height:1.45}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #content:focus{outline:none}
+h1,h2,h3{color:var(--blue)}
 .tabular,table{font-variant-numeric:tabular-nums}
 .ti{font-size:16px;line-height:1}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -44,21 +48,37 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* App shell */
 .shell{display:flex;min-height:calc(100vh - 29px)}
-.sidebar{width:var(--sidebar-w);background:var(--subtle);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 29px)}
-.sidebar .logo{padding:16px 16px 18px;display:flex;align-items:center;gap:8px}
-.sidebar .logo img{width:96px;display:block}
-.sidebar .app-name{font-size:11px;color:var(--muted);border-left:1px solid var(--border-strong);padding-left:8px}
-.nav{padding:0 8px}
-.nav-label{font-size:11px;font-weight:500;color:var(--muted);padding:14px 8px 4px}
-.nav a{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;color:var(--fg2);text-decoration:none;border-radius:var(--r-sm);cursor:pointer;font-weight:500}
-.nav a .ti{color:var(--muted)}
-.nav a:hover{background:var(--hover);color:var(--fg)}
-.nav a[aria-current=page]{background:#fff;color:var(--fg);box-shadow:inset 0 0 0 1px var(--border)}
+.sidebar{width:var(--sidebar-w);background:var(--bg);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 29px);overflow-x:hidden;overflow-y:auto}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;align-self:flex-start;margin:30px 24px 0;text-decoration:none}
+.brand img{width:128px;display:block}
+.brand .app-name{font-size:12px;line-height:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.nav{display:flex;flex-direction:column;gap:2px;margin:36px 12px 0}
+.nav-label{font-size:11px;line-height:16px;font-weight:500;color:var(--muted);padding:14px 12px 4px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 11px;color:var(--fg2);text-decoration:none;border:1px solid transparent;border-radius:var(--r-sm);cursor:pointer;font-size:14px;line-height:20px;font-weight:600}
+.nav a .ti{font-size:18px;color:var(--muted)}
+.nav a:hover{background:var(--hover);color:var(--blue)}
+.nav a[aria-current=page]{background:var(--canvas);border-color:var(--border);color:var(--blue)}
 .nav a[aria-current=page] .ti{color:var(--blue)}
 .nav .count{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
-.sidebar .bottom{margin-top:auto;padding-bottom:12px}
+/* Sidebar opened over the page, under 1024 px */
+.backdrop{position:fixed;inset:0;background:rgba(10,10,10,.3);z-index:35}
+.backdrop[hidden]{display:none}
+.btn.menu-close{display:none;position:absolute;top:12px;right:12px}
+/* The brand triangle pair in the free space above the user block */
+.side-tri{container-type:size;position:relative;flex:1 1 auto;min-height:0;overflow:hidden;pointer-events:none}
+.side-tri img{position:absolute;left:0;bottom:0;width:min(190px,33vw);max-width:none;opacity:.12}
+@container (height < 131px){.side-tri img{display:none}}
+.side-tri .back,.side-tri .front{pointer-events:none}
+.side-tri .back{transform:translate(-33.7%,32.2%)}.side-tri .front{transform:translate(14.7%,54.3%)}
+.account{border-top:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:16px 24px 20px}
+.account .user{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.lang{display:inline-flex;border:1px solid var(--border-strong);border-radius:var(--r-sm)}
+.lang button{border:0;background:var(--bg);color:var(--fg2);font-size:13px;line-height:20px;font-weight:600;padding:4px 12px;cursor:pointer;border-radius:3px 0 0 3px}
+.lang button+button{border-left:1px solid var(--border-strong);border-radius:0 3px 3px 0}
+.lang button:hover{color:var(--blue)}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.topbar{height:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 20px}
+.topbar{background:var(--bg);height:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 20px}
 .crumbs{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .crumbs a{color:var(--muted);text-decoration:none;cursor:pointer}
 .crumbs a:hover{color:var(--fg)}
@@ -67,18 +87,70 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topsearch{display:flex;align-items:center;gap:6px;border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 8px;height:28px;width:220px;color:var(--muted);background:var(--subtle)}
 .topsearch input{border:0;outline:0;background:transparent;width:100%;color:var(--fg);font-size:12px}
 .topsearch kbd{font:inherit;font-size:10px;border:1px solid var(--border-strong);border-radius:3px;padding:0 4px;color:var(--muted)}
-.avatar{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:10px}
+.avatar{width:32px;height:32px;flex:none;border-radius:var(--r-sm);background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:12px;letter-spacing:.04em}
+.topbar .mlogo{display:none;width:96px;flex:none}
+.search:focus-within,.topsearch:focus-within{outline:2px solid var(--blue);outline-offset:-1px}
 .btn.menu-btn{display:none}
 .content{padding:20px 24px;max-width:1440px;width:100%}
 
 /* Typography */
-h1{font-size:18px;line-height:26px;font-weight:600;color:var(--fg);letter-spacing:-.01em}
+h1{font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.01em}
 .sub{color:var(--muted);margin-top:2px}
 .label{font-size:11px;line-height:16px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .help{font-size:12px;color:var(--muted)}
 .pagehead{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
 .pagehead .grow{flex:1}
 .pagehead .actions{display:flex;gap:8px}
+.cardtitle{font-size:14px;line-height:20px;font-weight:600;margin-bottom:10px}
+
+/* Welcome band: start page and sign-in only */
+.band{position:relative;overflow:hidden;min-height:208px;background:var(--band);color:var(--band-foreground);padding:64px 40px 56px}
+/* At most a third of the band; the offsets are a share of the triangle, so the crop is the same at every size */
+.band .tri{top:0;right:0;width:min(300px,33%);opacity:.08;max-width:none}
+.band .tri.a{transform:translate(26%,-37.3%)}.band .tri.b{transform:translate(-18.7%,-14.6%)}
+.band .in{position:relative;max-width:768px;display:flex;flex-direction:column;gap:16px}
+.band .greet{color:var(--band-greeting);font-size:17px;line-height:26px;font-weight:600}
+.band h1{color:var(--band-foreground);font-size:40px;line-height:48px;text-wrap:balance}
+.band .lead{color:var(--band-lead);font-size:17px;line-height:26px;max-width:672px}
+.band :focus-visible,.band .bandsearch:focus-within{outline:2px solid var(--band-foreground);outline-offset:2px}
+.band label{color:var(--band-lead);font-size:14px;line-height:22px;font-weight:600;margin-top:12px}
+.bandsearch{display:flex;align-items:center;gap:10px;height:48px;max-width:576px;margin-top:-8px;padding:0 14px;background:#fff;border-radius:var(--r-sm);color:var(--muted)}
+.bandsearch input{flex:1;min-width:0;border:0;outline:0!important;background:transparent;color:var(--fg);font-size:17px}
+.bandsearch .ti{font-size:18px}
+
+/* Reading scale: start, tile, content and profile pages */
+.reading{padding:40px 40px 72px;font-size:15px;line-height:24px}
+.reading h2{font-size:20px;line-height:28px;font-weight:600;letter-spacing:-.01em}
+.tile{display:flex;gap:14px;color:var(--fg);text-decoration:none;cursor:pointer}
+.tile:focus-visible{outline-offset:-2px}
+.tile .glyph{flex:none;display:flex;align-items:center;width:24px;height:24px;color:var(--blue)}
+.tile .glyph .ti{font-size:22px}.tile .glyph img{width:22px;height:22px;object-fit:contain}
+.tile .tb{display:flex;flex-direction:column;min-width:0;flex:1}
+.tile .tn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;color:var(--blue);font-size:16px;line-height:24px;font-weight:600}
+.tile .td{font-size:14px;line-height:22px}
+.tile .to{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;line-height:20px;color:var(--muted)}
+.tile .to .ti{font-size:15px}
+a.tile:hover{background:var(--subtle)}
+a.tile:hover .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+a.tile:hover .to{color:var(--blue)}
+.tile.off{cursor:default}
+.tile.off .glyph,.tile.off .tn,.tile.off .td{color:var(--fg2)}
+.badge{border:1px solid var(--border-strong);border-radius:var(--r-sm);padding:0 6px;font-size:11px;line-height:18px;font-weight:500;color:var(--fg2)}
+.strip{list-style:none;display:flex;flex-wrap:wrap;overflow:hidden;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);margin:16px 0 40px}
+.strip>li{flex:1 1 220px;display:flex;margin:-1px 0 0 -1px;border-top:1px solid var(--border);border-left:1px solid var(--border)}
+.strip .tile{width:100%;flex-direction:column;gap:12px;padding:22px 24px}
+.strip .tile .glyph{width:32px;height:32px}
+.strip .tile .glyph .ti{font-size:30px}.strip .tile .glyph img{width:30px;height:30px}
+.strip .tile .tn{font-size:18px;line-height:26px}
+.strip .tile .to{margin-top:auto;padding-top:12px}
+.groups{columns:2 22rem;column-gap:24px}
+.groups>section{break-inside:avoid;margin-bottom:24px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.groups h2{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.groups ul{list-style:none}
+.groups li+li{border-top:1px solid var(--border)}
+.groups .tile{padding:16px 20px}
+.nohit{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:24px}
+.nohit p{color:var(--fg2);margin:2px 0 14px}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:var(--r-sm);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--blue);background:var(--blue);color:#fff;white-space:nowrap}
@@ -113,7 +185,8 @@ textarea.input{height:auto;padding:6px 8px;min-height:64px;resize:vertical}
 .search input{border:0;outline:0;width:100%;background:transparent;color:var(--fg)}
 .filter{height:28px;border:1px dashed var(--border-strong);border-radius:var(--r-sm);background:#fff;padding:0 8px;display:inline-flex;gap:4px;align-items:center;cursor:pointer;color:var(--fg2);font-size:12px}
 .filter:hover{background:var(--hover)}
-.chip{height:28px;border-radius:var(--r-sm);border:1px solid var(--border-strong);padding:0 2px 0 8px;display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--fg)}
+.toolbar .btn.ghost:hover,.bulkbar .btn.ghost:hover,.pager button:hover,.setnav a:hover{background:var(--canvas-muted)}
+.chip{background:var(--bg);height:28px;border-radius:var(--r-sm);border:1px solid var(--border-strong);padding:0 2px 0 8px;display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--fg)}
 .chip .k{color:var(--muted)}
 .chip button{border:0;background:transparent;cursor:pointer;display:grid;place-items:center;width:20px;height:20px;color:var(--muted);border-radius:3px}
 .chip button:hover{background:var(--hover);color:var(--fg)}
@@ -123,7 +196,7 @@ textarea.input{height:auto;padding:6px 8px;min-height:64px;resize:vertical}
 .bulkbar .n{font-weight:500;margin-right:6px}
 
 /* Table */
-.tablewrap{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.tablewrap{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
 table{width:100%;border-collapse:collapse}
 thead th{background:var(--subtle);border-bottom:1px solid var(--border);text-align:left;font-size:11px;line-height:16px;font-weight:500;color:var(--muted);padding:7px 10px;white-space:nowrap;position:sticky;top:0}
 tbody td{height:32px;padding:0 10px;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -146,8 +219,7 @@ td .meta,.crumbs,h1{font-variant-numeric:normal}
 .tablefoot{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;color:var(--muted);font-size:12px}
 .pager{display:flex;gap:2px}
 .pager button{min-width:26px;height:26px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;cursor:pointer;color:var(--fg2);font-size:12px}
-.pager button:hover{background:var(--hover)}
-.pager button[aria-current=true]{border-color:var(--border-strong);color:var(--fg);font-weight:500}
+.pager button[aria-current=true]{background:var(--bg);border-color:var(--border-strong);color:var(--fg);font-weight:500}
 .rowmenu{color:var(--muted)}
 tbody tr:not(:hover) .rowmenu{opacity:.5}
 
@@ -184,9 +256,9 @@ tr.norows{cursor:default}tr.norows:hover{background:transparent}
 /* States */
 .skel{height:10px;background:var(--hover);border-radius:3px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
-.state{border:1px solid var(--border);border-radius:var(--r-md);padding:40px 28px;position:relative;overflow:hidden}
-.tri{position:absolute;pointer-events:none;opacity:.12;width:150px}
-.tri.a{right:-34px;top:-62px}.tri.b{right:56px;top:-26px}
+.state{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:40px 28px;position:relative;overflow:hidden}
+.tri{position:absolute;top:0;right:0;pointer-events:none;opacity:.12;width:min(150px,33%)}
+.tri.a{transform:translate(22.7%,-36.1%)}.tri.b{transform:translate(-37.3%,-15.2%)}
 .state h2{font-size:14px;line-height:20px;font-weight:600;margin-bottom:2px}
 .state p{margin-bottom:14px;max-width:480px;color:var(--fg2)}
 .state .ti-big{font-size:20px;color:var(--muted);margin-bottom:10px;display:block}
@@ -201,7 +273,7 @@ details pre{margin-top:6px;background:var(--subtle);border:1px solid var(--borde
 .tabs button:hover{color:var(--fg)}
 .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--blue)}
 .split{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:16px}
-.panel{border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
+.panel{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
 .panel .label{margin-bottom:10px}
 dl.props{display:grid;grid-template-columns:auto 1fr;gap:8px 16px}
 dl.props dt{color:var(--muted)}
@@ -211,20 +283,20 @@ dl.props dt{color:var(--muted)}
 .steps li:last-child{border-bottom:0}
 .steps .t{color:var(--muted)}
 .steps .what{font-weight:500}
-.alert{border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:var(--r-sm);padding:10px 12px;display:flex;gap:10px;align-items:center;margin-bottom:16px;background:var(--subtle)}
+.alert{border:1px solid var(--border);border-left:2px solid var(--blue);border-radius:var(--r-sm);padding:10px 12px;display:flex;gap:10px;align-items:center;margin-bottom:16px;background:var(--bg)}
 .alert .ti{color:var(--blue)}
 .alert p{flex:1}
 .alert strong{font-weight:600}
 
 /* Dashboard */
-.kpis{border:1px solid var(--border);border-radius:var(--r-md);display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+.kpis{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}
 .kpi{padding:14px 16px;border-right:1px solid var(--border)}
 .kpi:last-child{border-right:0}
 .kpi .fig{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;margin:4px 0 0}
 .kpi.att .fig{color:var(--blue)}
 .kpi .cmp{color:var(--muted);font-size:12px}
 .kpi .st{margin-top:6px}
-.chartcard{border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:16px}
+.chartcard{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-md);padding:16px;margin-bottom:16px}
 .chartcard h2{font-size:13px;line-height:20px;font-weight:600;margin-bottom:12px}
 .source{font-size:10px;color:var(--muted);margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
 .bars{display:flex;flex-direction:column;gap:6px}
@@ -238,7 +310,8 @@ dl.props dt{color:var(--muted)}
 
 /* Form */
 .formwrap{max-width:560px}
-.formsec{border-top:1px solid var(--border);padding-top:14px;margin-bottom:6px}
+.formsec{margin-bottom:6px}
+.formsec+.formsec{border-top:1px solid var(--border);padding-top:14px}
 .formsec .label{margin-bottom:12px}
 .formactions{display:flex;gap:6px;padding-top:6px}
 .formsummary{display:none}
@@ -248,23 +321,21 @@ dl.props dt{color:var(--muted)}
 .settings{display:grid;grid-template-columns:180px minmax(0,600px);gap:28px}
 .setnav{list-style:none}
 .setnav a{display:block;height:28px;line-height:28px;padding:0 8px;color:var(--fg2);text-decoration:none;border-radius:var(--r-sm);cursor:pointer}
-.setnav a:hover{background:var(--hover)}
-.setnav a[aria-current=true]{background:var(--hover);color:var(--fg);font-weight:500}
+.setnav a[aria-current=true]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--border);color:var(--blue);font-weight:500}
 .danger .row{display:flex;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
 .danger .row:last-child{border-bottom:0}
 .danger .row div{flex:1}
 .danger .row strong{font-weight:500}
 
 /* Sign-in */
-.signin{position:fixed;inset:29px 0 0 0;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:30}
-.signin[hidden]{display:none}
-.signin .tri{opacity:.12;width:260px}
-.signin .s1{right:-60px;top:-110px}.signin .s2{right:110px;top:-50px}
-.signbox{width:340px;border:1px solid var(--border);border-radius:var(--r-md);padding:28px;background:#fff;position:relative}
-.signbox img{display:block;margin-bottom:24px}
-.signbox h1{margin-bottom:2px}
-.signbox .sub{margin-bottom:20px}
+/* Sign-in replaces the shell instead of covering it, so nothing behind it can be reached */
+.signin{background:var(--canvas)}
+.signin[hidden],.shell[hidden]{display:none}
+.signin .band .in>img{width:128px;margin-bottom:24px}
+.signbox{width:360px;max-width:calc(100% - 48px);border:1px solid var(--border);border-radius:var(--r-md);padding:24px;background:var(--bg);margin:32px 40px}
+.signbox .sub{margin-bottom:16px;color:var(--fg2)}
 .signbox .help{margin-top:14px}
+.signbox .btn{width:100%;height:36px;font-size:14px;justify-content:center}
 
 /* Dialog + toast */
 .overlay{position:fixed;inset:0;background:rgba(10,10,10,.32);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
@@ -273,35 +344,44 @@ dl.props dt{color:var(--muted)}
 .dialog h2{font-size:14px;line-height:20px;font-weight:600;margin-bottom:6px}
 .dialog p{margin-bottom:14px;color:var(--fg2)}
 .dialog .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
-.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;z-index:34} /* under the menu backdrop and dialogs */
 .toast{background:var(--fg);color:#fff;border-radius:var(--r-md);padding:9px 12px;display:flex;gap:14px;align-items:center;min-width:280px;font-size:12px;animation:in .18s ease-out}
 .toast button{background:transparent;border:0;color:#fff;font-weight:600;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* Responsive */
+/* 768 to 1023 px: icons only, the menu button opens the full sidebar over the page */
+@media (min-width:768px) and (max-width:1023px){
+  .sidebar:not(.open){width:52px}
+  .sidebar:not(.open) .brand,.sidebar:not(.open) .nav-label,.sidebar:not(.open) .nav a span,.sidebar:not(.open) .side-tri img,.sidebar:not(.open) .user span,.sidebar:not(.open) .lang,.sidebar:not(.open) .signout span{display:none}
+  .sidebar:not(.open) .nav{margin:36px 6px 0}
+  .sidebar:not(.open) .nav a{justify-content:center;padding:0}
+  .sidebar:not(.open) .account{padding:12px 0;align-items:center}
+  .sidebar:not(.open) .signout{width:26px;padding:0;justify-content:center}
+  .sidebar.open{position:fixed;height:100vh;height:100dvh;z-index:40}
+  .sidebar.open+.main{margin-left:52px}
+}
+@media (min-width:768px){body[data-view=start] .topbar{display:none}}
+@media (min-width:768px) and (max-width:1023px){body[data-view=start] .topbar{display:flex}}
 @media (max-width:1023px){
-  :root{--sidebar-w:52px}
-  .sidebar .logo img,.sidebar .app-name,.nav-label,.nav a span,.nav .count{display:none}
-  .sidebar .logo{padding:16px 0;justify-content:center}
-  .sidebar .logo::after{content:"";width:16px;height:16px;border-radius:4px;background:var(--blue)}
-  .nav{padding:0 6px}
-  .nav a{justify-content:center;padding:0}
+  .btn.menu-btn,.sidebar.open .btn.menu-close{display:inline-flex}
+  .topbar .mlogo{display:block}
+  .crumbs{min-width:0;white-space:nowrap;overflow:hidden}
+  .crumbs .cur{overflow:hidden;text-overflow:ellipsis}
+  .demo>span:not(.spacer){display:none}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .kpi:nth-child(2){border-right:0}
   .kpi:nth-child(-n+2){border-bottom:1px solid var(--border)}
   .split{grid-template-columns:1fr}
 }
 @media (max-width:767px){
-  .sidebar{position:fixed;left:-230px;width:208px;z-index:40;transition:left .2s ease-out}
+  .sidebar{position:fixed;height:100vh;height:100dvh;left:-260px;z-index:40;transition:left .2s ease-out}
   .sidebar.open{left:0}
-  .sidebar .logo img,.sidebar .app-name,.nav-label,.nav .count{display:block}
-  .nav a span{display:inline}
-  .nav a{justify-content:flex-start;padding:0 8px}
-  .sidebar .logo{padding:16px;justify-content:flex-start}
-  .sidebar .logo::after{display:none}
-  .btn.menu-btn{display:inline-flex}
-  .demo>span:not(.spacer){display:none}
+  .band{padding:40px 24px 36px}
+  .band h1{font-size:32px;line-height:40px}
+  .reading{padding:32px 24px 64px}
+  .signbox{margin:24px}
   .topsearch{display:none}
   .content{padding:14px}
   .pagehead{flex-direction:column;align-items:flex-start}
@@ -315,6 +395,12 @@ dl.props dt{color:var(--muted)}
   .search{width:100%}
   .toasts{left:14px;right:14px}
   .toast{min-width:0}
+}
+@media (max-width:640px){
+  .strip .tile{flex-direction:row;gap:14px;padding:16px 20px}
+  .strip .tile .glyph,.strip .tile .glyph img{width:26px;height:26px}
+  .strip .tile .glyph .ti{font-size:26px}
+  .strip .tile .to{margin-top:0;padding-top:6px}
 }
 </style>
 </head>
@@ -339,43 +425,58 @@ dl.props dt{color:var(--muted)}
 
 <div class="shell">
   <nav class="sidebar" id="sidebar" aria-label="Main">
-    <div class="logo">
-      <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight">
-      <div class="app-name">DataOps</div>
-    </div>
+    <button class="btn ghost icon menu-close" id="menuClose" aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
+    <a class="brand" href="#start" data-view="start">
+      <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight" width="128">
+      <span class="app-name">DataOps</span>
+    </a>
     <div class="nav">
+      <a href="#start" data-view="start" title="Start"><i class="ti ti-home" aria-hidden="true"></i><span>Start</span></a>
       <div class="nav-label">Monitor</div>
-      <a data-view="dashboard" title="Overview"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Overview</span></a>
-      <a data-view="runs" aria-current="page" title="Runs"><i class="ti ti-list-details" aria-hidden="true"></i><span>Runs</span><span class="count tabular">1,284</span></a>
+      <a href="#dashboard" data-view="dashboard" title="Overview"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Overview</span></a>
+      <a href="#runs" data-view="runs" title="Runs"><i class="ti ti-list-details" aria-hidden="true"></i><span>Runs</span><span class="count tabular">1,284</span></a>
       <div class="nav-label">Build</div>
-      <a data-view="form" title="New pipeline"><i class="ti ti-plus" aria-hidden="true"></i><span>New pipeline</span></a>
+      <a href="#form" data-view="form" title="New pipeline"><i class="ti ti-plus" aria-hidden="true"></i><span>New pipeline</span></a>
+      <a href="#settings" data-view="settings" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i><span>Settings</span></a>
     </div>
-    <div class="nav bottom">
-      <a data-view="settings" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i><span>Settings</span></a>
+    <div class="side-tri" aria-hidden="true">
+      <img class="back" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
+      <img class="front" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
+    </div>
+    <div class="account">
+      <div class="user"><div class="avatar" aria-hidden="true">AP</div><span>An Peeters</span></div>
+      <div class="lang" role="group" aria-label="Language"><button aria-pressed="false">NL</button><button aria-pressed="true">EN</button></div>
+      <button class="btn secondary sm signout" id="signOut" aria-label="Sign out" title="Sign out"><i class="ti ti-logout" aria-hidden="true"></i><span>Sign out</span></button>
     </div>
   </nav>
 
   <div class="main">
     <header class="topbar">
-      <button class="btn ghost icon menu-btn" id="menuBtn" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <button class="btn ghost icon menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <img class="mlogo" src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight">
       <div class="crumbs" id="crumbs"></div>
       <div class="grow"></div>
       <label class="topsearch"><i class="ti ti-search" aria-hidden="true"></i><span class="sr-only">Search</span><input placeholder="Search"><kbd>/</kbd></label>
-      <div class="avatar" title="An Peeters" aria-label="An Peeters">AP</div>
     </header>
 
     <main class="content" id="content" tabindex="-1"></main>
   </div>
+  <div class="backdrop" id="backdrop" hidden></div>
 </div>
 
 <div class="signin" id="signin" hidden>
-  <img class="tri s1" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
-  <img class="tri s2" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
+  <div class="band">
+    <img class="tri a" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-white.svg" alt="" aria-hidden="true">
+    <img class="tri b" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-white.svg" alt="" aria-hidden="true">
+    <div class="in">
+      <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-white.svg" alt="Plainsight">
+      <h1>Sign in to DataOps</h1>
+      <p class="lead">Every pipeline, run and cost of your data platform.</p>
+    </div>
+  </div>
   <div class="signbox">
-    <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight" width="120">
-    <h1>Sign in to DataOps</h1>
     <p class="sub">Use your Plainsight or client Microsoft account.</p>
-    <button class="btn" id="signBtn" style="width:100%;justify-content:center"><i class="ti ti-brand-windows" aria-hidden="true"></i>Sign in with Microsoft</button>
+    <button class="btn" id="signBtn"><i class="ti ti-brand-windows" aria-hidden="true"></i>Sign in with Microsoft</button>
     <p class="help">Access is managed in Microsoft Entra. Ask your workspace owner if you cannot sign in.</p>
   </div>
 </div>
@@ -417,22 +518,98 @@ const runs = [
   {id:'r19',name:'Absence-report',client:'HR',status:'Succeeded',owner:'Sofie Maes',updated:'16 Dec',dur:'1 min',cost:0.30},
   {id:'r20',name:'Web-sessions',client:'Marketing',status:'Succeeded',owner:'An Peeters',updated:'16 Dec',dur:'8 min',cost:4.15}
 ];
-let view='runs', selected=new Set(), demoState='data', current=null;
+let view='start', selected=new Set(), demoState='data', current=null;
 const $=s=>document.querySelector(s), content=$('#content');
 
 function crumbs(items){
   $('#crumbs').innerHTML = items.map((c,i)=> i<items.length-1
-    ? `<a data-go="${c[1]}">${c[0]}</a><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:12px"></i>`
+    ? `<a href="#${c[1]}" data-go="${c[1]}">${c[0]}</a><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:12px"></i>`
     : `<span class="cur">${c[0]}</span>`).join('');
-  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));
+  bindGo();
+}
+function setHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
+/* One place decides what can be reached, so the menu, a dialog and sign-in never leave hidden controls in the tab order */
+const phone=matchMedia('(max-width:767px)'), wide=matchMedia('(min-width:1024px)');
+function sync(){
+  const open=$('#sidebar').classList.contains('open'), dlg=$('#overlay').classList.contains('show'), out=!$('#signin').hidden;
+  $('.shell').hidden=out; $('.shell').inert=dlg;
+  $('.demo').inert=dlg||open; $('#demoState').disabled=out;
+  $('#toasts').inert=dlg||open;
+  $('.main').inert=open; $('#backdrop').hidden=!open;
+  $('#sidebar').inert=phone.matches&&!open;
+  $('#menuBtn').setAttribute('aria-expanded',open);
+}
+function openMenu(){$('#sidebar').classList.add('open');sync();$('#menuClose').focus();}
+function closeMenu(refocus){
+  if(!$('#sidebar').classList.contains('open'))return;
+  $('#sidebar').classList.remove('open');sync();
+  if(refocus)$('#menuBtn').focus();
+}
+/* Every change of page starts here: menu, filter, dialog and sign-in are gone before the next view shows */
+function reset(){
+  closeFilter();$('#overlay').classList.remove('show');$('#sidebar').classList.remove('open');$('#signin').hidden=true;sync();
 }
 function go(v,arg){
+  reset();
   view=v; current=arg||null;
   document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.view===(v==='detail'?'runs':v)));
+  document.body.dataset.view=v; content.className=v==='start'?'':'content';
+  setHash(v==='detail'?`detail/${current}`:v);
   document.querySelectorAll('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
-  ({runs:renderRuns,detail:renderDetail,dashboard:renderDash,form:renderForm,settings:renderSettings})[v]();
-  $('#sidebar').classList.remove('open');
+  ({start:renderStart,runs:renderRuns,detail:renderDetail,dashboard:renderDash,form:renderForm,settings:renderSettings})[v]();
   content.focus({preventScroll:true}); window.scrollTo(0,0);
+}
+
+/* START PAGE: welcome band, tool strip, grouped links */
+const KIT='https://plainsightpro.github.io/brand-kit/assets/';
+const strip=[
+  {name:'Microsoft Fabric',logo:'microsoft-fabric',line:'Workspaces, lakehouses and pipelines',url:'https://app.fabric.microsoft.com'},
+  {name:'Power BI',logo:'power-bi',line:'Published reports and semantic models',url:'https://app.powerbi.com'},
+  {name:'Runs',icon:'list-details',line:'1,284 runs in the last 7 days, 2 need attention',go:'runs'},
+  {name:'Microsoft Teams',logo:'microsoft-teams',line:'The Data operations channel, with every failure alert',url:'https://teams.microsoft.com'}
+];
+const groups=[
+  {title:'Pipelines',items:[
+    {name:'New pipeline',icon:'plus',line:'Name it, choose a client and set a start time',go:'form'},
+    {name:'Notifications',icon:'bell',line:'Who gets a mail when a run fails, and after how many failures',go:'settings'}]},
+  {title:'Reporting',items:[
+    {name:'Week overview',icon:'chart-bar',line:'Failed runs, success rate and platform cost',go:'dashboard'},
+    {name:'Cost per client',icon:'receipt',line:'Monthly platform cost, split per client'}]},
+  {title:'Help',items:[
+    {name:'Fabric documentation',icon:'book',line:'Microsoft reference for pipelines and lakehouses',url:'https://learn.microsoft.com/fabric'},
+    {name:'Service status',icon:'activity',line:'Current Azure incidents per region',url:'https://status.azure.com'}]}
+];
+function tile(t){
+  const glyph=`<span class="glyph">${t.logo?`<img src="${KIT}logos/tools/${t.logo}.svg" alt="">`:`<i class="ti ti-${t.icon}" aria-hidden="true"></i>`}</span>`;
+  const dest=t.url?`<span class="to"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>${new URL(t.url).host}<span class="sr-only"> (opens in a new tab)</span></span>`:t.go?`<span class="to"><i class="ti ti-arrow-right" aria-hidden="true"></i>In DataOps</span>`:'';
+  const body=`${glyph}<span class="tb"><span class="tn"><span class="nm">${t.name}</span>${dest?'':'<span class="badge">No link yet</span>'}</span><span class="td">${t.line}</span>${dest}</span>`;
+  return `<li>${t.url?`<a class="tile" href="${t.url}" target="_blank" rel="noopener noreferrer">${body}</a>`:t.go?`<a class="tile" href="#${t.go}" data-go="${t.go}">${body}</a>`:`<div class="tile off">${body}</div>`}</li>`;
+}
+function renderStart(){
+  crumbs([]);
+  content.innerHTML=`
+  <div class="band">
+    <img class="tri a" src="${KIT}graphics/triangle-white.svg" alt="" aria-hidden="true">
+    <img class="tri b" src="${KIT}graphics/triangle-white.svg" alt="" aria-hidden="true">
+    <div class="in">
+      <p class="greet">Good morning, An</p>
+      <h1>Every pipeline and its tools, in one place.</h1>
+      <p class="lead">Open a tool or a page. Entries marked "No link yet" are still being built.</p>
+      <label for="find">Find a tool or a page</label>
+      <div class="bandsearch"><i class="ti ti-search" aria-hidden="true"></i><input id="find" type="text" autocomplete="off"></div>
+    </div>
+  </div>
+  <div class="reading" id="startBody" aria-live="polite"></div>`;
+  const draw=()=>{
+    const q=$('#find').value.trim().toLowerCase(), hit=t=>(t.name+' '+t.line).toLowerCase().includes(q);
+    const top=strip.filter(hit), rest=groups.map(g=>({...g,items:g.items.filter(hit)})).filter(g=>g.items.length);
+    $('#startBody').innerHTML=(top.length?`<section aria-labelledby="g0"><h2 id="g0">Daily tools</h2><ul class="strip">${top.map(tile).join('')}</ul></section>`:'')
+      +(rest.length?`<div class="groups">${rest.map((g,i)=>`<section aria-labelledby="g${i+1}"><h2 id="g${i+1}">${g.title}</h2><ul>${g.items.map(tile).join('')}</ul></section>`).join('')}</div>`:'')
+      ||`<div class="nohit"><h2>Nothing found</h2><p>No tool or page matches this search.</p><button class="btn secondary" id="clrFind">Clear search</button></div>`;
+    bindGo();
+    if($('#clrFind'))$('#clrFind').onclick=()=>{$('#find').value='';draw();$('#find').focus();};
+  };
+  $('#find').oninput=draw; draw();
 }
 
 /* LIST */
@@ -575,17 +752,20 @@ function openFilter(key,btn){
   fpop.style.top=(r.bottom+window.scrollY+4)+'px';
   fpop.style.left=Math.min(r.left+window.scrollX-8,window.innerWidth-236)+'px';
   fpop.classList.add('show');
-  fpop.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{sortBy={key:c.key,dir:b.dataset.dir};closeFilter();renderListBody();});
+  fpop.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{sortBy={key:c.key,dir:b.dataset.dir};renderListBody();closeFilter(true);});
   fpop.querySelectorAll('.vals input').forEach(cb=>cb.onchange=()=>{cb.checked?set.add(cb.value):set.delete(cb.value);renderListBody();});
-  fpop.querySelector('[data-clear]').onclick=()=>{set.clear();closeFilter();renderListBody();};
-  fpop.querySelector('[data-close]').onclick=closeFilter;
+  fpop.querySelector('[data-clear]').onclick=()=>{set.clear();renderListBody();closeFilter(true);};
+  fpop.querySelector('[data-close]').onclick=()=>closeFilter(true);
   const fs=fpop.querySelector('.fs');
   if(fs)fs.oninput=()=>fpop.querySelectorAll('.vals label').forEach(l=>l.style.display=l.textContent.toLowerCase().includes(fs.value.toLowerCase())?'':'none');
   (fs||fpop.querySelector('.vals input')).focus();
 }
-function closeFilter(){fpop.classList.remove('show');fpopKey=null;}
+function closeFilter(refocus){
+  const btn=fpopKey&&$(`[data-filter="${fpopKey}"]`);
+  fpop.classList.remove('show');fpopKey=null;
+  if(refocus===true&&btn)btn.focus();
+}
 document.addEventListener('click',e=>{if(!fpop.contains(e.target))closeFilter();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFilter();});
 function renderChips(){
   const box=$('#chips');if(!box)return;
   box.innerHTML=Object.entries(colFilters).filter(([k,s])=>s.size).map(([k,s])=>{
@@ -608,7 +788,7 @@ function renderDetail(){
   ${failed?`<div class="alert" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><p><strong>The source changed.</strong> The table was renamed in the source system on 18 Dec. Update the mapping in step 3, then rerun.</p><button class="btn secondary sm">Open step 3</button></div>`:''}
   <div class="tabs" role="tablist"><button role="tab" aria-selected="true">Overview</button><button role="tab" aria-selected="false">Logs</button><button role="tab" aria-selected="false">Lineage</button><button role="tab" aria-selected="false">Settings</button></div>
   <div class="split">
-    <section class="panel"><div class="label">Steps</div>
+    <section class="panel"><h2 class="cardtitle">Steps</h2>
       <ol class="steps">
         <li><span class="t">14:01</span><div><div class="what">Extract</div><div class="meta">3 sources, 412,880 rows</div></div><span>Done</span></li>
         <li><span class="t">14:03</span><div><div class="what">Validate</div><div class="meta">0 rows rejected</div></div><span>Done</span></li>
@@ -617,7 +797,7 @@ function renderDetail(){
         <li><span class="t">-</span><div><div class="what">Refresh semantic model</div><div class="meta">Power BI, Sales model</div></div><span class="${failed?'meta':''}">${failed?'Skipped':'Done'}</span></li>
       </ol>
     </section>
-    <aside class="panel"><div class="label">Properties</div>
+    <aside class="panel"><h2 class="cardtitle">Properties</h2>
       <dl class="props">
         <dt>Owner</dt><dd>${r.owner}</dd>
         <dt>Client</dt><dd>${r.client}</dd>
@@ -679,7 +859,7 @@ function renderForm(){
   <div class="formwrap">
   <div class="pagehead"><div class="grow"><h1>New pipeline</h1><p class="sub">The pipeline is created paused. You start it from its page.</p></div></div>
   <div class="alert formsummary" id="sum" role="alert"><i class="ti ti-alert-circle" aria-hidden="true"></i><p>Fix 2 fields before you create the pipeline.</p></div>
-  <form id="f" novalidate>
+  <form id="f" class="panel" novalidate>
     <div class="formsec"><div class="label">General</div>
       <div class="field" id="fName"><label for="name">Name</label><input class="input" id="name" aria-describedby="nameHelp nameErr"><span class="help" id="nameHelp">Letters, numbers and dashes. Shown in alerts and the run list.</span><span class="err" id="nameErr"><i class="ti ti-alert-circle" aria-hidden="true"></i>Enter a name, for example Sales-daily.</span></div>
       <div class="field"><label for="client">Client</label><select class="input" id="client"><option>Retail client</option><option>Finance</option><option>Logistics</option><option>HR</option></select></div>
@@ -712,12 +892,12 @@ function renderSettings(){
   <div class="settings">
     <ul class="setnav"><li><a aria-current="true">Notifications</a></li><li><a>Access</a></li><li><a>Connections</a></li><li><a>Danger zone</a></li></ul>
     <div>
-      <section class="panel" style="margin-bottom:24px"><div class="label">Notifications</div>
+      <section class="panel" style="margin-bottom:24px"><h2 class="cardtitle">Notifications</h2>
         <div class="field"><label for="dig">Daily summary at</label><select class="input" id="dig" style="max-width:200px"><option>08:00 CET</option><option>09:00 CET</option><option>Off</option></select></div>
         <div class="field"><label for="thr">Alert after</label><select class="input" id="thr" style="max-width:200px"><option>1 failed run</option><option>2 failed runs in a row</option></select><span class="help">Alerts go to the address set on each pipeline.</span></div>
         <button class="btn" id="saveN">Save notifications</button>
       </section>
-      <section class="panel danger"><div class="label">Danger zone</div>
+      <section class="panel danger"><h2 class="cardtitle">Danger zone</h2>
         <div class="row"><div><strong>Pause all pipelines</strong><div class="help">Scheduled runs stop until you resume them. Running jobs finish.</div></div><button class="btn secondary sm" id="pause">Pause all</button></div>
         <div class="row"><div><strong>Delete workspace</strong><div class="help">Deletes 42 pipelines and their run history. Data in the lakehouse stays.</div></div><button class="btn secondary sm" id="delWs">Delete workspace</button></div>
       </section>
@@ -729,8 +909,8 @@ function renderSettings(){
 }
 
 /* Shared */
-function bindGo(){document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));}
-function busy(btn,done){const html=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${btn.textContent}`;setTimeout(()=>{btn.disabled=false;btn.innerHTML=html;done();},900);}
+function bindGo(){document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go);});}
+function busy(btn,done){const html=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${btn.textContent}`;setTimeout(()=>{btn.disabled=false;btn.innerHTML=html;if(btn.isConnected&&$('#signin').hidden)done();},900);}
 function toast(msg,undo){
   const t=document.createElement('div');t.className='toast';t.innerHTML=`<span style="flex:1">${msg}</span>${undo?'<button>Undo</button>':''}`;
   if(undo)t.querySelector('button').onclick=()=>{t.remove();toast('Undone.');};
@@ -743,19 +923,34 @@ function confirmDlg({title,body,ok,onOk,typeName}){
   $('#dlgExtra').innerHTML=typeName?`<div class="field"><label for="typeIt">Type <strong>${typeName}</strong> to confirm</label><input class="input" id="typeIt"></div>`:'';
   const okB=$('#dlgOk');okB.disabled=!!typeName;
   if(typeName)$('#typeIt').oninput=e=>okB.disabled=e.target.value!==typeName;
-  $('#overlay').classList.add('show');(typeName?$('#typeIt'):$('#dlgCancel')).focus();
+  $('#overlay').classList.add('show');sync();(typeName?$('#typeIt'):$('#dlgCancel')).focus();
   okB.onclick=()=>{close();onOk();};
 }
-function close(){$('#overlay').classList.remove('show');lastFocus&&lastFocus.focus();}
+function close(){$('#overlay').classList.remove('show');sync();lastFocus&&lastFocus.focus();}
 $('#dlgCancel').onclick=close;
 $('#overlay').onclick=e=>{if(e.target.id==='overlay')close();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else $('#sidebar').classList.remove('open');}});
-document.querySelectorAll('.nav a').forEach(a=>{a.tabIndex=0;a.onclick=()=>go(a.dataset.view);a.onkeydown=e=>{if(e.key==='Enter')go(a.dataset.view);};});
-$('#toSignin').onclick=e=>{e.preventDefault();$('#signin').hidden=false;$('#signBtn').focus();};
-$('#signBtn').onclick=()=>{$('#signin').hidden=true;go('runs');};
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else if(fpopKey)closeFilter(true);else closeMenu(true);}});
+document.querySelectorAll('.nav a').forEach(a=>{a.onclick=e=>{e.preventDefault();go(a.dataset.view);};});
+const showSignin=()=>{reset();$('#toasts').replaceChildren();setHash('signin');$('#signin').hidden=false;sync();window.scrollTo(0,0);$('#signBtn').focus();};
+$('#toSignin').onclick=e=>{e.preventDefault();showSignin();};
+$('#signOut').onclick=showSignin;
+$('.brand').onclick=e=>{e.preventDefault();go('start');};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='false')toast('Demo only: this page is in English.');});
+$('#signBtn').onclick=()=>go('start');
+$('#menuBtn').onclick=openMenu;
+$('#menuClose').onclick=$('#backdrop').onclick=()=>closeMenu(true);
+phone.onchange=sync;
+wide.onchange=()=>{closeMenu();sync();};
 $('#demoState').onchange=e=>{demoState=e.target.value;selected.clear();if(view!=='runs')go('runs');else renderListBody();};
-go('runs');
+/* The hash holds the view, and the run id on a detail page, so a refresh or a shared link opens the same screen */
+function route(){
+  const [v,id]=location.hash.slice(1).split('/');
+  if(v==='signin'){go('start');showSignin();return;}
+  if(v==='detail')runs.some(r=>r.id===id)?go('detail',id):go('runs');
+  else go(['start','runs','dashboard','form','settings'].includes(v)?v:'start');
+}
+window.addEventListener('hashchange',route);
+route();
 </script>
 </body>
 </html>
