@@ -48,13 +48,21 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 2. Every screen is a pattern: start page, list, detail, form, dashboard, settings, wizard.
 3. Every data view has loading, empty, error and partial states.
 4. Tokens only: no hex values or arbitrary Tailwind values in feature code.
-5. The shell carries the brand, the content stays calm. A white sidebar with the blue logo, the app name and the triangle pair on every page except sign-in, next to a cream canvas with white surfaces. Blue headings, near-black text. A blue welcome band on the start page and sign-in only. One orange touch per view. Work screens are compact (13 px base, 32 px rows), reading screens larger (15 px base). Charts, logo and triangles come from the brand kit.
+5. The shell carries the brand, the content stays calm. A white sidebar with the blue logo, the app name and the triangle pair on every page except sign-in, next to a cream canvas with white surfaces. Blue headings, near-black text. A blue welcome band on the start page and sign-in only. One orange touch per view. Work screens are compact (13 px base, 32 px rows), reading screens larger (15 px base). Charts, logo and triangles come from the brand kit. An app that carries a client's brand has no Plainsight logo or triangles.
 6. No gradients, shadows, emoji, pills or icon circles. No cards with a vague line: a tile is a real destination.
 7. Run the review checklist and look at the screen at 1440 and 390 px.
 
 ## Client apps
 
 Layout, components, states and copy rules stay the same. Copy `plainsight-theme.css`, set `--primary` and the four band tokens, and check the contrast on the band (see "Client theme" in `references/setup.md`).
+
+An app that carries a client's brand shows the client's logo where ours would sit. It has no Plainsight logo and no triangles anywhere, and no client shape in their place. Apps under the Plainsight name keep both on every page.
+
+## What changed in 2.5
+
+- Client-branded apps: the client's logo, no Plainsight logo and no triangles. Nothing changes for apps under the Plainsight name.
+
+Follows brand kit manifest 1.7.1.
 
 ## What changed in 2.4
 
@@ -65,7 +73,7 @@ Layout, components, states and copy rules stay the same. Copy `plainsight-theme.
 - A reading scale next to the compact work scale, with a rule for which page gets which.
 - New pattern: start page.
 
-Follows brand kit manifest 1.7.0. Moving an app over: see `references/setup.md`.
+Moving an app over: see `references/setup.md`.
 
 ## Changing the guidelines
 

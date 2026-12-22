@@ -10,8 +10,9 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 
 ## Shell
 - [ ] White 248 px sidebar on every page except sign-in: blue logo with the app name under it, navigation, blue triangle pair, user block, language switch (if any), sign-out. The pair may be missing only while the sidebar is collapsed to icons or has less than 131 px free.
-- [ ] Cream canvas: `getComputedStyle(document.body).backgroundColor` gives `rgb(252, 248, 243)` and no white wrapper covers it (setup.md, "Check the canvas"). Cards, tables, forms, dialogs, popovers, inputs, top bar and sidebar are white.
+- [ ] Cream canvas: `getComputedStyle(document.body).backgroundColor` gives `rgb(252, 248, 243)` (in a client theme: the client's `--canvas`) and no white wrapper covers it (setup.md, "Check the canvas"). Cards, tables, forms, dialogs, popovers, inputs, top bar and sidebar are white.
 - [ ] The blue welcome band is on the start page and sign-in only. White title, white triangle pair, white focus ring. In a client theme every band pairing reaches 4.5:1.
+- [ ] Client-branded app only: the client's logo in the sidebar, the top bar and on the sign-in band; no Plainsight logo and no triangles on any screen, also not recoloured or replaced by a client shape. Read the logo and triangle checks here as for apps under the Plainsight name.
 - [ ] Start page: every tile has a destination or the "No link yet" badge, a real tool logo or one outline icon, and one concrete line.
 
 ## Components and tokens
