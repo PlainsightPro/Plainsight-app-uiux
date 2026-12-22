@@ -48,7 +48,7 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 2. Every screen is a pattern: start page, list, detail, form, dashboard, settings, wizard.
 3. Every data view has loading, empty, error and partial states.
 4. Tokens only: no hex values or arbitrary Tailwind values in feature code.
-5. The shell carries the brand, the content stays calm. A white sidebar with the blue logo, the app name and the triangle pair on every page, next to a cream canvas with white surfaces. Blue headings, near-black text. A blue welcome band on the start page and sign-in only. One orange touch per view. Work screens are compact (13 px base, 32 px rows), reading screens larger (15 px base). Charts, logo and triangles come from the brand kit.
+5. The shell carries the brand, the content stays calm. A white sidebar with the blue logo, the app name and the triangle pair on every page except sign-in, next to a cream canvas with white surfaces. Blue headings, near-black text. A blue welcome band on the start page and sign-in only. One orange touch per view. Work screens are compact (13 px base, 32 px rows), reading screens larger (15 px base). Charts, logo and triangles come from the brand kit.
 6. No gradients, shadows, emoji, pills or icon circles. No cards with a vague line: a tile is a real destination.
 7. Run the review checklist and look at the screen at 1440 and 390 px.
 
@@ -59,7 +59,7 @@ Layout, components, states and copy rules stay the same. Copy `plainsight-theme.
 ## What changed in 2.4
 
 - Cream canvas with white surfaces, instead of white on white.
-- White 248 px sidebar with the logo on top and the triangle pair, user block, language switch and sign-out at the foot, on every page.
+- White 248 px sidebar with the logo on top and the triangle pair, user block, language switch and sign-out at the foot, on every page except sign-in.
 - Blue welcome band on the start page and sign-in page.
 - Blue headings, instead of "at most three blue things per view".
 - A reading scale next to the compact work scale, with a rule for which page gets which.

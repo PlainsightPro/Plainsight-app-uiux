@@ -24,7 +24,7 @@ All patterns sit inside the same app shell. The start page and content, tile and
   248 px, white, hairline right; active item cream with hairline outline, blue icon and label
 ```
 
-The sidebar is the same on every page, data pages included. The drawing only marks the place of the triangles: always load the asset files (DESIGN.md section 13).
+The sidebar is the same on every page except sign-in, data pages included. The drawing only marks the place of the triangles: always load the asset files (DESIGN.md section 13).
 
 ## 1. Start page (one per app)
 

@@ -4,7 +4,7 @@ This is a Plainsight app. For any UI work, use the `plainsight-app-ui` skill and
 
 - Components only from `src/components/ui` (shadcn + Plainsight theme, registry `@plainsight` first).
 - Every screen follows a pattern: start page, list, detail, form, dashboard, settings or wizard.
-- Every page has the same shell: white sidebar with the blue logo, app name, triangle pair and user block, on a cream canvas with white surfaces. The blue welcome band is for the start page and sign-in only.
+- Every page except sign-in has the same shell: white sidebar with the blue logo, app name, triangle pair and user block, on a cream canvas with white surfaces. The blue welcome band is for the start page and sign-in only.
 - One density per page: compact for work screens, the reading scale for start, tile, content and profile pages.
 - Every data view has loading, empty, error and partial states.
 - No hex values, arbitrary Tailwind values, shadows, gradients or pills in feature code.

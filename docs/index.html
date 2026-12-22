@@ -49,7 +49,7 @@ h1,h2,h3{color:var(--blue)}
 /* App shell */
 .shell{display:flex;min-height:calc(100vh - 29px)}
 .sidebar{width:var(--sidebar-w);background:var(--bg);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:calc(100vh - 29px);overflow-x:hidden;overflow-y:auto}
-.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:30px 24px 0;text-decoration:none}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:8px;align-self:flex-start;margin:30px 24px 0;text-decoration:none}
 .brand img{width:128px;display:block}
 .brand .app-name{font-size:12px;line-height:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .nav{display:flex;flex-direction:column;gap:2px;margin:36px 12px 0}
@@ -60,6 +60,10 @@ h1,h2,h3{color:var(--blue)}
 .nav a[aria-current=page]{background:var(--canvas);border-color:var(--border);color:var(--blue)}
 .nav a[aria-current=page] .ti{color:var(--blue)}
 .nav .count{margin-left:auto;font-size:11px;color:var(--muted);font-weight:400}
+/* Sidebar opened over the page, under 1024 px */
+.backdrop{position:fixed;inset:0;background:rgba(10,10,10,.3);z-index:35}
+.backdrop[hidden]{display:none}
+.btn.menu-close{display:none;position:absolute;top:12px;right:12px}
 /* The brand triangle pair in the free space above the user block */
 .side-tri{container-type:size;position:relative;flex:1 1 auto;min-height:0;overflow:hidden;pointer-events:none}
 .side-tri img{position:absolute;left:0;bottom:0;width:min(190px,33vw);max-width:none;opacity:.12}
@@ -324,8 +328,9 @@ dl.props dt{color:var(--muted)}
 .danger .row strong{font-weight:500}
 
 /* Sign-in */
-.signin{position:fixed;inset:29px 0 0 0;background:var(--canvas);overflow:auto;z-index:30}
-.signin[hidden]{display:none}
+/* Sign-in replaces the shell instead of covering it, so nothing behind it can be reached */
+.signin{background:var(--canvas)}
+.signin[hidden],.shell[hidden]{display:none}
 .signin .band .in>img{width:128px;margin-bottom:24px}
 .signbox{width:360px;max-width:calc(100% - 48px);border:1px solid var(--border);border-radius:var(--r-md);padding:24px;background:var(--bg);margin:32px 40px}
 .signbox .sub{margin-bottom:16px;color:var(--fg2)}
@@ -349,9 +354,8 @@ dl.props dt{color:var(--muted)}
 /* 768 to 1023 px: icons only, the menu button opens the full sidebar over the page */
 @media (min-width:768px) and (max-width:1023px){
   .sidebar:not(.open){width:52px}
-  .sidebar:not(.open) .brand img,.sidebar:not(.open) .app-name,.sidebar:not(.open) .nav-label,.sidebar:not(.open) .nav a span,.sidebar:not(.open) .side-tri img,.sidebar:not(.open) .user span,.sidebar:not(.open) .lang,.sidebar:not(.open) .signout span{display:none}
-  .sidebar:not(.open) .brand{margin:16px 0 0}
-  .sidebar:not(.open) .nav{margin:20px 6px 0}
+  .sidebar:not(.open) .brand,.sidebar:not(.open) .nav-label,.sidebar:not(.open) .nav a span,.sidebar:not(.open) .side-tri img,.sidebar:not(.open) .user span,.sidebar:not(.open) .lang,.sidebar:not(.open) .signout span{display:none}
+  .sidebar:not(.open) .nav{margin:36px 6px 0}
   .sidebar:not(.open) .nav a{justify-content:center;padding:0}
   .sidebar:not(.open) .account{padding:12px 0;align-items:center}
   .sidebar:not(.open) .signout{width:26px;padding:0;justify-content:center}
@@ -361,7 +365,7 @@ dl.props dt{color:var(--muted)}
 @media (min-width:768px){body[data-view=start] .topbar{display:none}}
 @media (min-width:768px) and (max-width:1023px){body[data-view=start] .topbar{display:flex}}
 @media (max-width:1023px){
-  .btn.menu-btn{display:inline-flex}
+  .btn.menu-btn,.sidebar.open .btn.menu-close{display:inline-flex}
   .topbar .mlogo{display:block}
   .crumbs{min-width:0;white-space:nowrap;overflow:hidden}
   .crumbs .cur{overflow:hidden;text-overflow:ellipsis}
@@ -421,18 +425,19 @@ dl.props dt{color:var(--muted)}
 
 <div class="shell">
   <nav class="sidebar" id="sidebar" aria-label="Main">
+    <button class="btn ghost icon menu-close" id="menuClose" aria-label="Close menu"><i class="ti ti-x" aria-hidden="true"></i></button>
     <a class="brand" href="#start" data-view="start">
       <img src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight" width="128">
       <span class="app-name">DataOps</span>
     </a>
     <div class="nav">
-      <a data-view="start" title="Start"><i class="ti ti-home" aria-hidden="true"></i><span>Start</span></a>
+      <a href="#start" data-view="start" title="Start"><i class="ti ti-home" aria-hidden="true"></i><span>Start</span></a>
       <div class="nav-label">Monitor</div>
-      <a data-view="dashboard" title="Overview"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Overview</span></a>
-      <a data-view="runs" title="Runs"><i class="ti ti-list-details" aria-hidden="true"></i><span>Runs</span><span class="count tabular">1,284</span></a>
+      <a href="#dashboard" data-view="dashboard" title="Overview"><i class="ti ti-chart-bar" aria-hidden="true"></i><span>Overview</span></a>
+      <a href="#runs" data-view="runs" title="Runs"><i class="ti ti-list-details" aria-hidden="true"></i><span>Runs</span><span class="count tabular">1,284</span></a>
       <div class="nav-label">Build</div>
-      <a data-view="form" title="New pipeline"><i class="ti ti-plus" aria-hidden="true"></i><span>New pipeline</span></a>
-      <a data-view="settings" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i><span>Settings</span></a>
+      <a href="#form" data-view="form" title="New pipeline"><i class="ti ti-plus" aria-hidden="true"></i><span>New pipeline</span></a>
+      <a href="#settings" data-view="settings" title="Settings"><i class="ti ti-settings" aria-hidden="true"></i><span>Settings</span></a>
     </div>
     <div class="side-tri" aria-hidden="true">
       <img class="back" src="https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg" alt="" aria-hidden="true">
@@ -447,7 +452,7 @@ dl.props dt{color:var(--muted)}
 
   <div class="main">
     <header class="topbar">
-      <button class="btn ghost icon menu-btn" id="menuBtn" aria-label="Open menu"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+      <button class="btn ghost icon menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
       <img class="mlogo" src="https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg" alt="Plainsight">
       <div class="crumbs" id="crumbs"></div>
       <div class="grow"></div>
@@ -456,6 +461,7 @@ dl.props dt{color:var(--muted)}
 
     <main class="content" id="content" tabindex="-1"></main>
   </div>
+  <div class="backdrop" id="backdrop" hidden></div>
 </div>
 
 <div class="signin" id="signin" hidden>
@@ -517,19 +523,39 @@ const $=s=>document.querySelector(s), content=$('#content');
 
 function crumbs(items){
   $('#crumbs').innerHTML = items.map((c,i)=> i<items.length-1
-    ? `<a data-go="${c[1]}">${c[0]}</a><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:12px"></i>`
+    ? `<a href="#${c[1]}" data-go="${c[1]}">${c[0]}</a><i class="ti ti-chevron-right" aria-hidden="true" style="font-size:12px"></i>`
     : `<span class="cur">${c[0]}</span>`).join('');
-  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>go(a.dataset.go));
+  bindGo();
 }
 function setHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h);}
+/* One place decides what can be reached, so the menu, a dialog and sign-in never leave hidden controls in the tab order */
+const phone=matchMedia('(max-width:767px)'), wide=matchMedia('(min-width:1024px)');
+function sync(){
+  const open=$('#sidebar').classList.contains('open'), dlg=$('#overlay').classList.contains('show'), out=!$('#signin').hidden;
+  $('.shell').hidden=out; $('.shell').inert=dlg;
+  $('.demo').inert=dlg||open; $('#demoState').disabled=out;
+  $('.main').inert=open; $('#backdrop').hidden=!open;
+  $('#sidebar').inert=phone.matches&&!open;
+  $('#menuBtn').setAttribute('aria-expanded',open);
+}
+function openMenu(){$('#sidebar').classList.add('open');sync();$('#menuClose').focus();}
+function closeMenu(refocus){
+  if(!$('#sidebar').classList.contains('open'))return;
+  $('#sidebar').classList.remove('open');sync();
+  if(refocus)$('#menuBtn').focus();
+}
+/* Every change of page starts here: menu, filter, dialog and sign-in are gone before the next view shows */
+function reset(){
+  closeFilter();$('#overlay').classList.remove('show');$('#sidebar').classList.remove('open');$('#signin').hidden=true;sync();
+}
 function go(v,arg){
+  reset();
   view=v; current=arg||null;
   document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.view===(v==='detail'?'runs':v)));
   document.body.dataset.view=v; content.className=v==='start'?'':'content';
   setHash(v==='detail'?`detail/${current}`:v);
   document.querySelectorAll('.nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));
   ({start:renderStart,runs:renderRuns,detail:renderDetail,dashboard:renderDash,form:renderForm,settings:renderSettings})[v]();
-  $('#sidebar').classList.remove('open');
   content.focus({preventScroll:true}); window.scrollTo(0,0);
 }
 
@@ -725,17 +751,20 @@ function openFilter(key,btn){
   fpop.style.top=(r.bottom+window.scrollY+4)+'px';
   fpop.style.left=Math.min(r.left+window.scrollX-8,window.innerWidth-236)+'px';
   fpop.classList.add('show');
-  fpop.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{sortBy={key:c.key,dir:b.dataset.dir};closeFilter();renderListBody();});
+  fpop.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{sortBy={key:c.key,dir:b.dataset.dir};renderListBody();closeFilter(true);});
   fpop.querySelectorAll('.vals input').forEach(cb=>cb.onchange=()=>{cb.checked?set.add(cb.value):set.delete(cb.value);renderListBody();});
-  fpop.querySelector('[data-clear]').onclick=()=>{set.clear();closeFilter();renderListBody();};
-  fpop.querySelector('[data-close]').onclick=closeFilter;
+  fpop.querySelector('[data-clear]').onclick=()=>{set.clear();renderListBody();closeFilter(true);};
+  fpop.querySelector('[data-close]').onclick=()=>closeFilter(true);
   const fs=fpop.querySelector('.fs');
   if(fs)fs.oninput=()=>fpop.querySelectorAll('.vals label').forEach(l=>l.style.display=l.textContent.toLowerCase().includes(fs.value.toLowerCase())?'':'none');
   (fs||fpop.querySelector('.vals input')).focus();
 }
-function closeFilter(){fpop.classList.remove('show');fpopKey=null;}
+function closeFilter(refocus){
+  const btn=fpopKey&&$(`[data-filter="${fpopKey}"]`);
+  fpop.classList.remove('show');fpopKey=null;
+  if(refocus===true&&btn)btn.focus();
+}
 document.addEventListener('click',e=>{if(!fpop.contains(e.target))closeFilter();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFilter();});
 function renderChips(){
   const box=$('#chips');if(!box)return;
   box.innerHTML=Object.entries(colFilters).filter(([k,s])=>s.size).map(([k,s])=>{
@@ -880,7 +909,7 @@ function renderSettings(){
 
 /* Shared */
 function bindGo(){document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.go);});}
-function busy(btn,done){const html=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${btn.textContent}`;setTimeout(()=>{btn.disabled=false;btn.innerHTML=html;done();},900);}
+function busy(btn,done){const html=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<span class="spinner" aria-hidden="true"></span>${btn.textContent}`;setTimeout(()=>{btn.disabled=false;btn.innerHTML=html;if(btn.isConnected&&$('#signin').hidden)done();},900);}
 function toast(msg,undo){
   const t=document.createElement('div');t.className='toast';t.innerHTML=`<span style="flex:1">${msg}</span>${undo?'<button>Undo</button>':''}`;
   if(undo)t.querySelector('button').onclick=()=>{t.remove();toast('Undone.');};
@@ -893,27 +922,29 @@ function confirmDlg({title,body,ok,onOk,typeName}){
   $('#dlgExtra').innerHTML=typeName?`<div class="field"><label for="typeIt">Type <strong>${typeName}</strong> to confirm</label><input class="input" id="typeIt"></div>`:'';
   const okB=$('#dlgOk');okB.disabled=!!typeName;
   if(typeName)$('#typeIt').oninput=e=>okB.disabled=e.target.value!==typeName;
-  $('#overlay').classList.add('show');(typeName?$('#typeIt'):$('#dlgCancel')).focus();
+  $('#overlay').classList.add('show');sync();(typeName?$('#typeIt'):$('#dlgCancel')).focus();
   okB.onclick=()=>{close();onOk();};
 }
-function close(){$('#overlay').classList.remove('show');lastFocus&&lastFocus.focus();}
+function close(){$('#overlay').classList.remove('show');sync();lastFocus&&lastFocus.focus();}
 $('#dlgCancel').onclick=close;
 $('#overlay').onclick=e=>{if(e.target.id==='overlay')close();};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else $('#sidebar').classList.remove('open');}});
-document.querySelectorAll('.nav a').forEach(a=>{a.tabIndex=0;a.onclick=()=>go(a.dataset.view);a.onkeydown=e=>{if(e.key==='Enter')go(a.dataset.view);};});
-const showSignin=()=>{$('#sidebar').classList.remove('open');setHash('signin');$('#signin').hidden=false;$('.shell').inert=true;$('#signBtn').focus();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else if(fpopKey)closeFilter(true);else closeMenu(true);}});
+document.querySelectorAll('.nav a').forEach(a=>{a.onclick=e=>{e.preventDefault();go(a.dataset.view);};});
+const showSignin=()=>{reset();setHash('signin');$('#signin').hidden=false;sync();window.scrollTo(0,0);$('#signBtn').focus();};
 $('#toSignin').onclick=e=>{e.preventDefault();showSignin();};
 $('#signOut').onclick=showSignin;
 $('.brand').onclick=e=>{e.preventDefault();go('start');};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='false')toast('Demo only: this page is in English.');});
-$('#signBtn').onclick=()=>{$('#signin').hidden=true;$('.shell').inert=false;go('start');};
-$('#menuBtn').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#signBtn').onclick=()=>go('start');
+$('#menuBtn').onclick=openMenu;
+$('#menuClose').onclick=$('#backdrop').onclick=()=>closeMenu(true);
+phone.onchange=sync;
+wide.onchange=()=>{closeMenu();sync();};
 $('#demoState').onchange=e=>{demoState=e.target.value;selected.clear();if(view!=='runs')go('runs');else renderListBody();};
 /* The hash holds the view, and the run id on a detail page, so a refresh or a shared link opens the same screen */
 function route(){
   const [v,id]=location.hash.slice(1).split('/');
   if(v==='signin'){go('start');showSignin();return;}
-  $('#signin').hidden=true;$('.shell').inert=false;
   if(v==='detail')runs.some(r=>r.id===id)?go('detail',id):go('runs');
   else go(['start','runs','dashboard','form','settings'].includes(v)?v:'start');
 }

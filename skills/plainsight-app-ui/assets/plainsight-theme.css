@@ -5,6 +5,8 @@
  * Do not edit values per app. Client-branded apps copy this file and set --primary plus the four band tokens:
  * --band, --band-foreground, --band-lead, --band-greeting. Every text pairing on the band must reach 4.5:1.
  * Safe default for a client: white title, white greeting, and white lead text; a softer lead only if it still passes.
+ * Delete the @layer base block that `shadcn init` leaves later in globals.css: its body rule
+ * paints the page with --background, which is white here, over the cream canvas. Check: getComputedStyle(document.body).backgroundColor is rgb(252, 248, 243).
  * Light theme only. Every text pairing meets WCAG AA on white and on cream (checked 2026-12-22).
  */
 

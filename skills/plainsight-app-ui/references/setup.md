@@ -10,7 +10,7 @@ npx shadcn@latest init            # style: new-york, base colour: neutral, CSS v
 npm i @tabler/icons-react @fontsource/inter
 ```
 
-1. Replace the `:root` / `@theme inline` block that shadcn generated in `src/app/globals.css` with `assets/plainsight-theme.css` from this skill. Remove the `.dark` block.
+1. In `src/app/globals.css`, remove everything shadcn generated except its `@import` lines: `:root`, `.dark`, `@theme inline` and the `@layer base` block at the end. Put `assets/plainsight-theme.css` from this skill in its place, with the imports at the top of the file and `@import "tailwindcss"` only once. That last `@layer base` block must go: it paints the canvas white (see "Check the canvas").
 2. Import the font once in the root layout: `import "@fontsource/inter/400.css"; import "@fontsource/inter/500.css"; import "@fontsource/inter/600.css";`
 3. Add the base components every app uses:
    ```bash
@@ -20,12 +20,29 @@ npm i @tabler/icons-react @fontsource/inter
    ```
 4. Apply the overrides in "Component overrides" below.
 5. Paste `assets/CLAUDE.md.snippet` into the repo's `CLAUDE.md`.
+6. Run "Check the canvas" below.
 
 ## Existing app
 
-1. Install the theme as above, keep the old CSS until each screen is migrated.
+1. Install the theme as above, including the removal of the generated `@layer base` block and the canvas check. Keep the other old CSS until each screen is migrated.
 2. Migrate per screen, pattern by pattern, starting with the list screens (highest reuse).
 3. Track the remaining hex values and arbitrary values with `grep -rnE "#[0-9a-fA-F]{3,6}|\-\[" src/` and bring them to zero.
+
+## Check the canvas
+
+`shadcn init` ends `globals.css` with its own base layer:
+
+```css
+@layer base {
+  body { @apply bg-background text-foreground; }
+}
+```
+
+`--background` is white in this theme, and a later rule in the same layer wins, so this one line turns the cream canvas white. Delete that whole generated block; the theme file has its own.
+
+1. `grep -n "bg-background" src/app/globals.css` finds nothing. Run it again after every `npx shadcn add`, because the CLI may write to this file.
+2. In the browser console, `getComputedStyle(document.body).backgroundColor` gives `rgb(252, 248, 243)`. White is `rgb(255, 255, 255)`.
+3. Look at the page: the space between two cards is cream. If the body is cream but the page is white, a wrapper covers it. Usual ones: `SidebarInset` in shadcn's sidebar, and a `bg-white` or `bg-background` on the layout or page wrapper.
 
 ## Component overrides
 
@@ -41,7 +58,7 @@ shadcn's defaults need these changes once per repo (or once in the Plainsight re
 | `dialog`, `sheet` overlay | `bg-foreground/30`. |
 | `table` | `TableHeader`: `bg-muted`; `TableHead`: `h-8 text-2xs font-medium text-muted-foreground`; `TableRow`: `h-8 hover:bg-accent data-[state=selected]:bg-primary-soft`; `TableCell`: `px-2.5 py-0`. |
 | `badge` | `rounded-sm border border-border-strong bg-transparent text-2xs font-medium`. |
-| `sidebar` | `--sidebar-*` tokens; width 248 px (`SIDEBAR_WIDTH`), icon width 52 px; menu button `h-10 px-3 gap-2.5 text-control font-semibold`, icon 18 px; active item `bg-sidebar-accent text-sidebar-accent-foreground ring-1 ring-inset ring-border`. `SidebarHeader`: `ps-brand` with the logo and `ps-app-name`. Last in `SidebarContent`: `ps-tri-sidebar` (below). `SidebarFooter`: hairline on top, user block, language switch, sign-out. |
+| `sidebar` | `--sidebar-*` tokens; width 248 px (`SIDEBAR_WIDTH`), icon width 52 px; menu button `h-10 px-3 gap-2.5 text-control font-semibold`, icon 18 px; active item `bg-sidebar-accent text-sidebar-accent-foreground ring-1 ring-inset ring-border`. `SidebarHeader`: `ps-brand` with the logo and `ps-app-name`. Last in `SidebarContent`: `ps-tri-sidebar` (below). `SidebarFooter`: hairline on top, user block, language switch, sign-out. `SidebarInset`: `bg-canvas` instead of `bg-background`. From 768 to 1023 px and on phones the full sidebar opens as a sheet (DESIGN.md section 12). |
 | `data-table` | Add one shared `DataTableColumnHeader` (label as sort button with `arrow-up`/`arrow-down`/`arrows-sort`, funnel button opening a `Popover` with sort items and faceted checkbox values) and `DataTableToolbar` (search, filter chips, Clear all, View). Every table uses these two; no table builds its own header. |
 | `tabs` | Underline style: active trigger `border-b-2 border-primary text-foreground`, inactive `text-muted-foreground`. |
 | icons | Replace `lucide-react` imports with `@tabler/icons-react`, size 16, stroke 1.5. |
@@ -98,7 +115,7 @@ Copy the theme file and change these tokens, nothing else:
 
 ## Moving an app from v2.3
 
-1. Replace the theme file. The canvas turns cream and headings turn blue.
+1. Replace the theme file and delete any later `@layer base` rule that sets `bg-background` on `body`, also the one `shadcn init` left behind. The canvas turns cream and headings turn blue. Run "Check the canvas".
 2. Give every content block that relied on the white page its own white surface: `bg-card border rounded-md`.
 3. Rebuild the sidebar: logo, app name, navigation, triangles, user block. Take the avatar out of the top bar.
 4. Rebuild sign-in with the band. Add a start page if the app has four or more destinations.

@@ -46,7 +46,7 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 | `--border` | `#ebebeb` | Hairlines: card edge, row separator, section divider |
 | `--border-strong` | `#d4d4d4` | Secondary button, chip, filter outline |
 | `--input` | `#8f8f8f` | Input borders (3.2:1 on white, 3.1:1 on cream; WCAG asks 3:1). Not on a gray fill |
-| `--primary` | Plainsight blue `#000075` | Headings, tile names, links, primary button, focus ring, selected tab underline, active nav item, attention text and blue attention marks, checkbox fill |
+| `--primary` | Plainsight blue `#000075` | Headings, tile names, links, primary button, focus ring (white on the band), selected tab underline, active nav item, attention text and blue attention marks, checkbox fill |
 | `--band` | `#000075` | The welcome band, on the start page and the sign-in page only. Its own value, not linked to `--primary` |
 | `--band-foreground` | `#ffffff` | Title and focus ring on the band (16.7:1) |
 | `--band-lead` | `#b0b0d0` | Lead text and labels on the band (7.9:1) |
@@ -56,7 +56,7 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 
 ### Rules
 - **Cream canvas, white surfaces.** The page is cream. Everything that holds content is a white surface with a hairline edge. Only page headers, toolbars, tabs, section titles and pagination sit directly on the canvas. No cream fill inside a white surface, except the active nav item.
-- **Blue has fixed jobs.** Headings (page, section, card and dialog titles, tile names and their icons), links, the primary button, selection, focus, the active nav item and written attention statuses. Never blue body text. Never a blue fill outside the welcome band, the primary button and small selected or identity marks: a checked box, the chosen language, the user's initials. Charts follow section 6.
+- **Blue has fixed jobs.** Headings (page, section, card and dialog titles, tile names and their icons), links, the primary button, selection, focus, the active nav item and written attention statuses. On the welcome band the title and the focus rings are white. Never blue body text. Never a blue fill outside the welcome band, the primary button and small selected or identity marks: a checked box, the chosen language, the user's initials. Charts follow section 6.
 - **One orange touch per view:** an attention status dot, the one highlighted chart point, or the greeting on the welcome band. White, gray and near-black are the neutrals. No red, green or yellow in the UI.
 - **Orange as text only on the band.** On blue it reaches 4.70:1, which passes AA (4.5:1) with little to spare, so use it from 16 px at weight 600 upward. On white (3.55:1) and on cream (3.36:1) it fails for body-size text.
 - **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. Running gets a dark gray dot. An attention status (Failed, Behind, Needs review) keeps its written word in blue or near-black at weight 500. Its dot may be orange. As a dot, orange meets the 3:1 non-text minimum on white and on cream. Use `data-attention="blue"` for blue dots when the view already uses its orange touch, including in a chart.
@@ -112,7 +112,7 @@ Reading screens set `ps-reading` on the content wrapper and use `text-meta`, `te
 
 - 4 px base unit. Tailwind spacing steps 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 (4 to 32 px). No arbitrary values.
 - Inside components: 6 to 12 px. Between related blocks: 16 px. Between sections: 24 to 32 px.
-- **App shell:** white sidebar 248 px (collapsed 52 px) with a hairline right border, on every page; top bar 48 px, white, hairline bottom; cream canvas; content padding per density (section 4). The start page has no top bar on a desktop: the band starts at the top edge.
+- **App shell:** white sidebar 248 px (collapsed 52 px) with a hairline right border, on every page except sign-in; top bar 48 px, white, hairline bottom; cream canvas; content padding per density (section 4). The start page has no top bar on a desktop: the band starts at the top edge.
 - **Welcome band:** full width of the content area. Padding 64 px top, 40 px sides, 56 px bottom (40, 24 and 36 px on a phone). Text at most 768 px wide, lead 672 px, search 576 px.
 - **Content width:** tables and dashboards fluid up to 1440 px; forms max 560 px; dialogs 420 px (confirm) or 560 px (form).
 - **Control heights on work screens:** 30 px default buttons and inputs, 26 px small (toolbars, tables, bulk bars), 28 px search and filter controls.
@@ -158,7 +158,7 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 - Pagination below, 12 px muted: "Showing 1 to 20 of 1,284", default 20 rows per page.
 
 **Navigation**
-- White sidebar, from top to bottom:
+- White sidebar, on every page except sign-in, from top to bottom:
   1. The blue logo, 128 px wide, 30 px from the top and 24 px from the left. The app name 8 px under it: 12 px, 600, uppercase, tracking 0.08em, blue. Together they link to the start page.
   2. Navigation, 36 px lower: items 40 px high, 14 px text at weight 600 in `--foreground-2`, an 18 px gray outline icon, 2 px between items. More than eight items: 32 px high. Groups may have an 11 px muted label.
   3. The blue triangle pair in the free space (section 13).
@@ -245,6 +245,9 @@ Red, green or yellow in the UI. Cream inside a white surface (the active nav ite
 
 - Desktop first, works at 390 px.
 - Under 1024 px the sidebar collapses to 52 px icons, with the avatar and an icon-only sign-out button at the foot. A menu button in the top bar opens the full sidebar over the page. Under 768 px the icons go too and only the menu button stays.
+- The open sidebar behaves like a sheet. A dimmed backdrop (`bg-foreground/30`) covers the page, focus moves into the sidebar and the page behind it is `inert`. It closes with its own close button, a click or tap outside, Esc, or by choosing a page. On close, focus returns to the menu button, or moves to the new page. The menu button has `aria-expanded`. If the window grows past 1024 px, the sheet closes by itself.
+- Nothing invisible is focusable. Collapsed to icons, the logo block is removed (`display: none`), not only its image. Hidden under 768 px, the closed sidebar is `inert` or not in the page.
+- Sign-in replaces the shell, it does not cover it: no control of the app stays reachable, and the URL says sign-in as long as the page shows it.
 - While the sidebar is collapsed or hidden, the top bar shows the blue logo at 96 px, on the start page too.
 - Start page tiles stack under 640 px, with the logo or icon beside the name.
 - Tables under 768 px keep the name and status columns; the rest moves into the detail page.
@@ -261,12 +264,12 @@ Load assets from the brand kit URL, never from a copy in the app repo, so apps f
 - The app name sits 8 px under the logo as its own label (section 6, Navigation), never as part of the wordmark.
 
 **Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
-- The triangles are what makes an app recognisably Plainsight. Every page carries them, in the shell. Never drop them to make a screen quieter.
+- The triangles are what makes an app recognisably Plainsight. Every page carries them in the shell: at the sidebar foot, or on the band of the sign-in page. Never drop them to make a screen quieter.
 - Files: `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg` on light, `triangle-white.svg` in the same folder on the band. Outline only, always an asymmetric pair cropped by the edges, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. No triangle is wider than a third of the page. The back triangle always shows at least 60% of its height. **Named exception, sidebar foot only:** the front triangle there shows about 46%, so the pair rises from behind the user block.
 
 | Where | File, opacity | Width | Back triangle | Front triangle |
 |---|---|---|---|---|
-| Sidebar foot, every page (`ps-tri-sidebar`) | blue, 12% | 190 px, at most 33% of the page | 64 px past the left edge, 70 px past the bottom | 28 px from the left edge, 118 px past the bottom |
+| Sidebar foot, every page with a sidebar (`ps-tri-sidebar`) | blue, 12% | 190 px, at most 33% of the page | 64 px past the left edge, 70 px past the bottom | 28 px from the left edge, 118 px past the bottom |
 | Welcome band (`ps-band`) | white, 8% | 300 px, at most 33% of the band | 128 px past the top, 78 px past the right edge | 50 px past the top, 56 px from the right edge |
 | First-use empty state, onboarding, 404 and 500, about (`ps-tri-corner`) | blue, 12% | 150 px, at most 33% of the frame | 62 px past the top, 34 px past the right edge | 26 px past the top, 56 px from the right edge |
 
