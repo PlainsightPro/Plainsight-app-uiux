@@ -1,15 +1,15 @@
 # Plainsight App Design System
 
-Version 2.3, 2026-12-19. Apps use a white canvas, neutral grays and near-black text. Plainsight blue `#000075` is the primary UI colour. One orange touch per view is allowed for an attention status dot or a chart highlight.
+Version 2.4, 2026-12-22. Apps have a cream canvas with white surfaces, a white sidebar that carries the logo and the triangles, blue headings and near-black text. Plainsight blue `#000075` is the primary UI colour. The start page and the sign-in page open with a blue welcome band. One orange touch per view is allowed.
 
-The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io/brand-kit/) manifest (`assets/templates/brand.json`, version 1.6.0) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Apps use the brand kit logo, Inter, the voice, the chart palette (section 6) and triangle graphics on welcome screens (section 13).
+The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io/brand-kit/) manifest (`assets/templates/brand.json`, version 1.7.0) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Apps use the brand kit logo, Inter, the voice, the chart palette (section 6) and the triangle graphics (section 13).
 
 ## 1. Principles
 
 1. **Data first.** Our apps are work tools. Density, scanning and speed matter more than decoration.
 2. **Same problem, same solution.** A table, a filter bar, a delete confirmation or an empty state looks and works the same in every Plainsight app.
-3. **Quiet.** White ground, near-black text, gray for everything secondary, blue only where the eye should go. If you notice the UI, there is too much of it.
-4. **Compact by default.** 13 px base, 32 px table rows, 30 px controls. Comfortable mode is an exception the user switches on, never the default.
+3. **Character in the shell, calm in the content.** The sidebar, the canvas and the welcome band make the app recognisably Plainsight. Inside a table, card, chart or form nothing decorates: near-black text, gray for everything secondary, blue headings.
+4. **Density follows the task.** Work screens are compact: 13 px base, 32 px table rows, 30 px controls. Reading screens use the larger scale. Section 4 says which is which.
 5. **Say it in words.** Status, errors and results are written out. Colour and icons only back up the word.
 6. **Structure is fixed, the skin is swappable.** For a client-branded app, replace the accent token with the client's colour. Layout, spacing, components, states and copy rules stay the same.
 
@@ -35,23 +35,29 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 
 | Token | Value | Use |
 |---|---|---|
-| `--background` | `#ffffff` | App canvas, cards, tables, dialogs |
-| `--subtle` (`--muted`) | `#fafafa` | Sidebar, table header, code blocks, quiet panels |
-| `--hover` (`--accent`) | `#f5f5f5` | Row and item hover, active nav, skeletons |
-| `--foreground` | `#0a0a0a` | Text, headings, KPI figures |
+| `--canvas` | `#fcf8f3` | Brand cream: the page behind every surface, and the fill of the active nav item |
+| `--canvas-muted` | `#f3ece4` | Hover for ghost buttons, pagers and links that sit directly on the canvas |
+| `--background` (`--card`, `--popover`, `--sidebar`) | `#ffffff` | Surfaces: sidebar, top bar, cards, tables, dialogs, popovers, inputs |
+| `--subtle` (`--muted`) | `#fafafa` | Quiet areas inside a white surface: table header, code blocks |
+| `--hover` (`--accent`) | `#f5f5f5` | Row and item hover inside a white surface, skeletons |
+| `--foreground` | `#0a0a0a` | Body text, names in tables, KPI figures |
 | `--foreground-2` | `#525252` | Secondary text that still needs reading (body of a dialog, nav items) |
-| `--muted-foreground` | `#6b6b6b` | Labels, metadata, help text, table header (5.3:1 on white) |
+| `--muted-foreground` | `#6b6b6b` | Labels, metadata, help text, table header (5.3:1 on white, 5.0:1 on cream) |
 | `--border` | `#ebebeb` | Hairlines: card edge, row separator, section divider |
 | `--border-strong` | `#d4d4d4` | Secondary button, chip, filter outline |
-| `--input` | `#8f8f8f` | Input borders (3.2:1, the WCAG minimum for a control boundary) |
-| `--primary` | Plainsight blue `#000075` | Primary button, focus ring, selected tab underline, active nav icon, attention text and blue attention marks, checkbox fill |
+| `--input` | `#8f8f8f` | Input borders (3.2:1 on white, 3.1:1 on cream; WCAG asks 3:1). Not on a gray fill |
+| `--primary` | Plainsight blue `#000075` | Headings, tile names, links, primary button, focus ring, selected tab underline, active nav item, attention text and blue attention marks, checkbox fill |
+| `--band` | `var(--primary)` | The welcome band, on the start page and the sign-in page only |
+| `--band-muted` | `#b0b0d0` | Lead text and labels on the band (7.9:1) |
 | `--primary-soft` | `#f0f0f8` | Selected table rows |
-| `--attention` | Plainsight orange `#d5693a` | The one attention status dot when the view has no other orange touch |
+| `--attention` | Plainsight orange `#d5693a` | The one orange touch of the view: an attention dot, a chart point or the greeting on the band |
 
 ### Rules
-- **Blue is the primary UI colour.** Use at most one orange touch per view for an attention status dot or the one highlighted chart point. Use white, gray and near-black as neutrals. No cream, red, green or yellow in the UI.
-- At most three blue things per view. Use blue sparingly for the primary button, focus, selection and further attention marks.
-- **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. Running gets a dark gray dot. An attention status (Failed, Behind, Needs review) keeps its written word in blue or near-black at weight 500. Its dot may be orange. Orange has 3.55:1 contrast on white. It meets the 3:1 non-text minimum and fails WCAG AA for body-size text. Use `data-attention="blue"` for blue dots when the view already uses its orange touch, including in a chart.
+- **Cream canvas, white surfaces.** The page is cream. Everything that holds content is a white surface with a hairline edge. Only page headers, toolbars, tabs, section titles and pagination sit directly on the canvas. No cream fill inside a white surface, except the active nav item.
+- **Blue has fixed jobs.** Headings (page, section, card and dialog titles, tile names and their icons), links, the primary button, selection, focus, the active nav item and written attention statuses. Never blue body text. Never a blue fill outside the welcome band, the primary button and small selected or identity marks: a checked box, the chosen language, the user's initials. Charts follow section 6.
+- **One orange touch per view:** an attention status dot, the one highlighted chart point, or the greeting on the welcome band. White, gray and near-black are the neutrals. No red, green or yellow in the UI.
+- **Orange as text only on the band.** On blue it reaches 4.70:1, which passes AA (4.5:1) with little to spare, so use it from 16 px at weight 600 upward. On white (3.55:1) and on cream (3.36:1) it fails for body-size text.
+- **Status is a word with a 6 px dot.** Normal states (Succeeded, Done, On target) get a light gray dot and secondary text. Running gets a dark gray dot. An attention status (Failed, Behind, Needs review) keeps its written word in blue or near-black at weight 500. Its dot may be orange. As a dot, orange meets the 3:1 non-text minimum on white and on cream. Use `data-attention="blue"` for blue dots when the view already uses its orange touch, including in a chart.
 - Form errors: input border turns near-black and 2 px, message below in near-black with a blue `alert-circle` icon. Never colour alone.
 - Destructive actions are secondary buttons with a confirmation dialog, never a red button. A client theme may add a semantic red only in that client's theme file.
 - No dark mode unless the brief asks for one.
@@ -59,19 +65,42 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 ## 4. Typography
 
 - Inter only (from the brand kit). Fallback Segoe UI, Calibri, Arial, sans-serif. Load 400, 500 and 600 with `@fontsource/inter` or `next/font`.
-- Three weights: 400 for reading, 500 for UI (buttons, nav, names, labels), 600 for titles and KPI figures. No 700, no italics.
-- Base size 13 px. Sentence case everywhere except table headers and section labels in forms and panels (11 px uppercase, gray).
+- Three weights: 400 for reading, 500 for UI (buttons, names, labels), 600 for titles, tile names, nav items and KPI figures. No 700, no italics.
+- Sentence case everywhere except the app name in the sidebar and section labels in forms and KPI strips (11 px uppercase, gray).
+- Headings are blue. Body text is near-black.
 - `tabular-nums` on numbers, times and money. Not on names: Inter's tabular hyphens look spaced.
+
+### Two densities, one rule
+
+Ask what the user does on the page. **Acting on records or comparing them is work. Reading, or choosing where to go, is reading.** If the main content is a table, a filter bar, a chart or a form, it is a work screen. One page has one density; never mix them. The shell has one size on both.
+
+| | Work (default) | Reading |
+|---|---|---|
+| Pages | List, record detail, form, dashboard, settings, wizard | Start page, tile and overview pages, content pages, profile pages |
+| Body | 13 / 19 | 15 / 24 |
+| Page title | 18 / 26 | 32 / 40; on the welcome band 40 / 48 (32 / 40 on a phone) |
+| Lead under the title | 13 / 19, muted | 17 / 26 |
+| Section or card title | 14 / 20 | 20 / 28 |
+| Tile name | not used | 16 / 24 in a list, 18 / 26 in the tool strip |
+| Short description | 12 / 16 | 14 / 22 |
+| Metadata | 12 / 16 | 13 / 20 |
+| Buttons and inputs | 30 px high, 13 px text | 36 px high, 14 px text; the search on the band 48 px, 17 px text |
+| Rows | 32 px | 16 px above and below the content |
+| Content padding | 20 px top, 24 px sides (14 px on a phone) | 40 px (24 px on a phone) |
+
+Reading screens set `ps-reading` on the content wrapper and use `text-meta`, `text-control`, `text-body`, `text-lead`, `text-heading`, `text-title` and `text-display`. A work screen never uses these.
+
+### Work scale in detail
 
 | Role | Size / line height | Style |
 |---|---|---|
-| Page title | 18 / 26 | 600, tracking -0.01em |
-| Card, dialog, chart title | 13-14 / 20 | 600 |
+| Page title | 18 / 26 | 600, blue, tracking -0.01em |
+| Card, dialog, chart title | 13-14 / 20 | 600, blue |
 | Body (default) | 13 / 19 | 400 |
 | Small, help, metadata | 12 / 16 | 400, muted |
 | Table header | 11 / 16 | 500, muted, sentence case |
 | Section label | 11 / 16 | 500, muted, uppercase, tracking 0.04em |
-| Button, nav item | 13 / 16 | 500, sentence case |
+| Button | 13 / 16 | 500, sentence case |
 | KPI figure | 24 / 32 | 600, tracking -0.02em, tabular |
 
 - Emphasis comes from weight 500 or the near-black colour against gray, never from bold body text.
@@ -81,13 +110,14 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 
 - 4 px base unit. Tailwind spacing steps 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8 (4 to 32 px). No arbitrary values.
 - Inside components: 6 to 12 px. Between related blocks: 16 px. Between sections: 24 to 32 px.
-- **App shell:** sidebar 208 px (collapsed 52 px) on `--subtle` with a hairline right border; top bar 48 px, white, hairline bottom; content padding 20 px top, 24 px sides (14 px on mobile).
+- **App shell:** white sidebar 248 px (collapsed 52 px) with a hairline right border, on every page; top bar 48 px, white, hairline bottom; cream canvas; content padding per density (section 4). The start page has no top bar on a desktop: the band starts at the top edge.
+- **Welcome band:** full width of the content area. Padding 64 px top, 40 px sides, 56 px bottom (40, 24 and 36 px on a phone). Text at most 768 px wide, lead 672 px, search 576 px.
 - **Content width:** tables and dashboards fluid up to 1440 px; forms max 560 px; dialogs 420 px (confirm) or 560 px (form).
-- **Control heights:** 30 px default buttons and inputs, 26 px small (toolbars, tables, bulk bars), 28 px search and filter controls.
+- **Control heights on work screens:** 30 px default buttons and inputs, 26 px small (toolbars, tables, bulk bars), 28 px search and filter controls.
 - Left-aligned on one edge. Centre only a lone empty-state message on mobile.
 - Detail pages: 8/4 split (main + properties panel).
-- **Radius:** 4 px on buttons, inputs, chips, nav items. 6 px on cards, tables, dialogs, panels. Avatars and status dots round. No pills.
-- **Elevation:** no shadows. Separation comes from hairlines and the white/`#fafafa` difference. Dialogs get a near-black overlay at 32%.
+- **Radius:** 4 px on buttons, inputs, chips, nav items. 6 px on cards, tables, dialogs, panels. Status dots round, the user's avatar square with 4 px. No pills.
+- **Elevation:** no shadows. Separation comes from hairlines and white on cream. Dialogs get a near-black overlay at 32%.
 
 ## 6. Components
 
@@ -100,9 +130,9 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 - Loading: keep the label, add a 12 px spinner, disable. Never replace the label with "...".
 
 **Forms**
-- One column, max 560 px. Label above the field (500), help text below (12 px muted). Mark optional fields "(optional)".
+- One column, max 560 px, on a white card. Label above the field (500), help text below (12 px muted). Mark optional fields "(optional)".
 - Sections separated by a hairline and an 11 px uppercase muted label.
-- Validate on blur and on submit. Errors as in section 3. On submit, focus the first error and show a summary alert at the top (hairline border, 2 px blue left edge, `#fafafa` fill).
+- Validate on blur and on submit. Errors as in section 3. On submit, focus the first error and show a summary alert at the top (hairline border, 2 px blue left edge, white fill).
 - Primary action bottom-left, ghost Cancel next to it.
 
 **Tables** (the most-used component)
@@ -126,19 +156,23 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 - Pagination below, 12 px muted: "Showing 1 to 20 of 1,284", default 20 rows per page.
 
 **Navigation**
-- Sidebar on `#fafafa`: blue logo (brand kit asset) with the app name after a hairline divider, then groups with 11 px muted labels, items 30 px high, 500 weight, gray icons.
-- Active item: white fill with a hairline outline, near-black text, blue icon. Nothing else in the sidebar is blue.
+- White sidebar, from top to bottom:
+  1. The blue logo, 128 px wide, 30 px from the top and 24 px from the left. The app name 8 px under it: 12 px, 600, uppercase, tracking 0.08em, blue. Together they link to the start page.
+  2. Navigation, 36 px lower: items 40 px high, 14 px text at weight 600 in `--foreground-2`, an 18 px gray outline icon, 2 px between items. More than eight items: 32 px high. Groups may have an 11 px muted label.
+  3. The blue triangle pair in the free space (section 13).
+  4. A hairline, then the user block: a 32 px square blue avatar with white initials and the name at 14 px, 600. Under it the language switch, when the app has more than one language (chosen language blue with white text, `aria-pressed`), and a small secondary "Sign out" button.
+- Active item: cream fill, hairline outline, blue icon and blue label.
 - Counts right-aligned in 11 px muted.
-- Top bar: breadcrumbs left (muted links, current page in near-black 500), search with a `/` shortcut hint and the user avatar (blue circle, white initials) right.
+- Top bar: breadcrumbs left (muted links, current page in near-black 500), search with a `/` shortcut hint right. The user block lives in the sidebar, not here.
 - Tabs: muted labels, the active one near-black with a 2 px blue underline.
 
 **Feedback**
 - Toasts bottom-right: near-black fill, white 12 px text, 5 s, with "Undo" where possible.
-- Inline alerts: `#fafafa` fill, hairline border, 2 px blue left edge, blue icon.
+- Inline alerts: white fill, hairline border, 2 px blue left edge, blue icon.
 - Badges: 4 px radius, hairline outline, 11 px text. A badge is a word.
 
 **Dashboards and charts**
-- KPI row: one bordered strip with at most four cells divided by hairlines. Each cell: 11 px uppercase label, 24 px figure, comparison in 12 px muted, status word with dot. The figure that needs attention is blue.
+- KPI row: one bordered strip with at most four cells divided by hairlines. White, like every surface. Each cell: 11 px uppercase label, 24 px figure, comparison in 12 px muted, status word with dot. The figure that needs attention is blue.
 - Charts follow the brand kit chart page (https://plainsightpro.github.io/brand-kit/charts.html):
   - Default: every bar or line in blue `#000075`. Most charts use one colour.
   - 2 to 4 series with no semantic difference: `#000075`, `#3939A0`, `#7373AA`, `#ADADD4` in that order. Never a new hue.
@@ -176,7 +210,7 @@ Every data view implements all of these:
 
 ## 9. Never
 
-Cream, red, green or yellow in the UI. More than one orange touch per view. Orange for button bars, headers, section fills, body-size text on white or decoration. Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line. Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls as the default. Lorem ipsum.
+Red, green or yellow in the UI. Cream inside a white surface (the active nav item is the exception), or white as the canvas. A blue band on a list, detail, form, dashboard or settings page. Blue body text. More than one orange touch per view. Orange for button bars, headers, section fills, body-size text on white or cream, or decoration. Triangles inside tables, cards, charts, forms or dialogs, or a shell without them. Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line (start page tiles follow patterns.md section 1: real destinations, concrete lines, one bordered strip or rows in a card). Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls on a work screen (sidebar items are the exception). Lorem ipsum.
 
 ## 10. Motion
 
@@ -186,8 +220,19 @@ Cream, red, green or yellow in the UI. More than one orange touch per view. Oran
 
 ## 11. Accessibility (WCAG 2.2 AA, non-negotiable)
 
-- Every pairing in the theme meets AA: near-black 19.8:1, `#525252` 7.8:1, `#6b6b6b` 5.3:1, blue 16.7:1 on white; input borders 3.2:1.
-- Visible focus on everything: 2 px blue ring, 2 px offset (inputs: inset ring).
+- Every pairing in the theme meets AA (4.5:1 for text, 3:1 for control edges and marks):
+
+| | on white | on cream `#fcf8f3` | on `#f3ece4` |
+|---|---|---|---|
+| Near-black `#0a0a0a` | 19.80 | 18.72 | 16.90 |
+| Blue `#000075` | 16.71 | 15.80 | 14.27 |
+| `#525252` | 7.81 | 7.39 | 6.67 |
+| `#6b6b6b` | 5.33 | 5.04 | 4.55 |
+| Input border `#8f8f8f` | 3.23 | 3.06 | 2.76, not used |
+| Orange `#d5693a`, marks only | 3.55 | 3.36 | 3.03 |
+
+  On the blue band: white 16.71, light navy `#b0b0d0` 7.93, orange 4.70.
+- Visible focus on everything: 2 px blue ring, 2 px offset (inputs: inset ring). On the welcome band the ring is white.
 - Full keyboard use: logical tab order, Esc closes overlays, Enter submits, arrows in menus.
 - Every input has a label. Icon-only buttons have `aria-label`.
 - Errors `role="alert"`, toasts in an `aria-live` region.
@@ -197,7 +242,9 @@ Cream, red, green or yellow in the UI. More than one orange touch per view. Oran
 ## 12. Responsive
 
 - Desktop first, works at 390 px.
-- Under 1024 px the sidebar collapses to 52 px icons; under 768 px it becomes a sheet behind a menu button.
+- Under 1024 px the sidebar collapses to 52 px icons, with the avatar and an icon-only sign-out button at the foot. A menu button in the top bar opens the full sidebar over the page. Under 768 px the icons go too and only the menu button stays.
+- While the sidebar is collapsed or hidden, the top bar shows the blue logo at 96 px, on the start page too.
+- Start page tiles stack under 640 px, with the logo or icon beside the name.
 - Tables under 768 px keep the name and status columns; the rest moves into the detail page.
 - Dialogs become full-screen under 640 px.
 
@@ -206,15 +253,25 @@ Cream, red, green or yellow in the UI. More than one orange touch per view. Oran
 Load assets from the brand kit URL, never from a copy in the app repo, so apps follow brand kit updates. Never redraw, recolour or fill them.
 
 **Logo** (https://plainsightpro.github.io/brand-kit/logos.html)
-- `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg` on white and `#fafafa` (sidebar, sign-in). The white version only on a blue ground, which apps do not use.
-- Minimum 80 px wide on screen (sidebar: 96 px). Clear space at least the height of the "P" on every side. No shadow, outline, stretch or tagline.
-- The app name sits after the logo behind a 1 px hairline divider, 11 px muted, never as part of the wordmark.
+- `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg` at the top of the white sidebar.
+- `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-white.svg` on the blue welcome band, only on a page without a sidebar, such as sign-in. One logo per view: the band on the start page has none, the sidebar already carries it.
+- Minimum 80 px wide on screen (sidebar and band: 128 px, top bar: 96 px). Clear space at least the height of the "P" on every side. No shadow, outline, stretch or tagline.
+- The app name sits 8 px under the logo as its own label (section 6, Navigation), never as part of the wordmark.
 
 **Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
-- `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg`, outline only, as an asymmetric pair bleeding off the top-right corner, 10 to 15% opacity, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. Keep 60% of each triangle visible.
-- Only on welcome moments: the sign-in page, the first-use empty state ("No items yet"), onboarding steps, 404 and 500 pages, and an About or release-notes screen.
-- Never on screens with data: lists, tables, dashboards, charts, forms, detail pages, dialogs. Never as an icon, bullet or status mark. Never larger than a third of the area it sits in.
+- The triangles are what makes an app recognisably Plainsight. Every page carries them, in the shell. Never drop them to make a screen quieter.
+- Files: `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg` on light, `triangle-white.svg` in the same folder on the band. Outline only, always an asymmetric pair cropped by the edges, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. The back triangle shows at least 60% of its height.
+
+| Where | File, opacity | Size | Back triangle | Front triangle |
+|---|---|---|---|---|
+| Sidebar foot, every page (`ps-tri-sidebar`) | blue, 12% | 190 px | left -64, bottom -70 | left 28, bottom -118 |
+| Welcome band (`ps-band`) | white, 8% | 300 px | top -128, right -78 | top -50, right 56 |
+| Welcome band under 640 px | white, 8% | 160 px | top -64, right -50 | top -18, right 18 |
+| First-use empty state, onboarding, 404 and 500, about (`ps-tri-corner`) | blue, 12% | 150 px | top -62, right -34 | top -26, right 56 |
+
+- At the sidebar foot the pair fills the space between the navigation and the user block and never overlaps either. With less than 96 px free, or with the sidebar collapsed to icons, it is left out.
+- Never inside a table, card, chart, form or dialog. Never as an icon, bullet or status mark. Never larger than a third of the page.
 - Rockets are not used in apps.
 
 **Tool logos** (https://plainsightpro.github.io/brand-kit/assets/logos/tools/tools.json)
-- To name a platform or tool (Microsoft Fabric, Databricks, Azure, Power BI), place its logo from `tools.json` at 14 to 16 px, unaltered, with the product name beside it. Only next to the name, never as decoration or as a navigation icon.
+- To name a platform or tool (Microsoft Fabric, Databricks, Azure, Power BI), place its logo from `tools.json` at 14 to 16 px, unaltered, with the product name beside it. On a start page tile: 30 px in the tool strip, 22 px in a list. Only next to the name, never as decoration or as an icon in the sidebar.

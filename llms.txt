@@ -7,8 +7,8 @@
 
 ## Skill
 - [SKILL.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/SKILL.md): entry point and workflow
-- [DESIGN.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/DESIGN.md): tokens, type, layout, components, states, copy, accessibility
-- [patterns.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/patterns.md): list, detail, form, dashboard, settings, wizard
+- [DESIGN.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/DESIGN.md): tokens, type, densities, app shell, components, states, copy, accessibility
+- [patterns.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/patterns.md): start page, list, detail, form, dashboard, settings, wizard
 - [review-checklist.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/review-checklist.md): check before handing over
 - [setup.md](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/references/setup.md): repo setup and component overrides
 - [plainsight-theme.css](https://raw.githubusercontent.com/PlainsightPro/Plainsight-app-uiux/main/skills/plainsight-app-ui/assets/plainsight-theme.css): Tailwind v4 / shadcn theme

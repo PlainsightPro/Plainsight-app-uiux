@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Plainsight front-end guidelines for AI coding agents.",
-    "version": "2.3.0"
+    "version": "2.4.0"
   },
   "plugins": [
     {
       "name": "plainsight-app-ui",
       "source": "./",
       "description": "Build Plainsight web apps with one look and one way of working: shadcn/ui + Tailwind theme, page patterns, states and a review checklist.",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "frontend",
       "keywords": ["design-system", "shadcn", "tailwind", "ui", "ux", "plainsight"]
     }

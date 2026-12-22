@@ -34,8 +34,8 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 | Path | Content |
 |---|---|
 | `skills/plainsight-app-ui/SKILL.md` | 7 rules and the workflow: orient, plan, build, check |
-| `skills/plainsight-app-ui/references/DESIGN.md` | Tokens, type, spacing, components, states, copy, accessibility, responsive |
-| `skills/plainsight-app-ui/references/patterns.md` | List, detail, form, dashboard, settings and wizard screens |
+| `skills/plainsight-app-ui/references/DESIGN.md` | Tokens, type, two densities, app shell, components, states, copy, accessibility, responsive |
+| `skills/plainsight-app-ui/references/patterns.md` | Start page, list, detail, form, dashboard, settings and wizard screens |
 | `skills/plainsight-app-ui/references/review-checklist.md` | Check before handing over |
 | `skills/plainsight-app-ui/references/setup.md` | New and existing repos, shadcn overrides, registry |
 | `skills/plainsight-app-ui/assets/plainsight-theme.css` | Tailwind v4 + shadcn/ui theme |
@@ -45,16 +45,27 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 ## The rules in short
 
 1. Components only from shadcn/ui with the Plainsight theme. No second UI library.
-2. Every screen is a pattern: list, detail, form, dashboard, settings, wizard.
+2. Every screen is a pattern: start page, list, detail, form, dashboard, settings, wizard.
 3. Every data view has loading, empty, error and partial states.
 4. Tokens only: no hex values or arbitrary Tailwind values in feature code.
-5. Minimal and compact. White and near-black, with Plainsight blue as the primary UI colour. At most three blue things per view. One orange touch per view is allowed for an attention dot or a chart highlight. Status text stays blue or near-black. Use blue for further attention marks. 13 px base, 32 px rows. Charts, logo and triangles come from the brand kit.
-6. No gradients, shadows, emoji, pills, icon circles or card grids.
+5. The shell carries the brand, the content stays calm. A white sidebar with the blue logo, the app name and the triangle pair on every page, next to a cream canvas with white surfaces. Blue headings, near-black text. A blue welcome band on the start page and sign-in only. One orange touch per view. Work screens are compact (13 px base, 32 px rows), reading screens larger (15 px base). Charts, logo and triangles come from the brand kit.
+6. No gradients, shadows, emoji, pills or icon circles. No cards with a vague line: a tile is a real destination.
 7. Run the review checklist and look at the screen at 1440 and 390 px.
 
 ## Client apps
 
 Layout, components, states and copy rules stay the same. Copy `plainsight-theme.css`, change the token values to the client's colours and font, keep the rest.
+
+## What changed in 2.4
+
+- Cream canvas with white surfaces, instead of white on white.
+- White 248 px sidebar with the logo on top and the triangle pair, user block, language switch and sign-out at the foot, on every page.
+- Blue welcome band on the start page and sign-in page.
+- Blue headings, instead of "at most three blue things per view".
+- A reading scale next to the compact work scale, with a rule for which page gets which.
+- New pattern: start page.
+
+Follows brand kit manifest 1.7.0. Moving an app over: see `references/setup.md`.
 
 ## Changing the guidelines
 
