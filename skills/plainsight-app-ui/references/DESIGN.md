@@ -1,17 +1,20 @@
 # Plainsight App Design System
 
-Version 2.4, 2026-12-22. Apps have a cream canvas with white surfaces, a white sidebar that carries the logo and the triangles, blue headings and near-black text. Plainsight blue `#000075` is the primary UI colour. The start page and the sign-in page open with a blue welcome band. One orange touch per view is allowed.
+Version 2.5, 2026-12-22. Apps have a cream canvas with white surfaces, a white sidebar that carries the logo and the triangles, blue headings and near-black text. Plainsight blue `#000075` is the primary UI colour. The start page and the sign-in page open with a blue welcome band. One orange touch per view is allowed. This describes an app under the Plainsight name. An app that carries a client's brand keeps the structure and drops the Plainsight logo and triangles (section 1, principle 6).
 
-The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io/brand-kit/) manifest (`assets/templates/brand.json`, version 1.7.0) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Apps use the brand kit logo, Inter, the voice, the chart palette (section 6) and the triangle graphics (section 13).
+The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io/brand-kit/) manifest (`assets/templates/brand.json`, version 1.7.1) is the source for these app rules. If the skill and the brand kit disagree, the brand kit wins. Apps use the brand kit logo, Inter, the voice, the chart palette (section 6) and the triangle graphics (section 13).
 
 ## 1. Principles
 
 1. **Data first.** Our apps are work tools. Density, scanning and speed matter more than decoration.
 2. **Same problem, same solution.** A table, a filter bar, a delete confirmation or an empty state looks and works the same in every Plainsight app.
-3. **Character in the shell, calm in the content.** The sidebar, the canvas and the welcome band make the app recognisably Plainsight. Inside a table, card, chart or form nothing decorates: near-black text, gray for everything secondary, blue headings.
+3. **Character in the shell, calm in the content.** The sidebar, the canvas and the welcome band make an app under the Plainsight name recognisably Plainsight. Inside a table, card, chart or form nothing decorates: near-black text, gray for everything secondary, blue headings.
 4. **Density follows the task.** Work screens are compact: 13 px base, 32 px table rows, 30 px controls. Reading screens use the larger scale. Section 4 says which is which.
 5. **Say it in words.** Status, errors and results are written out. Colour and icons only back up the word.
-6. **Structure is fixed, the skin is swappable.** For a client-branded app, set `--primary` to the client's colour and set the four band tokens with it: `--band`, `--band-foreground`, `--band-lead` and `--band-greeting`. Every text pairing on the band must reach 4.5:1, and `--primary` must reach it on white and on cream. Safe default for a client: white title, white greeting and white lead text; soften the lead only as far as it still passes. The Plainsight orange and lavender are chosen for `#000075` and fail on many other blues. Layout, spacing, components, states and copy rules stay the same. Whether the Plainsight logo and triangles belong in an app that carries a client's own brand is an open question for the brand owner. Ask before you build one; this skill has no rule for it yet.
+6. **Structure is fixed, the skin is swappable.** For a client-branded app, set `--primary` to the client's colour and set the four band tokens with it: `--band`, `--band-foreground`, `--band-lead` and `--band-greeting`. Every text pairing on the band must reach 4.5:1, and `--primary` must reach it on white and on cream. Safe default for a client: white title, white greeting and white lead text; soften the lead only as far as it still passes. The Plainsight orange and lavender are chosen for `#000075` and fail on many other blues. The canvas stays cream, or takes the client's own light canvas through `--canvas` and `--canvas-muted`. The white sidebar, the welcome band on start and sign-in, layout, spacing, components, states and copy rules stay the same.
+   - **The client's logo, not ours.** It sits in the sidebar where the Plainsight logo would sit, and also in the top bar on small screens and on the sign-in band.
+   - **No Plainsight logo and no triangles anywhere:** not at the sidebar foot, not on the welcome band, not on sign-in, empty, onboarding, error or about screens. The triangles are Plainsight's mark, so never recolour them for a client or replace them with a client shape.
+   - Apps under the Plainsight name, internal tools and Plainsight products alike, keep logo and triangles on every page (section 13).
 
 ## 2. Stack
 
@@ -159,9 +162,9 @@ Use shadcn/ui components, restyled by the theme. Specific rules:
 
 **Navigation**
 - White sidebar, on every page except sign-in, from top to bottom:
-  1. The blue logo, 128 px wide, 30 px from the top and 24 px from the left. The app name 8 px under it: 12 px, 600, uppercase, tracking 0.08em, blue. Together they link to the start page.
+  1. The blue logo, 128 px wide, 30 px from the top and 24 px from the left. The app name 8 px under it: 12 px, 600, uppercase, tracking 0.08em, blue. Together they link to the start page. In a client-branded app the client's logo takes this place.
   2. Navigation, 36 px lower: items 40 px high, 14 px text at weight 600 in `--foreground-2`, an 18 px gray outline icon, 2 px between items. More than eight items: 32 px high. Groups may have an 11 px muted label.
-  3. The blue triangle pair in the free space (section 13).
+  3. The blue triangle pair in the free space (section 13). In a client-branded app this space stays empty.
   4. A hairline, then the user block: a 32 px square blue avatar with white initials and the name at 14 px, 600. Under it the language switch, when the app has more than one language (chosen language blue with white text, `aria-pressed`), and a small secondary "Sign out" button.
 - Active item: cream fill, hairline outline, blue icon and blue label.
 - Counts right-aligned in 11 px muted.
@@ -212,7 +215,7 @@ Every data view implements all of these:
 
 ## 9. Never
 
-Red, green or yellow in the UI. Cream inside a white surface (the active nav item is the exception), or white as the canvas. A blue band on a list, detail, form, dashboard or settings page. Blue body text. More than one orange touch per view. Orange for button bars, headers, section fills, body-size text on white or cream, or decoration. Triangles inside tables, cards, charts, forms or dialogs, or a shell without them. Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line (start page tiles follow patterns.md section 1: real destinations, concrete lines, one bordered strip or rows in a card). Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls on a work screen (sidebar items are the exception). Lorem ipsum.
+Red, green or yellow in the UI. Cream inside a white surface (the active nav item is the exception), or white as the canvas. A blue band on a list, detail, form, dashboard or settings page. Blue body text. More than one orange touch per view. Orange for button bars, headers, section fills, body-size text on white or cream, or decoration. Triangles inside tables, cards, charts, forms or dialogs, or a Plainsight app's shell without them. A Plainsight logo or triangles in a client-branded app. Gradients. Shadows, glow, glass or blur. Emoji. Icons in tinted circles. An icon above every heading. Rows of identical cards with an icon, title and vague line (start page tiles follow patterns.md section 1: real destinations, concrete lines, one bordered strip or rows in a card). Coloured left borders on cards (the 2 px blue edge is for alerts only). Uppercase buttons. Bold (700) text. Pills and large radii. Dark themes. Rainbow charts. Illustrations and stock images. Centred page layouts. 40 px+ rows or controls on a work screen (sidebar items are the exception). Lorem ipsum.
 
 ## 10. Motion
 
@@ -257,6 +260,8 @@ Red, green or yellow in the UI. Cream inside a white surface (the active nav ite
 
 Load assets from the brand kit URL, never from a copy in the app repo, so apps follow brand kit updates. Never redraw, recolour or fill them.
 
+The logo and triangle rules below are for apps under the Plainsight name. A client-branded app has the client's logo in the same places and no triangles at all (section 1, principle 6). The tool logo rules hold for every app.
+
 **Logo** (https://plainsightpro.github.io/brand-kit/logos.html)
 - `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-blue.svg` at the top of the white sidebar.
 - `https://plainsightpro.github.io/brand-kit/assets/logos/plainsight-logo-white.svg` on the blue welcome band, only on a page without a sidebar, such as sign-in. One logo per view: the band on the start page has none, the sidebar already carries it.
@@ -264,7 +269,7 @@ Load assets from the brand kit URL, never from a copy in the app repo, so apps f
 - The app name sits 8 px under the logo as its own label (section 6, Navigation), never as part of the wordmark.
 
 **Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
-- The triangles are what makes an app recognisably Plainsight. Every page carries them in the shell: at the sidebar foot, or on the band of the sign-in page. Never drop them to make a screen quieter.
+- The triangles are what makes an app recognisably Plainsight. In an app under the Plainsight name every page carries them in the shell: at the sidebar foot, or on the band of the sign-in page. Never drop them to make a screen quieter.
 - Files: `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg` on light, `triangle-white.svg` in the same folder on the band. Outline only, always an asymmetric pair cropped by the edges, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. No triangle is wider than a third of the page. The back triangle always shows at least 60% of its height. **Named exception, sidebar foot only:** the front triangle there shows about 46%, so the pair rises from behind the user block.
 
 | Where | File, opacity | Width | Back triangle | Front triangle |

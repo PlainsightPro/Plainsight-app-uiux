@@ -65,7 +65,7 @@ shadcn's defaults need these changes once per repo (or once in the Plainsight re
 
 ## Shell, band and triangle markup
 
-The theme file carries the classes, so no app writes these offsets itself. Every image comes from the brand kit URL. If the app's Content Security Policy blocks that host, allow it; if that is not possible, serve unchanged copies of the files.
+This is the markup for an app under the Plainsight name; a client-branded app leaves the triangles out (see "Client theme"). The theme file carries the classes, so no app writes these offsets itself. Every image comes from the brand kit URL. If the app's Content Security Policy blocks that host, allow it; if that is not possible, serve unchanged copies of the files.
 
 ```html
 <!-- Sidebar foot: last child of a flex column, between the navigation and the user block -->
@@ -97,7 +97,7 @@ Inside a tile: `ps-tile-glyph` (logo or icon), then a column with `ps-tile-name`
 
 ## Client theme
 
-Copy the theme file and change these tokens, nothing else:
+For an app that carries a client's brand. Copy the theme file and change these tokens, nothing else in that file:
 
 ```css
 --primary: /* the client's colour */;
@@ -105,13 +105,18 @@ Copy the theme file and change these tokens, nothing else:
 --band-foreground: #ffffff;
 --band-lead: #ffffff;
 --band-greeting: #ffffff;
+/* Optional, only when the client has a light canvas of its own: */
+--canvas: #fcf8f3;
+--canvas-muted: #f3ece4;
 ```
 
 1. Changing `--primary` alone is not enough: the band would stay Plainsight blue. Changing `--band` alone is not enough either: on `#0055aa` the Plainsight greeting orange reaches only 2.05:1 and the lead lavender 3.46:1.
 2. Check every pairing on the band: `--band-foreground`, `--band-lead` and `--band-greeting` on `--band`, each at least 4.5:1. If white fails, use a darker `--band`.
 3. White lead at reduced opacity is fine only if the resulting colour still reaches 4.5:1.
 4. Check `--primary` as text on `--background` and `--canvas`, and `--primary-foreground` on `--primary`, each at least 4.5:1.
-5. Whether the Plainsight logo and triangles belong in an app that carries a client's own brand is an open question for the brand owner. Ask before you build one; this skill has no rule for it yet.
+5. Put the client's logo where the Plainsight logo would sit: in the sidebar, in the top bar on small screens and on the sign-in band. Use the client's own file, unaltered, in a version that reads well on that background.
+6. Leave out the Plainsight logo and every triangle: no `ps-tri-sidebar`, no `ps-tri-corner`, and no `ps-tri-back` or `ps-tri-front` images in `ps-band`. The triangles are Plainsight's mark, so do not recolour them or put a client shape in their place. The band and the sidebar work without them.
+7. With a canvas of the client's own, "Check the canvas" expects that colour instead of cream, and the text and border contrasts in DESIGN.md section 11 need a new check on it.
 
 ## Moving an app from v2.3
 

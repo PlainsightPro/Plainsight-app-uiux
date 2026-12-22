@@ -1,6 +1,6 @@
 {
   "name": "plainsight-app-ui",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Plainsight app UI/UX guidelines as a Claude Code skill: theme, page patterns, states, review checklist.",
   "author": {
     "name": "Plainsight",

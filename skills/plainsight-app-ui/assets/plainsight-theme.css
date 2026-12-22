@@ -1,9 +1,11 @@
 /*
- * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.4, 2026-12-22.
+ * Plainsight app theme for shadcn/ui + Tailwind CSS v4. Version 2.5, 2026-12-22.
  * Cream canvas, white surfaces, blue headings, near-black text. Blue is the primary UI colour.
  * Use at most one orange touch per view: an attention dot, a chart highlight or the greeting on the band.
  * Do not edit values per app. Client-branded apps copy this file and set --primary plus the four band tokens:
  * --band, --band-foreground, --band-lead, --band-greeting. Every text pairing on the band must reach 4.5:1.
+ * They may also set --canvas and --canvas-muted to the client's own light canvas. They show the client's logo and
+ * use none of the ps-tri classes: no Plainsight logo and no triangles in an app that carries a client's brand.
  * Safe default for a client: white title, white greeting, and white lead text; a softer lead only if it still passes.
  * Delete the @layer base block that `shadcn init` leaves later in globals.css: its body rule
  * paints the page with --background, which is white here, over the cream canvas. Check: getComputedStyle(document.body).backgroundColor is rgb(252, 248, 243).

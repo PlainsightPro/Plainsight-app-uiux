@@ -26,6 +26,8 @@ All patterns sit inside the same app shell. The start page and content, tile and
 
 The sidebar is the same on every page except sign-in, data pages included. The drawing only marks the place of the triangles: always load the asset files (DESIGN.md section 13).
 
+The patterns show an app under the Plainsight name. In a client-branded app, read "logo" as the client's logo and leave out every triangle pair, also on the band, sign-in, empty and error screens. The rest is the same.
+
 ## 1. Start page (one per app)
 
 For: the first page after sign-in. Reading density. It answers "where do I go now?".
