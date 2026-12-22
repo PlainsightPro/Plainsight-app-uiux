@@ -11,7 +11,7 @@ Run before handing over any UI change. Fix every "no". Report what you could not
 ## Shell
 - [ ] White 248 px sidebar on every page: blue logo with the app name under it, navigation, blue triangle pair, user block, language switch (if any), sign-out.
 - [ ] Cream canvas. Cards, tables, forms, dialogs, popovers, inputs, top bar and sidebar are white.
-- [ ] The blue welcome band is on the start page and sign-in only. White title, white triangle pair, white focus ring.
+- [ ] The blue welcome band is on the start page and sign-in only. White title, white triangle pair, white focus ring. In a client theme every band pairing reaches 4.5:1.
 - [ ] Start page: every tile has a destination or the "No link yet" badge, a real tool logo or one outline icon, and one concrete line.
 
 ## Components and tokens

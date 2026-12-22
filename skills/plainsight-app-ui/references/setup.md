@@ -78,6 +78,24 @@ The theme file carries the classes, so no app writes these offsets itself. Every
 
 Inside a tile: `ps-tile-glyph` (logo or icon), then a column with `ps-tile-name`, `ps-tile-line` and `ps-tile-dest`. The start page's `<main>` has no padding, so the band runs edge to edge; the part under it gets `ps-reading`.
 
+## Client theme
+
+Copy the theme file and change these tokens, nothing else:
+
+```css
+--primary: /* the client's colour */;
+--band: /* the client's colour, or a darker shade of it */;
+--band-foreground: #ffffff;
+--band-lead: #ffffff;
+--band-greeting: #ffffff;
+```
+
+1. Changing `--primary` alone is not enough: the band would stay Plainsight blue. Changing `--band` alone is not enough either: on `#0055aa` the Plainsight greeting orange reaches only 2.05:1 and the lead lavender 3.46:1.
+2. Check every pairing on the band: `--band-foreground`, `--band-lead` and `--band-greeting` on `--band`, each at least 4.5:1. If white fails, use a darker `--band`.
+3. White lead at reduced opacity is fine only if the resulting colour still reaches 4.5:1.
+4. Check `--primary` as text on `--background` and `--canvas`, and `--primary-foreground` on `--primary`, each at least 4.5:1.
+5. Whether the Plainsight logo and triangles belong in an app that carries a client's own brand is an open question for the brand owner. Ask before you build one; this skill has no rule for it yet.
+
 ## Moving an app from v2.3
 
 1. Replace the theme file. The canvas turns cream and headings turn blue.

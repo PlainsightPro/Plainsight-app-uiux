@@ -11,7 +11,7 @@ The `apps` section of the [Plainsight brand kit](https://plainsightpro.github.io
 3. **Character in the shell, calm in the content.** The sidebar, the canvas and the welcome band make the app recognisably Plainsight. Inside a table, card, chart or form nothing decorates: near-black text, gray for everything secondary, blue headings.
 4. **Density follows the task.** Work screens are compact: 13 px base, 32 px table rows, 30 px controls. Reading screens use the larger scale. Section 4 says which is which.
 5. **Say it in words.** Status, errors and results are written out. Colour and icons only back up the word.
-6. **Structure is fixed, the skin is swappable.** For a client-branded app, replace the accent token with the client's colour. Layout, spacing, components, states and copy rules stay the same.
+6. **Structure is fixed, the skin is swappable.** For a client-branded app, set `--primary` to the client's colour and set the four band tokens with it: `--band`, `--band-foreground`, `--band-lead` and `--band-greeting`. Every text pairing on the band must reach 4.5:1, and `--primary` must reach it on white and on cream. Safe default for a client: white title, white greeting and white lead text; soften the lead only as far as it still passes. The Plainsight orange and lavender are chosen for `#000075` and fail on many other blues. Layout, spacing, components, states and copy rules stay the same. Whether the Plainsight logo and triangles belong in an app that carries a client's own brand is an open question for the brand owner. Ask before you build one; this skill has no rule for it yet.
 
 ## 2. Stack
 
@@ -47,10 +47,12 @@ No second component library (MUI, Ant, Chakra, Bootstrap). No CSS-in-JS. No luci
 | `--border-strong` | `#d4d4d4` | Secondary button, chip, filter outline |
 | `--input` | `#8f8f8f` | Input borders (3.2:1 on white, 3.1:1 on cream; WCAG asks 3:1). Not on a gray fill |
 | `--primary` | Plainsight blue `#000075` | Headings, tile names, links, primary button, focus ring, selected tab underline, active nav item, attention text and blue attention marks, checkbox fill |
-| `--band` | `var(--primary)` | The welcome band, on the start page and the sign-in page only |
-| `--band-muted` | `#b0b0d0` | Lead text and labels on the band (7.9:1) |
+| `--band` | `#000075` | The welcome band, on the start page and the sign-in page only. Its own value, not linked to `--primary` |
+| `--band-foreground` | `#ffffff` | Title and focus ring on the band (16.7:1) |
+| `--band-lead` | `#b0b0d0` | Lead text and labels on the band (7.9:1) |
+| `--band-greeting` | `#d5693a` | The greeting on the band (4.70:1), the one orange touch of that view |
 | `--primary-soft` | `#f0f0f8` | Selected table rows |
-| `--attention` | Plainsight orange `#d5693a` | The one orange touch of the view: an attention dot, a chart point or the greeting on the band |
+| `--attention` | Plainsight orange `#d5693a` | The one orange touch of the view: an attention dot or a chart point (on the start page: the greeting, `--band-greeting`) |
 
 ### Rules
 - **Cream canvas, white surfaces.** The page is cream. Everything that holds content is a white surface with a hairline edge. Only page headers, toolbars, tabs, section titles and pagination sit directly on the canvas. No cream fill inside a white surface, except the active nav item.
@@ -260,16 +262,16 @@ Load assets from the brand kit URL, never from a copy in the app repo, so apps f
 
 **Triangles** (https://plainsightpro.github.io/brand-kit/graphics.html)
 - The triangles are what makes an app recognisably Plainsight. Every page carries them, in the shell. Never drop them to make a screen quieter.
-- Files: `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg` on light, `triangle-white.svg` in the same folder on the band. Outline only, always an asymmetric pair cropped by the edges, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. The back triangle shows at least 60% of its height.
+- Files: `https://plainsightpro.github.io/brand-kit/assets/graphics/triangle-blue.svg` on light, `triangle-white.svg` in the same folder on the band. Outline only, always an asymmetric pair cropped by the edges, `pointer-events: none`, `aria-hidden="true"`, `alt=""`. No triangle is wider than a third of the page. The back triangle always shows at least 60% of its height. **Named exception, sidebar foot only:** the front triangle there shows about 46%, so the pair rises from behind the user block.
 
-| Where | File, opacity | Size | Back triangle | Front triangle |
+| Where | File, opacity | Width | Back triangle | Front triangle |
 |---|---|---|---|---|
-| Sidebar foot, every page (`ps-tri-sidebar`) | blue, 12% | 190 px | left -64, bottom -70 | left 28, bottom -118 |
-| Welcome band (`ps-band`) | white, 8% | 300 px | top -128, right -78 | top -50, right 56 |
-| Welcome band under 640 px | white, 8% | 160 px | top -64, right -50 | top -18, right 18 |
-| First-use empty state, onboarding, 404 and 500, about (`ps-tri-corner`) | blue, 12% | 150 px | top -62, right -34 | top -26, right 56 |
+| Sidebar foot, every page (`ps-tri-sidebar`) | blue, 12% | 190 px, at most 33% of the page | 64 px past the left edge, 70 px past the bottom | 28 px from the left edge, 118 px past the bottom |
+| Welcome band (`ps-band`) | white, 8% | 300 px, at most 33% of the band | 128 px past the top, 78 px past the right edge | 50 px past the top, 56 px from the right edge |
+| First-use empty state, onboarding, 404 and 500, about (`ps-tri-corner`) | blue, 12% | 150 px, at most 33% of the frame | 62 px past the top, 34 px past the right edge | 26 px past the top, 56 px from the right edge |
 
-- At the sidebar foot the pair fills the space between the navigation and the user block and never overlaps either. With less than 96 px free, or with the sidebar collapsed to icons, it is left out.
+- The offsets are for the full width. A smaller triangle scales them along, so the crop stays the same. The theme does this with `translate` percentages. On the band that gives 300 px on a 1440 px page, 236 px at 768 px and 124 px at 375 px.
+- At the sidebar foot the pair fills the space between the navigation and the user block and never overlaps either. With less than 131 px free the back triangle would show less than 60%, so the pair is left out. It is also left out while the sidebar is collapsed to icons.
 - Never inside a table, card, chart, form or dialog. Never as an icon, bullet or status mark. Never larger than a third of the page.
 - Rockets are not used in apps.
 

@@ -54,7 +54,7 @@ Then add [`CLAUDE.md.snippet`](skills/plainsight-app-ui/assets/CLAUDE.md.snippet
 
 ## Client apps
 
-Layout, components, states and copy rules stay the same. Copy `plainsight-theme.css`, change the token values to the client's colours and font, keep the rest.
+Layout, components, states and copy rules stay the same. Copy `plainsight-theme.css`, set `--primary` and the four band tokens, and check the contrast on the band (see "Client theme" in `references/setup.md`).
 
 ## What changed in 2.4
 
