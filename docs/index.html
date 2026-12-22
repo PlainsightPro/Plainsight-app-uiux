@@ -344,7 +344,7 @@ dl.props dt{color:var(--muted)}
 .dialog h2{font-size:14px;line-height:20px;font-weight:600;margin-bottom:6px}
 .dialog p{margin-bottom:14px;color:var(--fg2)}
 .dialog .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
-.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;z-index:60}
+.toasts{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:6px;z-index:34} /* under the menu backdrop and dialogs */
 .toast{background:var(--fg);color:#fff;border-radius:var(--r-md);padding:9px 12px;display:flex;gap:14px;align-items:center;min-width:280px;font-size:12px;animation:in .18s ease-out}
 .toast button{background:transparent;border:0;color:#fff;font-weight:600;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
@@ -359,7 +359,7 @@ dl.props dt{color:var(--muted)}
   .sidebar:not(.open) .nav a{justify-content:center;padding:0}
   .sidebar:not(.open) .account{padding:12px 0;align-items:center}
   .sidebar:not(.open) .signout{width:26px;padding:0;justify-content:center}
-  .sidebar.open{position:fixed;height:100vh;z-index:40}
+  .sidebar.open{position:fixed;height:100vh;height:100dvh;z-index:40}
   .sidebar.open+.main{margin-left:52px}
 }
 @media (min-width:768px){body[data-view=start] .topbar{display:none}}
@@ -376,7 +376,7 @@ dl.props dt{color:var(--muted)}
   .split{grid-template-columns:1fr}
 }
 @media (max-width:767px){
-  .sidebar{position:fixed;height:100vh;left:-260px;z-index:40;transition:left .2s ease-out}
+  .sidebar{position:fixed;height:100vh;height:100dvh;left:-260px;z-index:40;transition:left .2s ease-out}
   .sidebar.open{left:0}
   .band{padding:40px 24px 36px}
   .band h1{font-size:32px;line-height:40px}
@@ -534,6 +534,7 @@ function sync(){
   const open=$('#sidebar').classList.contains('open'), dlg=$('#overlay').classList.contains('show'), out=!$('#signin').hidden;
   $('.shell').hidden=out; $('.shell').inert=dlg;
   $('.demo').inert=dlg||open; $('#demoState').disabled=out;
+  $('#toasts').inert=dlg||open;
   $('.main').inert=open; $('#backdrop').hidden=!open;
   $('#sidebar').inert=phone.matches&&!open;
   $('#menuBtn').setAttribute('aria-expanded',open);
@@ -930,7 +931,7 @@ $('#dlgCancel').onclick=close;
 $('#overlay').onclick=e=>{if(e.target.id==='overlay')close();};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('show'))close();else if(fpopKey)closeFilter(true);else closeMenu(true);}});
 document.querySelectorAll('.nav a').forEach(a=>{a.onclick=e=>{e.preventDefault();go(a.dataset.view);};});
-const showSignin=()=>{reset();setHash('signin');$('#signin').hidden=false;sync();window.scrollTo(0,0);$('#signBtn').focus();};
+const showSignin=()=>{reset();$('#toasts').replaceChildren();setHash('signin');$('#signin').hidden=false;sync();window.scrollTo(0,0);$('#signBtn').focus();};
 $('#toSignin').onclick=e=>{e.preventDefault();showSignin();};
 $('#signOut').onclick=showSignin;
 $('.brand').onclick=e=>{e.preventDefault();go('start');};
